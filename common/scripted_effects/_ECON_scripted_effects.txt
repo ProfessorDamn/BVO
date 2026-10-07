@@ -3,7 +3,7 @@
 
 # ECON VARS & SYSTEM OUTLINE - TNO-ish I know hadn't taken A/AS econ classes yet calm down
 # ECON_arr_nat_GDP_B [^1 = [GDP (real)]
-	# ECON_arr_nat_GDP_growth_pct [^0 [monthly (nominal)], ^1 [monthly (real)], ^2 [yearly (displayed)], ^3 [yearly (calculated)], ^5 [monthly (base)]]
+	# ECON_arr_nat_GDP_growth_pct [^0 [monthly (nominal)], ^1 [monthly (real)], ^2 [yearly (real)], ^3 [yearly (input)], ^5 [monthly (base)]]
 	# ECON_var_nat_GDP_capita_K [GDP/capita, based on ECON_arr_nat_GDP_B^1]
 # ECON_arr_nat_inflation_pct_monthly [^0 [set], ^1 [final]]
 	# ECON_arr_nat_inflation_modifier_pct_monthly [^0 [sum], ^1 [random], ^2 [others]]
@@ -758,14 +758,23 @@ ECON_sE_GDP_rate = {
 			set_variable = { ECON_arr_nat_GDP_growth_pct^4 = ECON_arr_nat_GDP_growth_pct^0 }
 			multiply_variable = { ECON_arr_nat_GDP_growth_pct^4 = 12 }	# accounting for other changes
 	# Inflation
-		set_variable_to_random = { var = ECON_arr_nat_inflation_modifier_pct_monthly^1	min = 0.5 max = 2 }
+		set_variable_to_random = { var = ECON_arr_nat_inflation_modifier_pct_monthly^1	min = 0.5 max = 1.5 }
 		set_variable = { ECON_arr_nat_inflation_modifier_pct_monthly^0 = ECON_arr_nat_inflation_modifier_pct_monthly^1 }
 		add_to_variable = { ECON_arr_nat_inflation_modifier_pct_monthly^0 = ECON_arr_nat_inflation_modifier_pct_monthly^2 }
 		set_variable = { ECON_arr_nat_inflation_pct_monthly^1 = ECON_arr_nat_inflation_pct_monthly^0 }
 		multiply_variable = { ECON_arr_nat_inflation_pct_monthly^1 = ECON_arr_nat_inflation_modifier_pct_monthly^0 }
+		clamp_variable = { var = ECON_arr_nat_inflation_pct_monthly^1	min = 0 }
+
+			set_variable = { ECON_arr_nat_inflation_pct_yearly^0 = ECON_arr_nat_inflation_pct_monthly^0 }
+				multiply_variable = { ECON_arr_nat_inflation_pct_yearly^0 = 12 }
+			set_variable = { ECON_arr_nat_inflation_pct_yearly^1 = ECON_arr_nat_inflation_pct_monthly^1 }
+				multiply_variable = { ECON_arr_nat_inflation_pct_yearly^1 = 12 }
 	# RGDP conversion
 		set_variable = { ECON_arr_nat_GDP_growth_pct^1 = ECON_arr_nat_GDP_growth_pct^0 }
 			subtract_from_variable = { ECON_arr_nat_GDP_growth_pct^1 = ECON_arr_nat_inflation_pct_monthly^1 }
+
+			set_variable = { ECON_arr_nat_GDP_growth_pct^2 = ECON_arr_nat_GDP_growth_pct^1 }
+				multiply_variable = { ECON_arr_nat_GDP_growth_pct^2 = 12 }
 
 }
 

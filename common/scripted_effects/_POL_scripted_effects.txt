@@ -247,16 +247,6 @@ POL_se_LEG_vote_finished = {
 						}
 					}
 			}
-		# test law
-		#	IF = { limit = { check_variable = { POL_var_nat_LEG_laws_index = 1 } }
-		#		THIS = { add_political_power = 100 }
-		#	}
-
-		#	ELSE_IF = { limit = { check_variable = { POL_var_nat_LEG_laws_index = 2 } } 
-		#		THIS = {  
-		#			POL_policies_se_set = yes
-		#		}
-		#	}
 		}
 		ELSE = {	# Something happened that meant this piece hasn't
 			for_each_loop = { array = POL_arr_nat_LEG_laws_index
@@ -275,10 +265,6 @@ POL_se_LEG_vote_finished = {
 						THIS = { custom_effect_tooltip = budget_fails }
 					}
 			}
-		# test law
-		#	IF = { limit = { check_variable = { POL_var_nat_LEG_laws_index = 1 } }
-		#		THIS = { add_political_power = -100 }
-		#	}
 		}
 	clear_array = POL_arr_nat_LEG_laws_index
 	clear_variable = POL_arr_nat_LEG_laws_threshold_pct

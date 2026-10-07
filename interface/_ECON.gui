@@ -259,7 +259,7 @@ guiTypes = {
 					position = { x = 435 y = 100 }	maxWidth = 200	orientation = LEFT	
 
 					font = "DOSVGA_15"	format = left
-					text = "[?ECON_arr_nat_GDP_growth_pct^0|+%]"
+					text = "[?ECON_arr_nat_GDP_growth_pct^4|+%]"	pdx_tooltip = "ECON_cWT_content_macro_window_nom_growth_loc"
 				}
 				instantTextBoxType = { name = "ECON_cWT_content_macro_window_inflation_text"
 					position = { x = 305 y = 115 }	maxWidth = 100	orientation = LEFT	
@@ -271,7 +271,7 @@ guiTypes = {
 					position = { x = 435 y = 115 }	maxWidth = 200	orientation = LEFT	
 
 					font = "DOSVGA_15"	format = left
-					text = "[?ECON_arr_nat_inflation_pct_monthly^1|-%]"
+					text = "[?ECON_arr_nat_inflation_pct_yearly^1|-%]"	pdx_tooltip = "ECON_cWT_content_macro_window_inflation_loc"
 				}
 				instantTextBoxType = { name = "ECON_cWT_content_macro_window_inflation_rule"
 					position = { x = 435 y = 120 }	maxWidth = 100
@@ -288,7 +288,7 @@ guiTypes = {
 					position = { x = 435 y = 135 }	maxWidth = 200	orientation = LEFT	
 
 					font = "DOSVGA_16"	format = left
-					text = "[?ECON_arr_nat_GDP_growth_pct^1|+%]"
+					text = "[?ECON_arr_nat_GDP_growth_pct^2|+%]"	pdx_tooltip = "ECON_cWT_content_macro_window_real_growth_loc"
 				}
 			}
 			containerWindowType = { name = "ECON_cWT_content_macro_inflation_window"
