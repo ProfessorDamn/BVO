@@ -1,7 +1,7 @@
 ﻿l_english:
  ECON_cWT_content_macro_window_real_growth_loc:0 "(Monthly) [?ECON_arr_nat_GDP_growth_pct^1|+%]"
  ECON_cWT_content_macro_window_inflation_loc:0 "(Yearly)\nBase rate [?ECON_arr_nat_inflation_pct_yearly^0|-%]\n\n(Monthly)\nbase [?ECON_arr_nat_inflation_pct_monthly^0|-%]\nmodifier x[?ECON_arr_nat_inflation_modifier_pct_monthly^0|1] randomised x[?ECON_arr_nat_inflation_modifier_pct_monthly^1|1] fixed x[?ECON_arr_nat_inflation_modifier_pct_monthly^2|1]\nfinal [?ECON_arr_nat_inflation_pct_monthly^1|-%]"
- ECON_cWT_content_macro_window_nom_growth_loc:0 "(Yearly)\nBase rate [?ECON_arr_nat_GDP_growth_pct^3|+%]\n\n(Monthly)\nBase rate [?ECON_arr_nat_GDP_growth_pct^5|+%]\nTax malus\nincome [?ECON_arr_nat_REV_tax_GDP_malus_pct^1|-%] business [?ECON_arr_nat_REV_tax_GDP_malus_pct^3|-%]\nLiquid malus [?ECON_var_nat_RSV_liquid_malus_pct|-%]\nDeficit bonus [?ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct|+%]\nFinal [?ECON_arr_nat_GDP_growth_pct^0|+%]"
+ ECON_cWT_content_macro_window_nom_growth_loc:0 "(Yearly)\nBase rate [?ECON_arr_nat_GDP_growth_pct^3|+%]\n\n(Monthly)\nBase rate [?ECON_arr_nat_GDP_growth_pct^5|+%]\nTax malus\nincome [?ECON_arr_nat_REV_tax_GDP_malus_pct^1|-%] business [?ECON_arr_nat_REV_tax_GDP_malus_pct^3|-%]\nLiquid [?ECON_var_nat_RSV_liquid_malus_pct|-%]\nMoney printing [?ECON_var_nat_RSV_weimar_per_gdp_pct|-%]\nDeficit [?ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct|+%]\nFinal [?ECON_arr_nat_GDP_growth_pct^0|+%]" # scripted loc for liquid malus and deficit bonus
 
 
  ECON_decisions:0 "ECONOMIC MANAGEMENT PANEL"
