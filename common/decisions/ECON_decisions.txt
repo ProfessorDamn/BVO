@@ -1,4 +1,13 @@
 ECON_decisions = {
+	# should be hidden
+	ECON_mission_GDP_stimulus = { visible = { is_debug = yes } available = { always = no }
+		activation = { always = no }
+		days_mission_timeout = 90
+		timeout_effect = { clear_variable = ECON_var_nat_GDP_stimulus_pct }
+	}
+
+
+
 	# Localisation
 	ECON_decision_LOC_income = { visible = { always = yes }	available = { always = no } }
 	ECON_decision_LOC_expenditures = { visible = { always = yes }	available = { always = no } }

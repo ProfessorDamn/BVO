@@ -22,7 +22,7 @@ guiTypes = {
 				position = { x = -75 y = 10 }	orientation = CENTER_UP
 
 				font = "DOSVGA_20bold"	format = centre
-				text = "ECONOMY"
+				text = "ECONOMICS"
 			}
 		# SIDEBAR
 			buttonType = { name = "ECON_cWT_sidebar_overview_button"
@@ -45,6 +45,13 @@ guiTypes = {
 				
 				buttonFont = "DOSVGA_16"	format = centre
 				buttonText = "ALLOCATION"
+			}
+			buttonType = { name = "ECON_cWT_sidebar_legislation_button"
+				position = { x = 5 y = 545 }	size = { width = 150 height = 50 }	orientation = UPPER_LEFT	
+				quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+				
+				buttonFont = "DOSVGA_16"	format = centre
+				buttonText = "LEGISLATION"
 			}
 	}
 		containerWindowType = { name = "ECON_cWT_content_overview"	
@@ -299,7 +306,7 @@ guiTypes = {
 						buttonText = "Investments"
 					}
 
-				# menus	[no-go x > 300
+				# menus	[no-go x > 300]
 					containerWindowType = { name = "ECON_cWT_content_macro_gdp_window_investments_scrollbox"
 						position = { x = 5 y = 270 }	size = { width = 630 height = 260 }
 						background = { name = "ECON_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
@@ -320,7 +327,7 @@ guiTypes = {
 								position = { x = 130 y = 30 }	size = { width = 80 height = 20 }
 								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
 
-								buttonFont = DOSVGA_16	buttonText = "[?ECON_var_nat_GDP_stimulus_B|^] B" }
+								buttonFont = DOSVGA_16	buttonText = "[?ECON_var_nat_GDP_stimulus_B_proposal|^] B" }
 							# stimulus expense set
 								buttonType = { name = "ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_1B"
 									position = { x = 25 y = 20 }	size = { width = 30 height = 20 } 
@@ -538,17 +545,30 @@ guiTypes = {
 				}
 				
 				# menu buttons
-					buttonType = { name = "ECON_cWT_RSV_spending_scollbox_button"
+					buttonType = { name = "ECON_cWT_RSV_budget_scrollbox_button"
 						position = { x = 310 y = 240 }	size = { width = 90 height = 25 }	orientation = UPPER_LEFT	
 						quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
 						
 						buttonFont = "DOSVGA_12"	format = centre
-						buttonText = "Taxes"
+						buttonText = "Budget"
 					}
-
+					buttonType = { name = "ECON_cWT_RSV_spending_scrollbox_button"
+						position = { x = 400 y = 240 }	size = { width = 90 height = 25 }	orientation = UPPER_LEFT	
+						quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+						
+						buttonFont = "DOSVGA_12"	format = centre
+						buttonText = "Taxes"
+					}		
+			}	
 				# menus
+					containerWindowType = { name = "ECON_cWT_RSV_budget_scrollbox"
+						position = { x = 160 y = 325 }	size = { width = 630	height = 260 }
+						background = { name = "ECON_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
+					
+						clipping = yes	verticalScrollbar = "left_vertical_slider"	autohide_scrollbars = yes
+					}	
 					containerWindowType = { name = "ECON_cWT_RSV_spending_scrollbox"
-						position = { x = 5 y = 270 }	size = { width = 630	height = 260 }
+						position = { x = 160 y = 325 }	size = { width = 630	height = 260 }
 						background = { name = "ECON_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
 
 						clipping = yes	verticalScrollbar = "left_vertical_slider"	autohide_scrollbars = yes	#margin = { bottom = 10 }
@@ -999,8 +1019,7 @@ guiTypes = {
 							buttonFont = DOSVGA_16
 							buttonText = "Exec."
 						}
-					}				
-			}
+					}	
 		containerWindowType = { name = "ECON_cWT_content_allocation"
 			position = { x = 155 y = 60 }	size = { width = 640 height = 535 }	orientation = UPPER_LEFT
 			background = { name = "ECON_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
@@ -1231,6 +1250,69 @@ guiTypes = {
 
 					buttonFont = "DOSVGA_12"	buttonText = "-10"
 				}
+		}
+
+		containerWindowType = { name = "ECON_cWT_content_legislation"
+			position = { x = 370 y = 420 }	size = { width = 170 height = 280 }	orientation = UPPER_LEFT
+			background = { name = "ECON_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
+			moveable = yes
+			
+			instantTextBoxType = { name = "ECON_cWT_content_legislation_law_number"
+				position = { x = 0 y = 5 }	orientation = UPPER_LEFT	maxWidth = 170 maxHeight = 15	fixedsize = yes
+
+				font = "DOSVGA_12"	format = centre
+				text = "[ECON_cWT_content_legislation_law_number]"
+			}
+			instantTextBoxType = { name = "ECON_cWT_content_legislation_law_name"
+				position = { x = 0 y = 20 }	orientation = UPPER_LEFT	maxWidth = 170 maxHeight = 35	fixedsize = yes
+
+				font = "DOSVGA_16"	format = centre
+				text = "[ECON_cWT_content_legislation_law_name]"
+			}
+			gridBoxType = { name = "ECON_cWT_content_legislation_law_contents"
+				position = { x = 5 y = 55 }	size = { width = 160 height = 25 } slotsize = { width = 25 height = 25 }	format = UPPER_LEFT
+				# add_horizontal = no
+			}
+			instantTextBoxType = { name = "ECON_cWT_content_legislation_law_content"
+				position = { x = 2 y = 80 }	orientation = UPPER_LEFT	maxWidth = 165	maxHeight = 130
+				scrollbartype = "standardtext_slider"
+
+				font = "DOSVGA_12"	format = centre
+				text = "[ECON_cWT_content_legislation_law_content]"
+			}
+
+			buttonType = { name = "ECON_cWT_content_legislation_exec_button"
+				position = { x = 55 y = 220 }	size = { width = 60 height = 20 }
+				quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+				orientation = UPPER_LEFT
+				
+				buttonFont = DOSVGA_16
+				buttonText = "Exec."
+			}
+			buttonType = { name = "ECON_cWT_content_legislation_obliterate_button"
+				position = { x = 60 y = 245 }	size = { width = 50 height = 15 }
+				quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+				orientation = UPPER_LEFT
+				
+				buttonFont = DOSVGA_12
+				buttonText = "Reset"
+			}
+		}
+		containerWindowType = { name = "ECON_cWT_content_legislation_law_gridbox_contents_entry"
+			position = { x = 0 y = 0 }	size = { width = 25 height = 25 }
+			buttonType = { name = "POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry_serial"
+				position = { x = 0 y = 0 }	size = { width = 25 height = 25 }	orientation = UPPER_LEFT
+				quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+
+				font = "DOSVGA_15"	format = centre
+				text = "[?i]"
+			}
+			#instantTextBoxType = { name = "POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry_content"
+			#	position = { x = 25 y = 0 }	orientation = UPPER_LEFT	maxWidth = 145	maxHeight = 25	fixedsize = yes
+			#	
+			#	font = "DOSVGA_12"	format = left
+			#	text = "[POL_cWT_content_legislative_coalitions_law_content]"
+			#}
 		}
 
 
