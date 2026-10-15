@@ -246,6 +246,19 @@ POL_se_LEG_vote_finished = {
 							set_variable = { ECON_arr_nat_REV_tax_rates_pct^4 = ECON_arr_nat_REV_tax_rates_proposal_set_pct^4 }	# tariff
 						}
 					}
+				# stimpak
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
+						THIS = { activate_mission = ECON_mission_GDP_stimulus
+							set_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = ECON_var_nat_GDP_stimulus_B } 
+								divide_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = ECON_arr_nat_GDP_B^1 }
+								divide_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = 250 }	log = "[?ECON_var_nat_GDP_stimulus_pct_proposal]" 
+							subtract_from_variable = { ECON_var_nat_RSV_liquid_B = ECON_var_nat_GDP_stimulus_B }
+							set_variable = { ECON_var_nat_GDP_stimulus_pct = ECON_var_nat_GDP_stimulus_pct_proposal }
+							set_variable = { ECON_var_nat_GDP_stimulus_type = ECON_var_nat_GDP_stimulus_type_proposal }
+							clear_variable = ECON_var_nat_GDP_stimulus_pct_proposal
+							clear_variable = ECON_var_nat_GDP_stimulus_type_proposal
+						}
+					}
 			}
 		}
 		ELSE = {	# Something happened that meant this piece hasn't
@@ -263,6 +276,10 @@ POL_se_LEG_vote_finished = {
 				# new tax plan
 					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 3 } } 
 						THIS = { custom_effect_tooltip = budget_fails }
+					}
+				# stimpak
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
+						THIS = { custom_effect_tooltip = stimulation_package_rejected }
 					}
 			}
 		}
