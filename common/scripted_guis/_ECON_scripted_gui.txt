@@ -13,8 +13,6 @@ scripted_gui = {
 			ECON_cWT_sidebar_allocation_button_click = { set_variable = { MOD_cWT_var_ECON_sub = 2 } }
 			ECON_cWT_sidebar_legislation_button_click = { IF = { limit = { check_variable = { MOD_cWT_var_ECON_sub_legislation = 0 } } set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 } } 
 															ELSE = { set_variable = { MOD_cWT_var_ECON_sub_legislation = 0 } } }
-			ECON_cWT_sidebar_legislation_button_click = { IF = { limit = { check_variable = { MOD_cWT_var_ECON_sub_legislation = 0 } } set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 } } 
-															ELSE = { set_variable = { MOD_cWT_var_ECON_sub_legislation = 0 } } }
 		}
 	}
 		ECON_cWT_content_overview = { window_name = "ECON_cWT_content_overview"
@@ -330,7 +328,145 @@ scripted_gui = {
 					context_type = player_context	parent_window_name = "ECON_cWT"
 
 					visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 0 } }
+
+					effects = {
+						ECON_cWT_RSV_budget_scrollbox_SEC_subrates_button_click = { IF = { limit = { NOT = { check_variable = { ECON_var_nat_RSV_budget_scrillbox_subrates_sub = 1 } } } set_variable = { ECON_var_nat_RSV_budget_scrillbox_subrates_sub = 1 } } 
+																						ELSE = { set_variable = { ECON_var_nat_RSV_budget_scrillbox_subrates_sub = 0 } } }
+						ECON_cWT_RSV_budget_scrollbox_SOCL_subrates_button_click = { IF = { limit = { NOT = { check_variable = { ECON_var_nat_RSV_budget_scrillbox_subrates_sub = 2 } } } set_variable = { ECON_var_nat_RSV_budget_scrillbox_subrates_sub = 2 } } 
+																						ELSE = { set_variable = { ECON_var_nat_RSV_budget_scrillbox_subrates_sub = 0 } } }
+						
+					}
 				}
+					ECON_cWT_RSV_budget_scrollbox_SEC_subrates = { window_name = "ECON_cWT_RSV_budget_scrollbox_SEC_subrates" 
+						context_type = player_context	parent_window_name = "ECON_cWT"
+
+						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 0 }	check_variable = { ECON_var_nat_RSV_budget_scrillbox_subrates_sub = 1 } }
+
+						effects = {
+							ECON_cWT_RSV_budget_scrollbox_SEC_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_security_bill_set } } 
+																					set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 }
+																					set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 }
+																					add_to_array = { ECON_arr_nat_LEG_laws_index = 5 }
+																					set_country_flag = expense_security_bill_set
+																					log = "vote sent!"
+																					
+																					set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 } } }
+							ECON_cWT_RSV_budget_scrollbox_SEC_reset_button_click = { set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^5 }
+																						set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 } }
+							# Police spending
+								# Cut
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+								# Raise
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_policing_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } }
+							# Prison spending
+								# Cut
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 } }
+								# Raise
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } }
+									"ECON_cWT_RSV_budget_scrollbox_SEC_prison_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 } }
+						}
+					}
+					ECON_cWT_RSV_budget_scrollbox_SOCL_subrates = { window_name = "ECON_cWT_RSV_budget_scrollbox_SOCL_subrates" 
+						context_type = player_context	parent_window_name = "ECON_cWT"
+
+						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 0 }	check_variable = { ECON_var_nat_RSV_budget_scrillbox_subrates_sub = 2 } }
+
+						effects = {
+							ECON_cWT_RSV_budget_scrollbox_SOCL_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_social_bill_set } } 
+																					set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^0 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 }
+																					set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^1 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 }
+																					set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^2 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 }
+																					set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^3 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 }
+																					add_to_array = { ECON_arr_nat_LEG_laws_index = 6 }
+																					set_country_flag = expense_social_bill_set
+																					log = "vote sent!" }
+																						
+																						set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 } }
+							ECON_cWT_RSV_budget_scrollbox_SOCL_reset_button_click = { set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^0 }
+																						set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^1 }
+																						set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^2 }
+																						set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^3 } }
+							# Education spending
+								# Cut
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^0 } }
+								# Raise
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^0 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^0 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^0 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^0 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^0 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_education_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^0 } }
+							# Healthcare spending
+								# Cut
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^1 } }
+								# Raise
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^1 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^1 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^1 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^1 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^1 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_healthcare_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^1 } }
+							# Pensions spending
+								# Cut
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^2 } }
+								# Raise
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^2 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^2 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^2 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^2 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^2 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_pensions_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^2 } }
+							# Benefits spending
+								# Cut
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^3 } }
+								# Raise
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^3 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^3 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^3 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^3 } } 
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^3 } }
+									"ECON_cWT_RSV_budget_scrollbox_SOCL_benefits_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^3 } }
+						}
+					}
 		ECON_cWT_content_allocation = { window_name = "ECON_cWT_content_allocation"
 			context_type = player_context	parent_window_name = "ECON_cWT"
 
@@ -467,12 +603,12 @@ scripted_gui = {
 							add_to_array = { array = POL_arr_nat_LEG_laws_index value = ECON_arr_nat_LEG_laws_index^i }
 						}
 						POL_se_LEG_vote = yes
-						clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set
+						clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set
 						set_variable = { MOD_cWT_var_POL_toggle = 1 } set_variable = { MOD_cWT_var_POL_sub = 1 } set_variable = { MOD_cWT_var_POL_LEG_sub = 1 }
 						log = "vote sent"
 					}
 				}
-				ECON_cWT_content_legislation_obliterate_button_click = { clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set }
+				ECON_cWT_content_legislation_obliterate_button_click = { clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_social_bill_set }
 			}
 		}
 

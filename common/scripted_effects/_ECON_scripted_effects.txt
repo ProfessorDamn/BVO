@@ -35,6 +35,10 @@
 			# ECON_arr_nat_EXP_SEC_B [^99 [sum], ^5 [policing], ^6 [prison]]
 				# ECON_arr_nat_EXP_SEC_capita
 				# POLICIES_arr_nat_SEC_spending_modifier_pct
+				# POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct [WIP, set by menu]
+					# POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal [menu set, transferred]
+					# POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min
+					# POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max
 			# ECON_arr_nat_EXP_SOCL_B [^99 [sum], ^0 [education], ^1 [healthcare], ^2 [pension], ^3 [(unemployment) benefits]]
 				# ECON_arr_nat_EXP_SOCL_capita
 				# POLICIES_arr_nat_SOCL_spending_modifier_pct
@@ -299,7 +303,15 @@ ECON_sE_init = {
 
 	# MISC
 	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_pct^0 = 1 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_pct^1 = 1 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_pct^2 = 1 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_pct^3 = 1 }
+		set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^0 = 1 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^1 = 1 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^2 = 1 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^3 = 1 }	
+		set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^0 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^0 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^1 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^2 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^3 }
+			set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_min^0 = 0.5 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_min^1 = 0.5 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_min^2 = 0.5 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_min^3 = 0.5 }
+			set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_max^0 = 1.5 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_max^1 = 1.5 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_max^2 = 1.5 }	set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_max^3 = 1.5 }
 	set_variable = { POLICIES_arr_nat_SEC_spending_modifier_pct^5 = 1 }	set_variable = { POLICIES_arr_nat_SEC_spending_modifier_pct^6 = 1 }
+		set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^5 = 1 }	set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 = 1 }
+		set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 }	set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 }	# for GUI
+			set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^5 = 0.5 }	set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min^6 = 0.5 }
+			set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^5 = 1.5 }	set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max^6 = 1.5 }
 	set_variable = { ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^1 = 1 }	set_variable = { ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^3 = 1 }
 	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = ECON_arr_nat_REV_tax_rates_pct^4 }
 }
@@ -480,6 +492,7 @@ ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 					set_variable = { ECON_arr_nat_EXP_SEC_B^5 = max_manpower_k }
 						multiply_variable = { ECON_arr_nat_EXP_SEC_B^5 = ECON_arr_nat_EXP_SEC_capita^5 }
 						multiply_variable = { ECON_arr_nat_EXP_SEC_B^5 = POLICIES_arr_nat_SEC_spending_modifier_pct^5 }
+						multiply_variable = { ECON_arr_nat_EXP_SEC_B^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^5 }
 						divide_variable = { ECON_arr_nat_EXP_SEC_B^5 = 1000 }
 						set_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SEC_B^5 }
 				# Prison
@@ -488,6 +501,7 @@ ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 					set_variable = { ECON_arr_nat_EXP_SEC_B^6 = max_manpower_k }	# should later be per prison building
 						multiply_variable = { ECON_arr_nat_EXP_SEC_B^6 = ECON_arr_nat_EXP_SEC_capita^6 }
 						multiply_variable = { ECON_arr_nat_EXP_SEC_B^6 = POLICIES_arr_nat_SEC_spending_modifier_pct^6 }
+						multiply_variable = { ECON_arr_nat_EXP_SEC_B^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 }
 						divide_variable = { ECON_arr_nat_EXP_SEC_B^6 = 1000 }
 						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SEC_B^6 }
 				# Sum
@@ -500,6 +514,7 @@ ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 					set_variable = { ECON_arr_nat_EXP_SOCL_B^0 = max_manpower_k }
 						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^0 = ECON_arr_nat_EXP_SOCL_capita^0 }
 						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^0 = POLICIES_arr_nat_SOCL_spending_modifier_pct^0 }
+						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^0 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^0 }
 						divide_variable = { ECON_arr_nat_EXP_SOCL_B^0 = 1000 }
 						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SOCL_B^0 }
 				# Healthcare
@@ -508,6 +523,7 @@ ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 					set_variable = { ECON_arr_nat_EXP_SOCL_B^1 = max_manpower_k }
 						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^1 = ECON_arr_nat_EXP_SOCL_capita^1 }
 						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^1 = POLICIES_arr_nat_SOCL_spending_modifier_pct^1 }
+						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^1 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^1 }
 						divide_variable = { ECON_arr_nat_EXP_SOCL_B^1 = 1000 }
 						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SOCL_B^1 }
 				# Pension
@@ -516,6 +532,7 @@ ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 					set_variable = { ECON_arr_nat_EXP_SOCL_B^2 = ECON_var_nat_MISC_pensioners_K }	# Pensions aren't paid to 20-year-olds aye?
 						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^2 = ECON_arr_nat_EXP_SOCL_capita^2 }
 						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^2 = POLICIES_arr_nat_SOCL_spending_modifier_pct^2 }
+						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^2 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^2 }
 						divide_variable = { ECON_arr_nat_EXP_SOCL_B^2 = 1000 }
 						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SOCL_B^2 }
 				# (Unemployment) Benefits	COUNTED AS PERCENTAGE OF GDP/CAPITA
@@ -525,6 +542,7 @@ ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 					set_variable = { ECON_arr_nat_EXP_SOCL_B^3 = ECON_var_nat_MISC_unemployment_K }	# Are unemployment benefits paid to working people?
 						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^3 = ECON_arr_nat_EXP_SOCL_capita^3 }
 						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^3 = POLICIES_arr_nat_SOCL_spending_modifier_pct^3 }
+						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^3 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^3 }
 						divide_variable = { ECON_arr_nat_EXP_SOCL_B^3 = 1000 }
 						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SOCL_B^3 }
 				# Sum

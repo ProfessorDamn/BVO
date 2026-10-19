@@ -244,8 +244,7 @@ POL_se_LEG_vote_finished = {
 							set_variable = { ECON_arr_nat_REV_tax_rates_pct^2 = ECON_arr_nat_REV_tax_rates_proposal_set_pct^2 }	# impoverished income
 							set_variable = { ECON_arr_nat_REV_tax_rates_pct^3 = ECON_arr_nat_REV_tax_rates_proposal_set_pct^3 }	# business
 							set_variable = { ECON_arr_nat_REV_tax_rates_pct^4 = ECON_arr_nat_REV_tax_rates_proposal_set_pct^4 }	# tariff
-						}
-					}
+						} }
 				# stimpak
 					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
 						THIS = { activate_mission = ECON_mission_GDP_stimulus
@@ -257,8 +256,25 @@ POL_se_LEG_vote_finished = {
 							set_variable = { ECON_var_nat_GDP_stimulus_type = ECON_var_nat_GDP_stimulus_type_proposal }
 							clear_variable = ECON_var_nat_GDP_stimulus_pct_proposal
 							clear_variable = ECON_var_nat_GDP_stimulus_type_proposal
-						}
-					}
+						} }
+				# civ sec spending
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 5 } }
+						THIS = { set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^5 }
+							set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^6 }
+							clear_variable = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^5
+							clear_variable = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^6
+						} }
+				# civ socl spending
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 6 } }
+						THIS = { set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^0 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^0 }
+							set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^1 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^1 }
+							set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^2 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^2 }
+							set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^3 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^3 }
+							clear_variable = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^0
+							clear_variable = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^1
+							clear_variable = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^2
+							clear_variable = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^3
+						} }
 			}
 		}
 		ELSE = {	# Something happened that meant this piece hasn't
@@ -280,6 +296,14 @@ POL_se_LEG_vote_finished = {
 				# stimpak
 					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
 						THIS = { custom_effect_tooltip = stimulation_package_rejected }
+					}
+				# civ sec spending
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
+						THIS = { custom_effect_tooltip = civ_sec_spending_adjustments_rejected }
+					}
+				# civ socl spending
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
+						THIS = { custom_effect_tooltip = civ_socl_spending_adjustments_rejected }
 					}
 			}
 		}

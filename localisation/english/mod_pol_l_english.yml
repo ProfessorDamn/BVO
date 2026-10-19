@@ -48,4 +48,10 @@
     POL_tt_content_legislative_coalitions_law_index_4:0 "[GetTag]"
      POL_tt_content_legislative_coalitions_law_name_4:0 "[GetYear] Stimulus Proposal"
       POL_tt_content_legislative_coalitions_law_content_4:0 "STIMULUS\n\n[?ECON_var_nat_GDP_stimulus_B] B, stimulus % of GDP expected & to be recalculated when bill passes [?ECON_var_nat_GDP_stimulus_pct_proposal|%] ([?ECON_var_nat_GDP_stimulus_type_proposal])"
+    POL_tt_content_legislative_coalitions_law_index_5:0 "[GetTag]"
+     POL_tt_content_legislative_coalitions_law_name_5:0 "[GetYear] Budget Proposal"
+      POL_tt_content_legislative_coalitions_law_content_5:0 "CIVILIAN/SECURITY\n\nPolicing [?POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^5|%] >> [?POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^5|%]\nPrisons [?POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6|%] >> [?POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^6|%]"
+    POL_tt_content_legislative_coalitions_law_index_6:0 "[GetTag]"
+     POL_tt_content_legislative_coalitions_law_name_6:0 "[GetYear] Budget Proposal"
+      POL_tt_content_legislative_coalitions_law_content_6:0 "CIVILIAN/SOCIAL\n\nEducation [?POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^0|%] >> [?POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^0|%]\nHealthcare [?POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^1|%] >> [?POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^1|%]\nPensions [?POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^2|%] >> [?POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^2|%]\nUnemployment [?POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^3|%] >> [?POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^3|%]"
     

@@ -8,6 +8,10 @@ defined_text = { name = ECON_cWT_content_legislation_law_name
 		localization_key = POL_tt_content_legislative_coalitions_law_index_3 }
 	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 4 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_4 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 5 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_index_5 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 6 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_index_6 }
 	text = { trigger = { NOT = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
@@ -19,6 +23,10 @@ defined_text = { name = ECON_cWT_content_legislation_law_name
 		localization_key = POL_tt_content_legislative_coalitions_law_name_3 }
 	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 4 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_4 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 5 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_name_5 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 6 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_name_6 }
 	text = { trigger = { NOT = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
@@ -30,6 +38,10 @@ defined_text = { name = ECON_cWT_content_legislation_law_content
 		localization_key = POL_tt_content_legislative_coalitions_law_content_3 }
 	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^MOD_cWT_var_ECON_sub_legislation_sub = 4 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_4 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^MOD_cWT_var_ECON_sub_legislation_sub = 5 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_content_5 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^MOD_cWT_var_ECON_sub_legislation_sub = 6 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_content_6 }
 	text = { trigger = { NOT = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "No economic bills are currently being prepared." }
