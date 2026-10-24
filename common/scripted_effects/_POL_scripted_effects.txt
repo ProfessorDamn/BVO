@@ -275,6 +275,19 @@ POL_se_LEG_vote_finished = {
 							clear_variable = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^2
 							clear_variable = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^3
 						} }
+				# mil ground spending
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 7 } } 
+						THIS = { 
+							set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^0 }
+							set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^1 }
+							set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^2 }
+							set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^3 }
+							clear_variable = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^0
+							clear_variable = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^1
+							clear_variable = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^2
+							clear_variable = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^3
+						}
+					}
 			}
 		}
 		ELSE = {	# Something happened that meant this piece hasn't
@@ -304,6 +317,10 @@ POL_se_LEG_vote_finished = {
 				# civ socl spending
 					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
 						THIS = { custom_effect_tooltip = civ_socl_spending_adjustments_rejected }
+					}
+				# mil ground spending
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 7 } } 
+						THIS = { custom_effect_tooltip = mil_ground_spending_rejected }
 					}
 			}
 		}
