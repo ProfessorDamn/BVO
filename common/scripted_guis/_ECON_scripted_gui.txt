@@ -145,18 +145,6 @@ scripted_gui = {
 					ECON_cWT_RSV_spending_scrollbox_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub_budget = 0 } }
 					ECON_cWT_RSV_budget_civ_scrollbox_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub_budget = 1 } }
 					ECON_cWT_RSV_budget_mil_scrollbox_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 } }
-						
-					ECON_cWT_RSV_civ_spending_exec_button_click = { IF = { limit = { NOT = { has_country_flag = tax_bills_set } NOT = { has_country_flag = is_voting } }
-																		set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^1 = ECON_arr_nat_REV_tax_rates_proposal_pct^1 }	# income
-																		set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^2 = ECON_arr_nat_REV_tax_rates_proposal_pct^2 }	# impoverished income
-																		set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^3 = ECON_arr_nat_REV_tax_rates_proposal_pct^3 }	# business
-																		set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^4 = ECON_arr_nat_REV_tax_rates_proposal_pct^4 }	# tariff
-																		add_to_array = { ECON_arr_nat_LEG_laws_index = 3 }
-																		set_country_flag = tax_bills_set
-																		log = "vote sent!"
-																		
-																		set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 } }
-																 	ELSE = { log = "vote not sent!" } }
 					}
 			}
 				ECON_cWT_RSV_spending_scrollbox = { window_name = "ECON_cWT_RSV_spending_scrollbox" 
@@ -165,7 +153,19 @@ scripted_gui = {
 					visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 0 } }
 
 					effects = {
+						ECON_cWT_RSV_civ_spending_exec_button_click = { IF = { limit = { NOT = { has_country_flag = tax_bills_set } NOT = { has_country_flag = is_voting } }
+																			set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^1 = ECON_arr_nat_REV_tax_rates_proposal_pct^1 }	# income
+																			set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^2 = ECON_arr_nat_REV_tax_rates_proposal_pct^2 }	# impoverished income
+																			set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^3 = ECON_arr_nat_REV_tax_rates_proposal_pct^3 }	# business
+																			set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^4 = ECON_arr_nat_REV_tax_rates_proposal_pct^4 }	# tariff
+																			add_to_array = { ECON_arr_nat_LEG_laws_index = 3 }
+																			set_country_flag = tax_bills_set
+																			log = "vote sent!"
+																			
+																			set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 } }
+																		ELSE = { log = "vote not sent!" } }
 						ECON_cWT_RSV_civ_spending_reset_button_click = { set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = ECON_arr_nat_REV_tax_rates_pct^4 } }
+						
 						# Income tax
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_.1%_click" = { 
@@ -488,13 +488,6 @@ scripted_gui = {
 						context_type = player_context	parent_window_name = "ECON_cWT"
 
 						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 }	check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 1 } }
-						# POLICIES_arr_nat_ARM_spending_unit_K [^0 [infantry & inf spt bn (50K)], ^1 [cav, light infantry & irregulars bn (40K)], ^2 [ground SF bn (75K)], ^3 [mot & mot inf spt bn (60K)], ^4 [APC bn (70K)], ^5 [IFV bn (130K)], ^6 [MBT bn (250K)], ^7 [heli spt coys (50K)], ^8 [other spt coys (10K)]] FIXED
-						# POLICIES_arr_nat_ARM_sorted_units
-						# POLICIES_arr_nat_ARM_spending_unit_modifier_pct [^99 [general]]
-						# POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct [^0 [^0 & ^1], ^1 [^2, ^3, ^4], ^2 [^5, ^6], ^3 [^7, ^8]]
-								# POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal [menu set, transferred]
-								# POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_min
-								# POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max
 						effects = {
 							ECON_cWT_RSV_budget_mil_scrollbox_ARM_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_army_ground_set } } 
 																						set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^0 }
@@ -570,6 +563,87 @@ scripted_gui = {
 									"ECON_cWT_RSV_budget_mil_scrollbox_ARM_support_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^3 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max^3 } } 
 									"ECON_cWT_RSV_budget_mil_scrollbox_ARM_support_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^3 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max^3 } }
 									"ECON_cWT_RSV_budget_mil_scrollbox_ARM_support_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^3 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max^3 } }
+						}
+					}
+					ECON_cWT_RSV_budget_mil_scrollbox_NAV_subrates = { window_name = "ECON_cWT_RSV_budget_mil_scrollbox_NAV_subrates" 
+						context_type = player_context	parent_window_name = "ECON_cWT"
+
+						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 }	check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 2 } }
+						effects = {
+							ECON_cWT_RSV_budget_mil_scrollbox_NAV_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_army_nav_set } } 
+																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 }
+																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 }
+																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 }
+																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 }
+																						add_to_array = { ECON_arr_nat_LEG_laws_index = 8 }
+																						set_country_flag = expense_army_nav_set
+																						log = "vote sent!"
+																						
+																						set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 } } }
+							ECON_cWT_RSV_budget_mil_scrollbox_NAV_reset_button_click = { set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^0 }
+																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 }
+																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 }
+																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^3 } }
+							# Submarine spending
+								# Cut
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^0 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^0 } }
+								# Raise
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^0 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^0 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^0 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^0 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^0 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_sub_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^0 } }
+							# Minors spending
+								# Cut
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^1 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^1 } }
+								# Raise
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^1 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^1 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^1 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^1 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^1 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_minor_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^1 } }
+							# Majors spending
+								# Cut
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^2 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^2 } }
+								# Raise
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^2 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^2 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^2 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^2 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^2 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_major_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^2 } }
+							# CV spending
+								# Cut
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_minus_.1%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_minus_.2%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_minus_.5%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_minus_1%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_minus_5%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^3 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_minus_10%_click" = { subtract_from_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 min = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^3 } }
+								# Raise
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_plus_.1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.001 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^3 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_plus_.2%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.002 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^3 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_plus_.5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.005 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^3 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_plus_1%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.01 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^3 } } 
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_plus_5%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.05 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^3 } }
+									"ECON_cWT_RSV_budget_mil_scrollbox_NAV_carrier_plus_10%_click" = { add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = 0.1 }	clamp_variable = { var = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 max = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max^3 } }
 						}
 					}
 		ECON_cWT_content_allocation = { window_name = "ECON_cWT_content_allocation"
@@ -701,19 +775,19 @@ scripted_gui = {
 					ELSE = { set_variable = { MOD_cWT_var_ECON_sub_legislation_sub = i } }
 				}
 				ECON_cWT_content_legislation_exec_button_click = {
-					IF = { limit = { NOT = { has_country_flag = is_voting } } 
+					IF = { limit = { NOT = { has_country_flag = is_voting }	has_variable = ECON_arr_nat_LEG_laws_index } 
 						for_each_loop = { array = ECON_arr_nat_LEG_laws_index
 							index = i
 
 							add_to_array = { array = POL_arr_nat_LEG_laws_index value = ECON_arr_nat_LEG_laws_index^i }
 						}
 						POL_se_LEG_vote = yes
-						clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_army_ground_set
+						clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_army_ground_set	clr_country_flag = expense_army_nav_set
 						set_variable = { MOD_cWT_var_POL_toggle = 1 } set_variable = { MOD_cWT_var_POL_sub = 1 } set_variable = { MOD_cWT_var_POL_LEG_sub = 1 }
 						log = "vote sent"
 					}
 				}
-				ECON_cWT_content_legislation_obliterate_button_click = { clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_social_bill_set	clr_country_flag = expense_army_ground_set }
+				ECON_cWT_content_legislation_obliterate_button_click = { clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_social_bill_set	clr_country_flag = expense_army_ground_set	clr_country_flag = expense_army_nav_set }
 			}
 		}
 

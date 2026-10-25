@@ -92,6 +92,11 @@
 		# POLICIES_arr_nat_ARM_spending_ship_K [^0 [submarines (30K)], ^1 [corvettes & frigates (20K)], ^2 [destroyers (50K)], ^3 [cruisers (100K)], ^4 [battle -cruisers & -ships (250K)], ^5 [aircraft carriers (500K)]]
 			# POLICIES_arr_nat_ARM_sorted_ships
 			# POLICIES_arr_nat_ARM_spending_ships_modifier_pct [^99 [general]]
+			# POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct [^0 [^0], ^1 [^1, ^2], ^2 [^3, ^4], ^3 [^5]]
+					# POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B [manually set, any changes require some retinkering]
+					# POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal [menu set, transferred]
+					# POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min
+					# POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max
 		# POLICIES_arr_nat_ARM_spending_air_K [^0 [fighter (3K)], ^1 [attacker (3K)], ^2 [int (4K)], ^3 [nav (4K)], ^4 [multirole (6K)], ^5 [tac (10K)], ^6 [strat (20K)], ^7 [transport (10K)]]
 			# POLICIES_arr_nat_ARM_sorted_aircrafts
 			# POLICIES_arr_nat_ARM_spending_air_modifier_pct [^99 [general]]
@@ -325,6 +330,10 @@ ECON_sE_init = {
 		set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^0 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^2 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^3 }	
 		set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_min^0 = 0.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_min^1 = 0.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_min^2 = 0.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_min^3 = 0.5 }	
 		set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max^0 = 1.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max^1 = 1.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max^2 = 1.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_max^3 = 1.5 }	
+	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^0 = 1 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 = 1 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 = 1 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^3 = 1 }	
+		set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^0 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^3 }	
+		set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^0 = 0.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^1 = 0.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^2 = 0.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_min^3 = 0.5 }	
+		set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^0 = 1.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^1 = 1.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^2 = 1.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_max^3 = 1.5 }	
 	set_variable = { ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^1 = 1 }	set_variable = { ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^3 = 1 }
 	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = ECON_arr_nat_REV_tax_rates_pct^4 }
 }
@@ -653,48 +662,65 @@ ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 				set_variable = { ECON_arr_nat_EXP_sources_B^1 = ECON_arr_nat_EXP_military_B^0 }
 
 			set_variable = { ECON_arr_nat_EXP_military_B^1 = 0 }	# naval
+				# vis
+					set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^0 = 0 }
+					set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^1 = 0 }
+					set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^2 = 0 }
+					set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^3 = 0 }
 				# Submarines
 				set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_sorted_ships^0 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ship_K^0 }
 						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = 1000 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^0 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^0 }
 						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^0 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 }
 				# corvettes & frigates
 				set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_sorted_ships^1 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ship_K^1 }
 						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = 1000 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^1 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 }
 						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 }
 				# destroyers
 				set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_sorted_ships^2 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ship_K^2 }
 						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = 1000 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^2 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 }
 						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 }
 				# cruisers
 				set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_sorted_ships^3 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ship_K^3 }
 						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = 1000 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^3 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 }
 						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^2 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 }
 				# battle -cruisers & -ships
 				set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_sorted_ships^4 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ship_K^4 }
 						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = 1000 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^4 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 }
 						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^2 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 }
 				# aircraft carriers
 				set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_sorted_ships^5 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ship_K^5 }
 						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = 1000 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^5 }
 						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^3 }
 						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^3 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 }
 				add_to_variable = { ECON_arr_nat_EXP_sources_B^1 = ECON_arr_nat_EXP_military_B^1 }
 
 			set_variable = { ECON_arr_nat_EXP_military_B^2 = 0 }	# air force
