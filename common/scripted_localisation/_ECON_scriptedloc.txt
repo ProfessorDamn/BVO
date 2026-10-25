@@ -16,6 +16,8 @@ defined_text = { name = ECON_cWT_content_legislation_law_name
 		localization_key = POL_tt_content_legislative_coalitions_law_index_7 }
 	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 8 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_8 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 9 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_index_9 }
 	text = { trigger = { NOT = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
@@ -35,6 +37,8 @@ defined_text = { name = ECON_cWT_content_legislation_law_name
 		localization_key = POL_tt_content_legislative_coalitions_law_name_7 }
 	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 8 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_8 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 9 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_name_9 }
 	text = { trigger = { NOT = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
@@ -54,6 +58,8 @@ defined_text = { name = ECON_cWT_content_legislation_law_content
 		localization_key = POL_tt_content_legislative_coalitions_law_content_7 }
 	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^MOD_cWT_var_ECON_sub_legislation_sub = 8 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_8 }
+	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^MOD_cWT_var_ECON_sub_legislation_sub = 9 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_content_9 }
 	text = { trigger = { NOT = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "No economic bills are currently being prepared." }

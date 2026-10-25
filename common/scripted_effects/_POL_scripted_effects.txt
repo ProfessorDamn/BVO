@@ -299,6 +299,16 @@ POL_se_LEG_vote_finished = {
 							clear_variable = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^2
 							clear_variable = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^3
 						} }
+				# mil air spending
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 9 } } 
+						THIS = { 
+							set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^0 }
+							set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^1 }
+							set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^2 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^2 }
+							clear_variable = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^0
+							clear_variable = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^1
+							clear_variable = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^2
+						} }
 			}
 		}
 		ELSE = {	# Something happened that meant this piece hasn't
@@ -336,6 +346,10 @@ POL_se_LEG_vote_finished = {
 				# mil naval spending
 					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 8 } } 
 						THIS = { custom_effect_tooltip = mil_naval_spending_rejected }
+					}
+				# mil air spending
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 9 } } 
+						THIS = { custom_effect_tooltip = mil_air_spending_rejected }
 					}
 			}
 		}

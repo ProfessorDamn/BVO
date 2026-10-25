@@ -25,21 +25,21 @@ on_actions = {
 	} }
 	on_daily = { 
 		effect = {
-		ECON_sE_count = yes
-		
-		ECON_sE_accounting = yes
-			
-		
-		ECON_sE_GDP = yes
-		
+				ECON_sE_count = yes
+				
+				ECON_sE_accounting = yes
+					
+				
+				ECON_sE_GDP = yes
+				
 
-		ECON_sE_final_GDP_mods = yes
+				ECON_sE_final_GDP_mods = yes
 
-		ECON_sE_GDP_rate = yes
+				ECON_sE_GDP_rate = yes
 
-		ECON_sE_PUs = yes
+				ECON_sE_PUs = yes
 
 
-		ECON_sE_chart = yes
+				ECON_sE_chart = yes
 	} }
 }

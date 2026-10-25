@@ -1495,6 +1495,323 @@ guiTypes = {
 									}
 							
 							}
+						containerWindowType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_subrates"
+							position = { x = 395 y = 325 }	size = { width = 395 height = 260 }	orientation = UPPER_LEFT
+							background = { name = "ECON_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
+
+							clipping = yes	verticalScrollbar = "left_vertical_slider"	autohide_scrollbars = yes	#margin = { bottom = 10 }
+							
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_reset_button"
+								position = { x = 18 y = 5 }	size = { width = 60 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+								orientation = UPPER_LEFT
+								
+								buttonFont = DOSVGA_16
+								buttonText = "Reset"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_exec_button"	# Send to Central Bank? Vote through Parliament? Both?
+								position = { x = 125 y = 5 }	size = { width = 60 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+								orientation = UPPER_LEFT
+								
+								buttonFont = DOSVGA_16
+								buttonText = "Exec."
+							}
+
+							instantTextBoxType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_text"
+								position = { x = 10 y = 32 }	maxWidth = 100
+								format = left	font = DOSVGA_12
+								text = "Light"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light"
+								position = { x = 5 y = 45 }	size = { width = 70 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0|1-] B"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_mult_fixed"
+								position = { x = 75 y = 45 }	size = { width = 50 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0|1+%]"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_mult_plan"
+								position = { x = 235 y = 40 }	size = { width = 50 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^0|1+%]"	# display variable to be modified & sent to execute here
+							}
+								# cut spending
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_minus_.1%"
+										position = { x = 130 y = 30 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_minus_.2%"
+										position = { x = 165 y = 30 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.2"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_minus_.5%"
+										position = { x = 200 y = 30 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_minus_1%"
+										position = { x = 130 y = 50 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_minus_5%"
+										position = { x = 165 y = 50 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_minus_10%"
+										position = { x = 200 y = 50 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-10"
+									}
+								# increase spending
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_plus_.1%"
+										position = { x = 290 y = 30 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_plus_.2%"
+										position = { x = 325 y = 30 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.2"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_plus_.5%"
+										position = { x = 360 y = 30 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_plus_1%"
+										position = { x = 290 y = 50 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_plus_5%"
+										position = { x = 325 y = 50 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_light_plus_10%"
+										position = { x = 360 y = 50 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+10"
+									}
+							
+							instantTextBoxType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_text"
+								position = { x = 10 y = 82 }	maxWidth = 100
+								format = left	font = DOSVGA_12
+								text = "Medium"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium"
+								position = { x = 5 y = 95 }	size = { width = 70 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^1|1-] B"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_mult_fixed"
+								position = { x = 75 y = 95 }	size = { width = 50 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1|1+%]"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_mult_plan"
+								position = { x = 235 y = 90 }	size = { width = 50 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^1|1+%]"	# display variable to be modified & sent to execute here
+							}
+								# cut spending
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_minus_.1%"
+										position = { x = 130 y = 80 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_minus_.2%"
+										position = { x = 165 y = 80 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.2"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_minus_.5%"
+										position = { x = 200 y = 80 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_minus_1%"
+										position = { x = 130 y = 100 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_minus_5%"
+										position = { x = 165 y = 100 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_minus_10%"
+										position = { x = 200 y = 100 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-10"
+									}
+								# increase spending
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_plus_.1%"
+										position = { x = 290 y = 80 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_plus_.2%"
+										position = { x = 325 y = 80 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.2"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_plus_.5%"
+										position = { x = 360 y = 80 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_plus_1%"
+										position = { x = 290 y = 100 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_plus_5%"
+										position = { x = 325 y = 100 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_medium_plus_10%"
+										position = { x = 360 y = 100 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+10"
+									}
+							
+							instantTextBoxType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_text"
+								position = { x = 10 y = 122 }	maxWidth = 100
+								format = left	font = DOSVGA_12
+								text = "Heavy"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy"
+								position = { x = 5 y = 135 }	size = { width = 70 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^2|1-] B"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_mult_fixed"
+								position = { x = 75 y = 135 }	size = { width = 50 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^2|1+%]"
+							}
+							buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_mult_plan"
+								position = { x = 235 y = 130 }	size = { width = 50 height = 20 }
+								quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
+
+								buttonFont = DOSVGA_16	buttonText = "[?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^2|1+%]"	# display variable to be modified & sent to execute here
+							}
+								# cut spending
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_minus_.1%"
+										position = { x = 130 y = 120 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_minus_.2%"
+										position = { x = 165 y = 120 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.2"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_minus_.5%"
+										position = { x = 200 y = 120 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-0.5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_minus_1%"
+										position = { x = 130 y = 140 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_minus_5%"
+										position = { x = 165 y = 140 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_minus_10%"
+										position = { x = 200 y = 140 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "-10"
+									}
+								# increase spending
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_plus_.1%"
+										position = { x = 290 y = 120 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_plus_.2%"
+										position = { x = 325 y = 120 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.2"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_plus_.5%"
+										position = { x = 360 y = 120 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+0.5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_plus_1%"
+										position = { x = 290 y = 140 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+1"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_plus_5%"
+										position = { x = 325 y = 140 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+5"
+									}
+									buttonType = { name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_heavy_plus_10%"
+										position = { x = 360 y = 140 }	size = { width = 30 height = 20 } 
+										quadTextureSprite = "GFX_MOD_cWT_DOS_btn"	orientation = UPPER_LEFT
+
+										buttonFont = DOSVGA_12	buttonText = "+10"
+									}
+							}
 					containerWindowType = { name = "ECON_cWT_RSV_budget_civ_scrollbox"
 						position = { x = 160 y = 325 }	size = { width = 630	height = 260 }
 						background = { name = "ECON_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
