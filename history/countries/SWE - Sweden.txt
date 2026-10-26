@@ -128,6 +128,7 @@ if = {
 SWE = {
 # POL STUFF
 	set_variable = { MOD_cWT_var_POL_parliament_disp_type = 1 }	# allows westminster block style parliament by default
+	set_variable = { POL_var_nat_LEG_electoral_threshold = 0.04 }
 # ECON STUFF
 	set_variable = { ECON_arr_nat_GDP_growth_pct^3 = 0.1344 }
 	#set_variable = { ECON_arr_nat_inflation_pct_monthly^0 = 0.00585 }
