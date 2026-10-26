@@ -67,6 +67,7 @@ parliament_gui_initial = {
 # elections hooray
 POL_se_LEG_elections_seat_allocation = {
 	#clear_array = POL_arr_nat_LEG_seats
+	IF = { limit = { check_variable = { POL_var_nat_LEG_electoral_threshold = 0 } } set_variable = { POL_var_nat_LEG_electoral_threshold = 0.005 } }
 	set_temp_variable = { total_seats_calculated = 0 }
 
 	IF = { limit = { check_variable = { POL_var_nat_LEG_seats_total = 0 } }
@@ -76,17 +77,32 @@ POL_se_LEG_elections_seat_allocation = {
 		index = i	value = v
 
 		set_variable = { POL_arr_nat_LEG_votes_pct^i = POL_arr_nat_LEG_parties_electorate_support_pct^i }
+
+		IF = { limit = { check_variable = { POL_arr_nat_LEG_votes_pct^i < POL_var_nat_LEG_electoral_threshold } } 
+			set_temp_variable = { distributed_votes_pct = POL_arr_nat_LEG_votes_pct^i }
+				set_temp_variable = { divisor = 10 }
+				subtract_from_temp_variable = { divisor = 1 }
+			divide_temp_variable = { distributed_votes_pct = divisor }
+			for_each_loop = { array = POL_arr_nat_LEG_parties
+				index = ii
+				
+				IF = { limit = { check_variable = { ii = i } } }
+				ELSE = { add_to_variable = { POL_arr_nat_LEG_votes_pct^ii = distributed_votes_pct } } }
+		}
 	}
 
 	for_each_loop = { array = POL_arr_nat_LEG_parties	# calc seats
 		index = i	value = v
 
-		set_variable = { POL_arr_nat_LEG_seats^i = POL_var_nat_LEG_seats_total }
-			multiply_variable = { POL_arr_nat_LEG_seats^i = POL_arr_nat_LEG_votes_pct^i }
-			round_variable = POL_arr_nat_LEG_seats^i
-			add_to_temp_variable = { total_seats_calculated = POL_arr_nat_LEG_seats^i } }
+		IF = { limit = { check_variable = { POL_arr_nat_LEG_votes_pct^i < POL_var_nat_LEG_electoral_threshold } }
+			set_variable = { POL_arr_nat_LEG_seats^i = 0 }  }
+		ELSE = { set_variable = { POL_arr_nat_LEG_seats^i = POL_var_nat_LEG_seats_total }
+				multiply_variable = { POL_arr_nat_LEG_seats^i = POL_arr_nat_LEG_votes_pct^i }
+				round_variable = POL_arr_nat_LEG_seats^i
+				add_to_temp_variable = { total_seats_calculated = POL_arr_nat_LEG_seats^i } } }
+		
 	
-	IF = { limit = { check_variable = { total_seats_calculated > POL_var_nat_LEG_seats_total } }
+	IF = { limit = { check_variable = { total_seats_calculated > POL_var_nat_LEG_seats_total } }	# will require proper distribution later
 		subtract_from_temp_variable = { total_seats_calculated = POL_var_nat_LEG_seats_total }
 		for_each_loop = { array = POL_arr_nat_LEG_seats
 			index = i	value = v	break = b
