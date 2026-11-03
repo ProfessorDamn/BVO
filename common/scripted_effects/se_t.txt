@@ -1,0 +1,51 @@
+# experimental functions 101
+
+se_t1 = {
+	#every_character = {
+	#	set_temp_variable = { t1a = 15 }
+	#		IF = { limit = { is_character = SWE_char_Olof_Palme }
+	#			set_temp_variable = { portrait_code = token:THIS }
+	#			set_variable = { t1 = THIS }
+	#			set_temp_variable = { t2 = token:SWE_char_Olof_Palme_prog_statsminister }
+	#			log = "1 [?t1]"
+	#			log = "2 [?t1.GetName]"
+	#			log = "3 [?t1.GetTokenKey]"
+	#			log = "4 [?t1:character_name]"
+	#			log = "5 [?t1.GetName]"
+	#			log = "6 [?portrait_code]"
+	#			log = "7 [?portrait_code.GetTokenKey]"
+	#			log = "8 [?THIS:t1a]"
+	#			log = "9 [?t2]"
+	#			log = "10 [?t2.character_name]"
+	#		}
+	#}
+	#SWE_char_Olof_Palme = { #set_variable = { token_as_var = token:SWE_char_Olof_Palme }
+	#	log = "11 [?token_as_var]"
+	#	log = "12 [?token_as_var.GetTokenKey]"
+	#	set_temp_variable = { t2 = THIS.GetTokenKey }
+	#	log = "13 [?t2]"
+	#}
+	every_country = {
+		every_character = {
+			IF = { limit = { is_character_slot = head_of_government }
+				log = "14 [?token_as_var]"
+				log = "15 [?token_as_var.GetName]"
+				log = "16 [?token_as_var.GetTokenKey]"
+				log = "17 [?portrait_version]"
+				set_variable = { PREV.head_of_government_token_as_var = token_as_var }
+				set_variable = { PREV.portrait_version = portrait_version }
+				log = "18 [?PREV.head_of_government_token_as_var]"
+				log = "19 [?PREV.head_of_government_token_as_var.GetName]"
+				log = "20 [?PREV.head_of_government_token_as_var.GetTokenKey]"
+				log = "21 [?PREV.portrait_version]"
+			}
+		} 
+	}
+}
+se_t2 = {
+	SWE_char_Olof_Palme = { set_variable = { token_as_var = token:SWE_char_Olof_Palme }
+							set_variable = { portrait_version = 0 } }
+}
+se_t3 = {
+	THIS = { log = "1 [?head_of_government_token_as_var.GetDesc]" }
+}

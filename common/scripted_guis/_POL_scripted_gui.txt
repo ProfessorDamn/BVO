@@ -180,6 +180,9 @@ scripted_gui = {
 			triggers = {
 
 			}
+			properties = {
+				POL_cWT_content_executive_head_of_govt = { image = "GFX_[?head_of_government_token_as_var.GetTokenKey]_portrait_v[?portrait_version]" }
+			}
 		}
 		POL_cWT_content_assorted_laws = { window_name = "POL_cWT_content_assorted_laws"
 			context_type = player_context	parent_window_name = "POL_cWT"

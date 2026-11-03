@@ -182,8 +182,12 @@ set_popularities = {
 set_convoys = 25
 
 
-#recruit_character = SWE_per_albin_hansson
-recruit_character = SWE_char_Olof_Palme_prog	# sorry Per Albin you're dead.
+#recruit_character = SWE_per_albin_hansson	# sorry Per Albin you're dead.
+recruit_character = SWE_char_Gustaf_VI_Adolf
+recruit_character = SWE_char_Olof_Palme
+	activate_advisor = SWE_char_Olof_Palme
+	SWE_char_Olof_Palme = { set_variable = { token_as_var = token:SWE_char_Olof_Palme }
+							set_variable = { portrait_version = 0 } }
 recruit_character = SWE_sven_olov_lindholm
 recruit_character = SWE_sven_linderot 
 recruit_character = SWE_folke_hogberg #NOT U

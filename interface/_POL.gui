@@ -530,6 +530,31 @@ guiTypes = {
 			containerWindowType = { name = "POL_cWT_content_executive"	# who holds the executive power?
 				position = { x = 155 y = 60 }	size = { width = 640 height = 535 }	orientation = UPPER_LEFT
 				background = { name = "POL_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
+					instantTextboxType = { name = "POL_cWT_content_executive_head_of_govt_text"
+						position = { x = 0 y = 15 }	maxWidth = 200	maxHeight = 16
+						font = "DOSVGA_16"	format = centre
+						text = "HEAD OF GOVERNMENT"
+					}
+						iconType = { name = "POL_cWT_content_executive_head_of_govt"
+							position = { x = 20 y = 40 }
+							spriteType = "GFX_leader_unknown"
+						}
+						instantTextboxType = { name = "debug"
+							position = { x = 180 y = 40 }	maxWidth = 100	maxHeight = 16
+							font = "Arial12"	format = left
+							text = "GFX_[?head_of_government_token_as_var.GetTokenKey]_portrait_v[?portrait_version]"
+						}
+						instantTextboxType = { name = "POL_cWT_content_executive_head_of_govt_name"
+							position = { x = 0 y = 255 }	maxWidth = 200	maxHeight = 16
+							font = "DOSVGA_15"	format = centre
+							text = "[?head_of_government_token_as_var.GetTokenLocalizedKey]"
+						}
+						instantTextboxType = { name = "POL_cWT_content_executive_head_of_govt_desc"
+							position = { x = 5 y = 275 }	maxWidth = 190	maxHeight = 200
+							scrollbartype = "standardtext_slider"
+							font = "DOSVGA_12"	format = left
+							text = "[?head_of_government_token_as_var.desc]"
+						}
 			}
 			containerWindowType = { name = "POL_cWT_content_assorted_laws"
 				position = { x = 155 y = 60 }	size = { width = 640 height = 535 }	orientation = UPPER_LEFT

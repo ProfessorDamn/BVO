@@ -348,11 +348,11 @@ POL_se_LEG_vote_finished = {
 						THIS = { custom_effect_tooltip = stimulation_package_rejected }
 					}
 				# civ sec spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 5 } } 
 						THIS = { custom_effect_tooltip = civ_sec_spending_adjustments_rejected }
 					}
 				# civ socl spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
+					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 6 } } 
 						THIS = { custom_effect_tooltip = civ_socl_spending_adjustments_rejected }
 					}
 				# mil ground spending
