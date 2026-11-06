@@ -1,4 +1,6 @@
 ﻿l_english:
+  POL_cWT_content_executive_head_of_govt_desc:0 "[POL_cWT_content_executive_head_of_govt_desc]"
+
   parliament_main_icon_tt:0 "[GetParliamentSeatName] - [GetParliamentPartyName]"
   parliament_seat_text:0 "Seat [?temp_seat|Y0]"
   parliament_member_text:0 "[GetParliamentPartyName] - [GetParliamentLongPartyName] - [?parliament_seat_array^parliament_member_index] Seats"
@@ -64,3 +66,4 @@
      POL_tt_content_legislative_coalitions_law_name_9:0 "[GetYear] Budget Proposal"
       POL_tt_content_legislative_coalitions_law_content_9:0 "MILITARY/AIR\n\nTakes effect on first day of first month after the vote.\nLight [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0|%] >> [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^0|%]\nMedium [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1|%] >> [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^1|%]\nHeavy [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^2|%] >> [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^2|%]"
     
+  #POL_cWT_content_executive_head_of_govt_name:0 "[?head_of_government_token_as_var]"

@@ -13,4 +13,7 @@ spriteTypes = {
 	spriteType = { name = "GFX_SWE_char_Gustav_VI_Adolf_portrait_v0"	# https://commons.wikimedia.org/wiki/File:King_Gustaf_VI_Adolf_in_1967_OLM-2012-8-6732.jpg#/media/File:King_Gustaf_VI_Adolf_in_1967_OLM-2012-8-6732.jpg
 		textureFile = "gfx/characters/SWE/GFX_SWE_char_Gustav_VI_Adolf_portrait_v0.dds"
 	}
+	spriteType = { name = "GFX_SWE_char_Thorbjorn_Falldin_portrait_v0" 	# https://commons.wikimedia.org/wiki/File:Falldin.JPG
+		textureFile = "gfx/characters/SWE/GFX_SWE_char_Thorbjorn_Falldin_portrait_v0.dds"
+	}
 }

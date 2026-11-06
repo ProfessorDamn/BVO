@@ -64,7 +64,158 @@ parliament_gui_initial = {
 	POL_se_LEG_set_up_coalitions = yes
 }
 
-# elections hooray
+# ELECTIONS et al.
+# groundwork - start
+POL_se_LEG_elections_start = {
+	
+}
+# support visualisation
+POL_se_LEG_elections_support_visualisation = {
+	clear_variable = com_popularities	clear_variable = soc_popularities	clear_variable = prog_popularities	clear_variable = soclib_popularities	clear_variable = marktlib_popularities	clear_variable = con_popularities	clear_variable = pat_popularities	clear_variable = desp_popularities	clear_variable = nat_popularities	clear_variable = fasc_popularities
+	clear_variable = popularities_total	clear_variable = missing_fraction	clear_variable = parties_with_popularity
+
+	# Subtract the serial n#s in POL_arr_nat_LEG_parties by 1. 
+	add_to_temp_array = { com_parties = 0 }
+	add_to_temp_array = { soc_parties = 1 }
+	add_to_temp_array = { prog_parties = 2 }
+	add_to_temp_array = { soclib_parties = 3 }
+	add_to_temp_array = { marktlib_parties = 4 }
+	add_to_temp_array = { con_parties = 5 }
+	add_to_temp_array = { pat_parties = 6 }
+	add_to_temp_array = { desp_parties = 7 }
+	add_to_temp_array = { nat_parties = 8 }
+	add_to_temp_array = { fasc_parties = 9 }
+
+	# com_parties
+		for_each_loop = { array = com_parties
+			index = i	value = v
+			
+			add_to_variable = { com_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { com_popularities = 100 }
+		add_to_variable = { popularities_total = com_popularities }
+		log = "com [?com_popularities] [?popularities_total]"
+	# soc_parties
+		for_each_loop = { array = soc_parties
+			index = i	value = v
+			
+			add_to_variable = { soc_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { soc_popularities = 100 }
+		add_to_variable = { popularities_total = soc_popularities }
+		log = "soc [?soc_popularities] [?popularities_total]"
+	# prog_parties
+		for_each_loop = { array = prog_parties
+			index = i	value = v
+			
+			add_to_variable = { prog_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { prog_popularities = 100 }
+		add_to_variable = { popularities_total = prog_popularities }
+		log = "prog [?prog_popularities] [?popularities_total]"
+	# soclib_parties
+		for_each_loop = { array = soclib_parties
+			index = i	value = v
+			
+			add_to_variable = { soclib_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { soclib_popularities = 100 }
+		add_to_variable = { popularities_total = soclib_popularities }
+		log = "soclib [?soclib_popularities] [?popularities_total]"
+	# marktlib_parties
+		for_each_loop = { array = marktlib_parties
+			index = i	value = v
+			
+			add_to_variable = { marktlib_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { marktlib_popularities = 100 }
+		add_to_variable = { popularities_total = marktlib_popularities }
+		log = "marktlib [?marktlib_popularities] [?popularities_total]"
+	# con_parties
+		for_each_loop = { array = con_parties
+			index = i	value = v
+			
+			add_to_variable = { con_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { con_popularities = 100 }
+		add_to_variable = { popularities_total = con_popularities }
+		log = "con [?con_popularities] [?popularities_total]"
+	# pat_parties
+		for_each_loop = { array = pat_parties
+			index = i	value = v
+			
+			add_to_variable = { pat_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { pat_popularities = 100 }
+		add_to_variable = { popularities_total = pat_popularities }
+		log = "pat [?pat_popularities] [?popularities_total]"
+	# desp_parties
+		for_each_loop = { array = desp_parties
+			index = i	value = v
+			
+			add_to_variable = { desp_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { desp_popularities = 100 }
+		add_to_variable = { popularities_total = desp_popularities }
+		log = "desp [?desp_popularities] [?popularities_total]"
+	# nat_parties
+		for_each_loop = { array = nat_parties
+			index = i	value = v
+			
+			add_to_variable = { nat_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { nat_popularities = 100 }
+		add_to_variable = { popularities_total = nat_popularities }
+		log = "nat [?nat_popularities] [?popularities_total]"
+	# fasc_parties
+		for_each_loop = { array = fasc_parties
+			index = i	value = v
+			
+			add_to_variable = { fasc_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v } }
+		multiply_variable = { fasc_popularities = 100 }
+		add_to_variable = { popularities_total = fasc_popularities }
+		log = "fasc [?fasc_popularities] [?popularities_total]"
+
+	IF = { limit = { check_variable = { popularities_total < 100 } }
+		set_variable = { missing_fraction = 100 }
+		subtract_from_variable = { missing_fraction = popularities_total }
+		for_each_loop = { array = POL_arr_nat_LEG_parties
+			index = i
+
+			IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_electorate_support_pct^i > 0 } } add_to_variable = { parties_with_popularity = 1 } } }
+		log = "Parties with popularity [?parties_with_popularity], original missing_fraction [?missing_fraction]"
+		divide_variable = { missing_fraction = parties_with_popularity }
+		
+		set_variable = { popularities_total = 0 }
+		IF = { limit = { check_variable = { com_popularities > 0 } }	add_to_variable = { com_popularities = missing_fraction }	add_to_variable = { popularities_total = com_popularities } }	log = "[?com_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { soc_popularities > 0 } }	add_to_variable = { soc_popularities = missing_fraction }	add_to_variable = { popularities_total = soc_popularities } }	log = "[?soc_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { prog_popularities > 0 } }	add_to_variable = { prog_popularities = missing_fraction }	add_to_variable = { popularities_total = prog_popularities } }	log = "[?prog_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { soclib_popularities > 0 } }	add_to_variable = { soclib_popularities = missing_fraction }	add_to_variable = { popularities_total = soclib_popularities } }	log = "[?soclib_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { marktlib_popularities > 0 } }	add_to_variable = { marktlib_popularities = missing_fraction }	add_to_variable = { popularities_total = marktlib_popularities } }	log = "[?marktlib_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { con_popularities > 0 } }	add_to_variable = { con_popularities = missing_fraction }	add_to_variable = { popularities_total = con_popularities } }	log = "[?con_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { pat_popularities > 0 } }	add_to_variable = { pat_popularities = missing_fraction }	add_to_variable = { popularities_total = pat_popularities } }	log = "[?pat_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { desp_popularities > 0 } }	add_to_variable = { desp_popularities = missing_fraction }	add_to_variable = { popularities_total = desp_popularities } }	log = "[?desp_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { nat_popularities > 0 } }	add_to_variable = { nat_popularities = missing_fraction }	add_to_variable = { popularities_total = nat_popularities } }	log = "[?nat_popularities] [?popularities_total]"
+		IF = { limit = { check_variable = { fasc_popularities > 0 } }	add_to_variable = { fasc_popularities = missing_fraction }	add_to_variable = { popularities_total = fasc_popularities } }	log = "[?fasc_popularities] [?popularities_total]"
+
+		IF = { limit = { check_variable = { popularities_total < 100 } }	# TEMPORARY SOLUTION
+			set_temp_variable = { popularities_diff = 100 }
+			subtract_from_temp_variable = { popularities_diff = popularities_total }	add_to_variable = { popularities_total = popularities_diff }
+			add_to_variable = { com_popularities = popularities_diff }		log = "<100 [?com_popularities] [?popularities_total]"
+		}
+		ELSE_IF = { limit = { check_variable = { popularities_total > 100 } } }
+	}
+
+	set_popularities = {
+		com = com_popularities
+		soc = soc_popularities
+		prog = prog_popularities
+		soclib = soclib_popularities
+		marktlib = marktlib_popularities
+		con = con_popularities
+		pat = pat_popularities
+		desp = desp_popularities
+		nat = nat_popularities
+		fasc = fasc_popularities
+		
+		communism = 0
+		democratic = 0
+		neutrality = 0
+		fascism = 0
+	}
+}
+# seat alocation
 POL_se_LEG_elections_seat_allocation = {
 	#clear_array = POL_arr_nat_LEG_seats
 	IF = { limit = { check_variable = { POL_var_nat_LEG_electoral_threshold = 0 } } set_variable = { POL_var_nat_LEG_electoral_threshold = 0.05 } }
@@ -73,6 +224,7 @@ POL_se_LEG_elections_seat_allocation = {
 	IF = { limit = { check_variable = { POL_var_nat_LEG_seats_total = 0 } }
 		set_variable = { POL_var_nat_LEG_seats_total = 350 } }
 
+	POL_se_LEG_elections_support_visualisation = yes
 	for_each_loop = { array = POL_arr_nat_LEG_parties 	# assign support pct to vote pct
 		index = i	value = v
 

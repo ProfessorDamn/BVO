@@ -1,17 +1,80 @@
 guiTypes = {
+	containerWindowType = { name = "politics_tab_POL_cWT_head_of_state"
+		position = { x = 12 y = 50 }	size = { width = 168 height = 250 }
+		orientation = UPPER_LEFT	origo = upper_left
+
+		background = { name = "POL_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
+
+			iconType = { name = "POL_cWT_content_executive_head_of_govt"
+				position = { x = 6 y = 6 }
+				spriteType = "GFX_leader_unknown"
+				pdx_tooltip = "POL_cWT_content_executive_head_of_govt_desc"
+			}
+			instantTextboxType = { name = "debug"
+				position = { x = 180 y = 60 }	maxWidth = 100	maxHeight = 16
+				font = "Arial12"	format = left
+				text = "GFX_[?head_of_government_token_as_var.GetTokenKey]_portrait_v[?portrait_version]"
+			}
+			instantTextboxType = { name = "POL_cWT_content_executive_head_of_govt_name"
+				position = { x = 0 y = 226 }	maxWidth = 168	maxHeight = 16
+				font = "DOSVGA_15"	format = centre
+				text = "[?head_of_government_token_as_var.GetTokenLocalizedKey]"
+			}
+	}
+	containerWindowType = { name = "selected_country_view_diplomacy_POL_cWT_head_of_state"
+		position = { x = 12 y = 110 }	size = { width = 130 height = 170 }
+		orientation = UPPER_LEFT	origo = upper_left
+
+		background = { name = "POL_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
+
+			iconType = { name = "POL_cWT_content_executive_head_of_govt"
+				position = { x = 6 y = 6 }
+				spriteType = "GFX_leader_unknown"
+				pdx_tooltip = "POL_cWT_content_executive_head_of_govt_desc"
+				scale = 0.75
+			}
+			instantTextboxType = { name = "debug"
+				position = { x = 180 y = 60 }	maxWidth = 100	maxHeight = 16
+				font = "Arial12"	format = left
+				text = "GFX_[?head_of_government_token_as_var.GetTokenKey]_portrait_v[?portrait_version]"
+			}
+	}
+	containerWindowType = { name = "selected_country_view_diplomacy_POL_cWT"
+		position = { x = 210 y = 37 }	size = { width = 30 height = 30 }
+		orientation = UPPER_LEFT	origo = upper_left
+
+		background = { name = "POL_cWT_toggle_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
+		
+		buttonType = { name = "selected_country_view_diplomacy_POL_cWT_toggle_button"
+			position = { x = 5 y = 5 }	size = { width = 20 height = 20 }
+			quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+			orientation = UPPER_LEFT
+			
+			buttonFont = "DOSVGA_12"
+			buttonText = "P"
+		}
+	}
 	containerWindowType = { name = "POL_cWT_toggle"
 		position = { x = 260 y = 302 }	size = { width = 277 height = 68 }
 		orientation = UPPER_LEFT	origo = upper_left
 
 		background = { name = "POL_cWT_toggle_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
 		
+		buttonType = { name = "politics_tab_POL_cWT_toggle_button"
+			position = { x = 5 y = 5 }
+			quadTextureSprite = "GFX_MOD_cWT_DOS_btn_25x25"
+			orientation = UPPER_LEFT
+			
+			buttonFont = "DOSVGA_16"
+			buttonText = "P"
+		}
 		buttonType = { name = "POL_cWT_toggle_button"
 			position = { x = 172 y = 5 }
 			quadTextureSprite = "GFX_MOD_cWT_DOS_btn_100x25"
 			orientation = UPPER_LEFT
 			
 			buttonFont = "DOSVGA_16"
-			buttonText = "ow"
+			buttonText = "Politics"
 		}
 		buttonType = { name = "ECON_cWT_toggle_button"
 			position = { x = 172 y = 40 }
@@ -19,7 +82,7 @@ guiTypes = {
 			orientation = UPPER_LEFT
 			
 			buttonFont = "DOSVGA_16"
-			buttonText = "waaaaaaa"
+			buttonText = "Economy"
 		}
 	}
 
@@ -531,29 +594,24 @@ guiTypes = {
 				position = { x = 155 y = 60 }	size = { width = 640 height = 535 }	orientation = UPPER_LEFT
 				background = { name = "POL_cWT_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
 					instantTextboxType = { name = "POL_cWT_content_executive_head_of_govt_text"
-						position = { x = 0 y = 15 }	maxWidth = 200	maxHeight = 16
+						position = { x = 0 y = 35 }	maxWidth = 200	maxHeight = 16
 						font = "DOSVGA_16"	format = centre
 						text = "HEAD OF GOVERNMENT"
 					}
 						iconType = { name = "POL_cWT_content_executive_head_of_govt"
-							position = { x = 20 y = 40 }
+							position = { x = 20 y = 60 }
 							spriteType = "GFX_leader_unknown"
+							pdx_tooltip = "POL_cWT_content_executive_head_of_govt_desc"
 						}
 						instantTextboxType = { name = "debug"
-							position = { x = 180 y = 40 }	maxWidth = 100	maxHeight = 16
+							position = { x = 180 y = 60 }	maxWidth = 100	maxHeight = 16
 							font = "Arial12"	format = left
 							text = "GFX_[?head_of_government_token_as_var.GetTokenKey]_portrait_v[?portrait_version]"
 						}
 						instantTextboxType = { name = "POL_cWT_content_executive_head_of_govt_name"
-							position = { x = 0 y = 255 }	maxWidth = 200	maxHeight = 16
+							position = { x = 0 y = 275 }	maxWidth = 200	maxHeight = 16
 							font = "DOSVGA_15"	format = centre
 							text = "[?head_of_government_token_as_var.GetTokenLocalizedKey]"
-						}
-						instantTextboxType = { name = "POL_cWT_content_executive_head_of_govt_desc"
-							position = { x = 5 y = 275 }	maxWidth = 190	maxHeight = 200
-							scrollbartype = "standardtext_slider"
-							font = "DOSVGA_12"	format = left
-							text = "[?head_of_government_token_as_var.desc]"
 						}
 			}
 			containerWindowType = { name = "POL_cWT_content_assorted_laws"

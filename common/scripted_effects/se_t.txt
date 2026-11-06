@@ -27,17 +27,18 @@ se_t1 = {
 	#}
 	every_country = {
 		every_character = {
-			IF = { limit = { is_character_slot = head_of_government }
+			IF = { limit = { is_character_slot = head_of_government is_hired_as_advisor = yes }
 				log = "14 [?token_as_var]"
 				log = "15 [?token_as_var.GetName]"
 				log = "16 [?token_as_var.GetTokenKey]"
 				log = "17 [?portrait_version]"
-				set_variable = { PREV.head_of_government_token_as_var = token_as_var }
-				set_variable = { PREV.portrait_version = portrait_version }
-				log = "18 [?PREV.head_of_government_token_as_var]"
-				log = "19 [?PREV.head_of_government_token_as_var.GetName]"
-				log = "20 [?PREV.head_of_government_token_as_var.GetTokenKey]"
-				log = "21 [?PREV.portrait_version]"
+				IF = { limit = { has_character_flag = employed }
+					set_variable = { PREV.head_of_government_token_as_var = token_as_var }
+					set_variable = { PREV.portrait_version = portrait_version }
+					log = "18 [?PREV.head_of_government_token_as_var]"
+					log = "19 [?PREV.head_of_government_token_as_var.GetName]"
+					log = "20 [?PREV.head_of_government_token_as_var.GetTokenKey]"
+					log = "21 [?PREV.portrait_version]" }
 			}
 		} 
 	}
@@ -45,6 +46,8 @@ se_t1 = {
 se_t2 = {
 	SWE_char_Olof_Palme = { set_variable = { token_as_var = token:SWE_char_Olof_Palme }
 							set_variable = { portrait_version = 0 } }
+	SWE_char_Thorbjorn_Falldin = { set_variable = { token_as_var = token:SWE_char_Thorbjorn_Falldin }
+									set_variable = { portrait_version = 0 } }
 }
 se_t3 = {
 	THIS = { log = "1 [?head_of_government_token_as_var.GetDesc]" }

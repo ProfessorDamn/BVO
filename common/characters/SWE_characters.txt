@@ -6,23 +6,56 @@ characters = {
 
 			country_leader = {
 				ideology = socialism
-				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { }
-			}
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = com_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = soc_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = prog_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = soclib_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = marktlib_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = con_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = pat_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = desp_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = nat_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
+			country_leader = { ideology = fasc_gen
+				desc = SWE_char_Gustaf_VI_Adolf_cl_70	traits = { } }
 		}
 	  # Head of Government
 	  	SWE_char_Olof_Palme = { name = SWE_char_Olof_Palme
 			portraits = { civilian = { large = GFX_SWE_char_Olof_Palme_portrait_v0
 									   small = GFX_SWE_char_Olof_Palme_portrait_v0 } }	# tbf
 			
-			advisor = {
-				idea_token = SWE_char_Olof_Palme
+			advisor = { idea_token = SWE_char_Olof_Palme
 				slot = head_of_government
 				desc = SWE_char_Olof_Palme_cl_70	traits = { }
 				cost = 0	removal_cost = 0
 				
-				on_add = { ROOT = { set_variable = { head_of_government_token_as_var = THIS.token:SWE_char_Olof_Palme }
-									set_variable = { portrait_version = 0 } 
-									se_t1 = yes } }	#another char to test on add?
+				on_add = { #ROOT = { set_variable = { head_of_government_token_as_var = THIS.token:SWE_char_Olof_Palme }
+							#		set_variable = { portrait_version = 0 } 
+							#		se_t1 = yes } 
+							set_character_flag = employed }	#another char to test on add?
+				on_remove = { clr_character_flag = employed }
+			}
+		}
+		SWE_char_Thorbjorn_Falldin = { name = SWE_char_Thorbjorn_Falldin
+			portraits = { civilian = { large = GFX_SWE_char_Thorbjorn_Falldin_portrait_v0
+									   small = GFX_SWE_char_Thorbjorn_Falldin_portrait_v0 } }
+			
+			advisor = { idea_token = SWE_char_Thorbjorn_Falldin
+				slot = head_of_government
+				desc = SWE_char_Thorbjorn_Falldin_76	traits = { }
+				cost = 0	removal_cost = 0
+
+				on_add = { set_character_flag = employed }
+				on_remove = { clr_character_flag = employed }
 			}
 		}
 }

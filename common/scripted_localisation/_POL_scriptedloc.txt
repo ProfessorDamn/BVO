@@ -1,3 +1,10 @@
+defined_text = { name = POL_cWT_content_executive_head_of_govt_desc
+	text = { trigger = { check_variable = { head_of_government_token_as_var = token:SWE_char_Olof_Palme } }
+		localization_key = SWE_char_Olof_Palme_cl_70 }
+	text = { trigger = { check_variable = { head_of_government_token_as_var = token:SWE_char_Thorbjorn_Falldin } }
+		localization_key = SWE_char_Thorbjorn_Falldin_cl_76 }
+	text = { localization_key = "Woops!" } }
+
 # Update from:
 #	 - ECON_cWT_content_legislation_law_name... for all economic laws.
 # in tandem.
