@@ -64,6 +64,17 @@ parliament_gui_initial = {
 	POL_se_LEG_set_up_coalitions = yes
 }
 
+# EXECUTIVE
+# sets head of government, should be called on any changing of prime ministers
+POL_se_EXEC_head_of_government_set = {	# country scope please!/from se_t1
+	THIS = { every_character = {
+			IF = { limit = { is_character_slot = head_of_government is_hired_as_advisor = yes }
+				IF = { limit = { has_character_flag = employed }
+					set_variable = { PREV.head_of_government_token_as_var = token_as_var }
+					set_variable = { PREV.portrait_version = portrait_version } } }
+	} }
+}
+
 # ELECTIONS et al.
 # groundwork - start
 POL_se_LEG_elections_start = {

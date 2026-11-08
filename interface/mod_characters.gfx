@@ -16,4 +16,8 @@ spriteTypes = {
 	spriteType = { name = "GFX_SWE_char_Thorbjorn_Falldin_portrait_v0" 	# https://commons.wikimedia.org/wiki/File:Falldin.JPG
 		textureFile = "gfx/characters/SWE/GFX_SWE_char_Thorbjorn_Falldin_portrait_v0.dds"
 	}
+	
+	spriteType = { name = "GFX_SWE_char_Ola_Ullsten_portrait_v0" 	# https://commons.wikimedia.org/wiki/File:Ola_Ullsten_1978.png
+		textureFile = "gfx/characters/SWE/GFX_SWE_char_Ola_Ullsten_portrait_v0.dds"
+	}
 }

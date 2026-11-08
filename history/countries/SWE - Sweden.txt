@@ -202,6 +202,9 @@ recruit_character = SWE_char_Olof_Palme
 recruit_character = SWE_char_Thorbjorn_Falldin
 	SWE_char_Thorbjorn_Falldin = { set_variable = { token_as_var = token:SWE_char_Thorbjorn_Falldin }
 								   set_variable = { portrait_version = 0 } }
+recruit_character = SWE_char_Ola_Ullsten
+	SWE_char_Ola_Ullsten = { set_variable = { token_as_var = token:SWE_char_Ola_Ullsten }
+							 set_variable = { portrait_version = 0 } }
 recruit_character = SWE_sven_olov_lindholm
 recruit_character = SWE_sven_linderot 
 recruit_character = SWE_folke_hogberg #NOT U

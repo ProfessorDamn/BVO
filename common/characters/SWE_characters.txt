@@ -41,7 +41,8 @@ characters = {
 				on_add = { #ROOT = { set_variable = { head_of_government_token_as_var = THIS.token:SWE_char_Olof_Palme }
 							#		set_variable = { portrait_version = 0 } 
 							#		se_t1 = yes } 
-							set_character_flag = employed }	#another char to test on add?
+							set_character_flag = employed
+							ROOT = { POL_se_EXEC_head_of_government_set = yes } }	#another char to test on add?
 				on_remove = { clr_character_flag = employed }
 			}
 		}
@@ -51,10 +52,25 @@ characters = {
 			
 			advisor = { idea_token = SWE_char_Thorbjorn_Falldin
 				slot = head_of_government
-				desc = SWE_char_Thorbjorn_Falldin_76	traits = { }
+				desc = SWE_char_Thorbjorn_Falldin_cl_76	traits = { }
 				cost = 0	removal_cost = 0
 
-				on_add = { set_character_flag = employed }
+				on_add = { set_character_flag = employed
+							ROOT = { POL_se_EXEC_head_of_government_set = yes } }
+				on_remove = { clr_character_flag = employed }
+			}
+		}
+		SWE_char_Ola_Ullsten = { name = SWE_char_Ola_Ullsten
+			portraits = { civilian = { large = GFX_SWE_char_Ola_Ullsten_portrait_v0
+									   small = GFX_SWE_char_Ola_Ullsten_portrait_v0 } }
+			
+			advisor = { idea_token = SWE_char_Ola_Ullsten
+				slot = head_of_government
+				desc = SWE_char_Ola_Ullsten_cl_78	traits = { }
+				cost = 0	removal_cost = 0
+
+				on_add = { set_character_flag = employed
+							ROOT = { POL_se_EXEC_head_of_government_set = yes } }
 				on_remove = { clr_character_flag = employed }
 			}
 		}

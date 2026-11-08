@@ -3,7 +3,9 @@ defined_text = { name = POL_cWT_content_executive_head_of_govt_desc
 		localization_key = SWE_char_Olof_Palme_cl_70 }
 	text = { trigger = { check_variable = { head_of_government_token_as_var = token:SWE_char_Thorbjorn_Falldin } }
 		localization_key = SWE_char_Thorbjorn_Falldin_cl_76 }
-	text = { localization_key = "Woops!" } }
+	text = { trigger = { check_variable = { head_of_government_token_as_var = token:SWE_char_Ola_Ullsten } }
+		localization_key = SWE_char_Ola_Ullsten_cl_78 }
+	text = { localization_key = "" } }
 
 # Update from:
 #	 - ECON_cWT_content_legislation_law_name... for all economic laws.
