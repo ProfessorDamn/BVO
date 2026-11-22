@@ -5,19 +5,20 @@
 # GFX_[token]_portrait_v[version]
 ## [token]: [TAG]_char_[NAME]
 spriteTypes = {
-# SWEDEN
+# FINLAND
+  # Statesmen
+	spriteType = { name = "GFX_FIN_char_Urho_Kaleva_Kekkonen_portrait_v0"	# https://commons.wikimedia.org/wiki/File:Presidentti_Urho_Kekkonen_(HK7155-10109).tif?page=1 [CC BY 4.0]
+		textureFile = "gfx/characters/FIN/GFX_FIN_char_Urho_Kaleva_Kekkonen_portrait_v0.dds" }
+	spriteType = { name = "GFX_FIN_char_Mauno_Koivisto_portrait_v0"	# https://commons.wikimedia.org/wiki/File:Prime_minister_Mauno_Koivisto_1970_(JOKAUAS2_15529-3).tif?page=1 [CC BY 4.0]
+		textureFile = "gfx/characters/FIN/GFX_FIN_char_Mauno_Koivisto_portrait_v0.dds" }
+	# SWEDEN
   # Statesmen
 	spriteType = { name = "GFX_SWE_char_Olof_Palme_portrait_v0"
-		textureFile = "gfx/characters/SWE/portrait_leader_Olof_Palme_1968_merged.dds"
-	}
+		textureFile = "gfx/characters/SWE/portrait_leader_Olof_Palme_1968_merged.dds" }
 	spriteType = { name = "GFX_SWE_char_Gustav_VI_Adolf_portrait_v0"	# https://commons.wikimedia.org/wiki/File:King_Gustaf_VI_Adolf_in_1967_OLM-2012-8-6732.jpg#/media/File:King_Gustaf_VI_Adolf_in_1967_OLM-2012-8-6732.jpg
-		textureFile = "gfx/characters/SWE/GFX_SWE_char_Gustav_VI_Adolf_portrait_v0.dds"
-	}
+		textureFile = "gfx/characters/SWE/GFX_SWE_char_Gustav_VI_Adolf_portrait_v0.dds" }
 	spriteType = { name = "GFX_SWE_char_Thorbjorn_Falldin_portrait_v0" 	# https://commons.wikimedia.org/wiki/File:Falldin.JPG
-		textureFile = "gfx/characters/SWE/GFX_SWE_char_Thorbjorn_Falldin_portrait_v0.dds"
-	}
-	
+		textureFile = "gfx/characters/SWE/GFX_SWE_char_Thorbjorn_Falldin_portrait_v0.dds" }
 	spriteType = { name = "GFX_SWE_char_Ola_Ullsten_portrait_v0" 	# https://commons.wikimedia.org/wiki/File:Ola_Ullsten_1978.png
-		textureFile = "gfx/characters/SWE/GFX_SWE_char_Ola_Ullsten_portrait_v0.dds"
-	}
+		textureFile = "gfx/characters/SWE/GFX_SWE_char_Ola_Ullsten_portrait_v0.dds" }
 }

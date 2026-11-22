@@ -9,6 +9,7 @@ on_actions = {
 				parliament_gui_initial = yes
 				POL_se_EXEC_head_of_government_set = yes
 			}
+			FIN = { parliament_gui_initial = yes	POL_se_EXEC_head_of_government_set = yes }
 		}
 	}
 }

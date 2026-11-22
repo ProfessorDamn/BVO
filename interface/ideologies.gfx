@@ -16,8 +16,8 @@ spriteTypes = {
 		textureFile = "gfx/interface/ideologies/soclib_group.dds"
 	}
 	spriteType = {
-		name = "GFX_ideology_conlib_group"
-		textureFile = "gfx/interface/ideologies/conlib_group.dds"
+		name = "GFX_ideology_marktlib_group"
+		textureFile = "gfx/interface/ideologies/marktlib_group.dds"
 	}
 	spriteType = {
 		name = "GFX_ideology_con_group"

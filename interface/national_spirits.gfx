@@ -1,0 +1,14 @@
+spriteTypes = {
+	spriteType = { name = "GFX_idea_FIN_ns_Sisu"	# https://commons.wikimedia.org/wiki/File:Monument_to_the_Finnish_sisu.jpg [PD]
+		textureFile = "gfx/interface/goals/FIN/GFX_idea_FIN_ns_Sisu.dds"
+	}
+	spriteType = { name = "GFX_idea_FIN_ns_UKK_democratic_dictatorship"	# https://commons.wikimedia.org/wiki/File:Urho-Kekkonen-1967.jpg [PD]
+		textureFile = "gfx/interface/goals/FIN/GFX_idea_FIN_ns_UKK_democratic_dictatorship.dds"
+	}
+	spriteType = { name = "GFX_idea_FIN_ns_Finlandisation_Kekkoversion"	# https://commons.wikimedia.org/wiki/File:Kosygin-Kekkonen-1968.jpg
+		textureFile = "gfx/interface/goals/FIN/GFX_idea_FIN_ns_Finlandisation_Kekkoversion.dds"
+	}
+	spriteType = { name = "GFX_idea_FIN_ns_Defence_Forces_YVA"
+		textureFile = "gfx/interface/goals/FIN/GFX_idea_FIN_ns_Defence_Forces_YVA.dds"
+	}
+}

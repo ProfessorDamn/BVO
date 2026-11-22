@@ -1,0 +1,298 @@
+focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
+	# Initial config
+		country = { 
+			factor = 0
+			modifier = {
+				add = 100
+				tag = FIN
+			}
+		}
+		continuous_focus_position = { x = 0 y = 0 }
+		initial_show_position = { focus = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa }
+	
+	# Focuses
+		# initial
+			focus = { id = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa
+				cost = 2	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = 20	 y = 0
+
+				#prerequisite = { focus =  }	#relative_position_id = 
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_the_Presidents_circus
+				cost = 1	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = -2	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa }	relative_position_id = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_in_Defence_of_Finland
+				cost = 1	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = 0	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa }	relative_position_id = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_when_in_Pietari
+				cost = 1	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = 2	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa }	relative_position_id = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_Red_Pink_Green
+				cost = 2	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = -1	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_the_Presidents_circus }	prerequisite = { focus = FIN_focus_70Kek_in_Defence_of_Finland }	prerequisite = { focus = FIN_focus_70Kek_when_in_Pietari }	relative_position_id = FIN_focus_70Kek_in_Defence_of_Finland
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_K_linja
+				cost = 2	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = 1	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_the_Presidents_circus }	prerequisite = { focus = FIN_focus_70Kek_in_Defence_of_Finland }	prerequisite = { focus = FIN_focus_70Kek_when_in_Pietari }	relative_position_id = FIN_focus_70Kek_in_Defence_of_Finland
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+		# electies
+			focus = { id = FIN_focus_70Kek_a_new_Eduskunta
+				cost = 2	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = -1	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_Red_Pink_Green }	prerequisite = { focus = FIN_focus_70Kek_K_linja }	relative_position_id = FIN_focus_70Kek_K_linja
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_a_new_Eduskunta
+				cost = 2	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = -1	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_Red_Pink_Green }	prerequisite = { focus = FIN_focus_70Kek_K_linja }	relative_position_id = FIN_focus_70Kek_K_linja
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_the_Rose_Beckons
+				cost = 1	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = -4	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_a_new_Eduskunta }	relative_position_id = FIN_focus_70Kek_a_new_Eduskunta
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_the_Presidents_Party
+				cost = 1	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = -2	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_a_new_Eduskunta }	relative_position_id = FIN_focus_70Kek_a_new_Eduskunta
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_reassure_Soviets
+				cost = 1	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = 0	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_a_new_Eduskunta }	relative_position_id = FIN_focus_70Kek_a_new_Eduskunta
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_our_Old_Friends
+				cost = 1	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = 2	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_a_new_Eduskunta }	relative_position_id = FIN_focus_70Kek_a_new_Eduskunta
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+			focus = { id = FIN_focus_70Kek_a_New_Force
+				cost = 1	#icon = 
+				search_filters = { FOCUS_FILTER_POLITICAL }
+
+				x = 4	 y = 1
+
+				prerequisite = { focus = FIN_focus_70Kek_a_new_Eduskunta }	relative_position_id = FIN_focus_70Kek_a_new_Eduskunta
+				#mutually_exclusive = { focus =  }
+				available = { always = yes }
+					#select_effect = {}
+				#bypass = {}
+					#bypass_effect = {}
+				#cancel = {}
+				cancel_if_invalid = no	continue_if_invalid = yes
+				#historical_ai = {}
+
+				completion_reward = {
+					
+				}
+			}
+		# NEXT COALITION LED BY 
+			# SDP
+				focus = { id = FIN_focus_70Kek_SDP_treading_water
+					cost = 2	#icon = 
+					search_filters = { FOCUS_FILTER_POLITICAL }
+
+					x = 0	 y = 1
+
+					prerequisite = { focus = FIN_focus_70Kek_the_Rose_Beckons }	prerequisite = { focus = FIN_focus_70Kek_the_Presidents_Party }	prerequisite = { focus = FIN_focus_70Kek_reassure_Soviets }	prerequisite = { focus = FIN_focus_70Kek_our_Old_Friends }	prerequisite = { focus = FIN_focus_70Kek_a_New_Force }	relative_position_id = FIN_focus_70Kek_reassure_Soviets
+					#mutually_exclusive = { focus =  }
+					available = { has_country_flag = cf_temp_SDP_tree }
+						#select_effect = {}
+					#bypass = {}
+						#bypass_effect = {}
+					#cancel = {}
+					cancel_if_invalid = no	continue_if_invalid = yes
+					#historical_ai = {}
+
+					completion_reward = {
+						
+					}
+				}
+}

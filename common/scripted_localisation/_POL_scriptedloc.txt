@@ -85,54 +85,87 @@ defined_text = { name = POL_cWT_content_legislative_relations_percentage
 
 defined_text = { name = POL_cWT_content_legislative_coalitions_total_seats
 	text = { trigger = { check_variable = { v = 1 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_com }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_0 }
 	text = { trigger = { check_variable = { v = 2 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_soc }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_1 }
 	text = { trigger = { check_variable = { v = 3 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_prog }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_2 }
 	text = { trigger = { check_variable = { v = 4 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_soclib }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_3 }
 	text = { trigger = { check_variable = { v = 5 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_marktlib }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_4 }
 	text = { trigger = { check_variable = { v = 6 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_con }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_5 }
 	text = { trigger = { check_variable = { v = 7 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_pat }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_6 }
 	text = { trigger = { check_variable = { v = 8 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_aut }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_7 }
 	text = { trigger = { check_variable = { v = 9 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_nat }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_8 }
 	text = { trigger = { check_variable = { v = 10 } }
-		localization_key = POL_tt_content_legislative_coalitions_total_seats_fasc }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_9 }
+	text = { trigger = { check_variable = { v = 11 } }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_10 }
+	text = { trigger = { check_variable = { v = 12 } }
+		localization_key = POL_tt_content_legislative_coalitions_total_seats_11 }
 	text = { localization_key = "!!!" } }
 
 defined_text = { name = POL_cWT_content_legislative_coalitions_support_seats
 	text = { trigger = { check_variable = { v = 1 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_com }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_0 }
 	text = { trigger = { check_variable = { v = 2 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_soc }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_1 }
 	text = { trigger = { check_variable = { v = 3 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_prog }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_2 }
 	text = { trigger = { check_variable = { v = 4 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_soclib }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_3 }
 	text = { trigger = { check_variable = { v = 5 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_marktlib }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_4 }
 	text = { trigger = { check_variable = { v = 6 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_con }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_5 }
 	text = { trigger = { check_variable = { v = 7 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_pat }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_6 }
 	text = { trigger = { check_variable = { v = 8 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_aut }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_7 }
 	text = { trigger = { check_variable = { v = 9 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_nat }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_8 }
 	text = { trigger = { check_variable = { v = 10 } }
-		localization_key = POL_tt_content_legislative_coalitions_support_seats_fasc }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_9 }
+	text = { trigger = { check_variable = { v = 11 } }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_10 }
+	text = { trigger = { check_variable = { v = 12 } }
+		localization_key = POL_tt_content_legislative_coalitions_support_seats_11 }
 	text = { localization_key = "!!!" } }
 
 # Gets the loc to be displayed based on what the current v (value) of the element in the array is (the value corresponds to the party id set in the scripted effect).
 defined_text = {
 	name = GetParliamentPartyName
 	# not generic
+		# FIN
+		text = { trigger = { tag = FIN check_variable = { v = 1 } }
+			localization_key = FIN_com_party }
+		text = { trigger = { tag = FIN check_variable = { v = 2 } }
+			localization_key = FIN_soc_party }
+		text = { trigger = { tag = FIN check_variable = { v = 3 } }
+			localization_key = FIN_prog_party }
+		text = { trigger = { tag = FIN check_variable = { v = 4 } }
+			localization_key = FIN_soclib_party }
+		text = { trigger = { tag = FIN check_variable = { v = 5 } }
+			localization_key = FIN_marktlib_party_Kok }	# Kok.
+		text = { trigger = { tag = FIN check_variable = { v = 6 } }
+			localization_key = FIN_marktlib_party_RKP_AS }	# RKP-AS
+		text = { trigger = { tag = FIN check_variable = { v = 7 } }
+			localization_key = FIN_marktlib_party_LKP }	# LKP
+		text = { trigger = { tag = FIN check_variable = { v = 8 } }
+			localization_key = FIN_con_party }
+		text = { trigger = { tag = FIN check_variable = { v = 9 } }
+			localization_key = FIN_pat_party }
+		text = { trigger = { tag = FIN check_variable = { v = 10 } }
+			localization_key = FIN_desp_party }
+		text = { trigger = { tag = FIN check_variable = { v = 11 } }
+			localization_key = FIN_nat_party }
+		text = { trigger = { tag = FIN check_variable = { v = 12 } }
+			localization_key = FIN_fasc_party }
 		# SWE
 		text = { trigger = { tag = SWE check_variable = { v = 1 } }
 			localization_key = SWE_com_party }
@@ -155,31 +188,56 @@ defined_text = {
 		text = { trigger = { tag = SWE check_variable = { v = 10 } }
 			localization_key = SWE_fasc_party }
 	# generic
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 1 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 1 } }
 			localization_key = com_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 2 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 2 } }
 			localization_key = soc_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 3 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 3 } }
 			localization_key = prog_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 4 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 4 } }
 			localization_key = soclib_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 5 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 5 } }
 			localization_key = marktlib_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 6 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 6 } }
 			localization_key = con_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 7 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 7 } }
 			localization_key = pat_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 8 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 8 } }
 			localization_key = desp_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 9 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 9 } }
 			localization_key = nat_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 10 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 10 } }
 			localization_key = fasc_party }
 	text = { localization_key = "Error" }
 }
 defined_text = {
 	name = GetParliamentLongPartyName
 	# not generic
+		# FIN
+		text = { trigger = { tag = FIN check_variable = { v = 1 } }
+			localization_key = FIN_com_party_long }
+		text = { trigger = { tag = FIN check_variable = { v = 2 } }
+			localization_key = FIN_soc_party_long }
+		text = { trigger = { tag = FIN check_variable = { v = 3 } }
+			localization_key = FIN_prog_party_long }
+		text = { trigger = { tag = FIN check_variable = { v = 4 } }
+			localization_key = FIN_soclib_party_long }
+		text = { trigger = { tag = FIN check_variable = { v = 5 } }
+			localization_key = FIN_marktlib_party_Kok_long }	# Kok.
+		text = { trigger = { tag = FIN check_variable = { v = 6 } }
+			localization_key = FIN_marktlib_party_RKP_AS_long }	# RKP-AS
+		text = { trigger = { tag = FIN check_variable = { v = 7 } }
+			localization_key = FIN_marktlib_party_LKP_long }	# LKP
+		text = { trigger = { tag = FIN check_variable = { v = 8 } }
+			localization_key = FIN_con_party_long }
+		text = { trigger = { tag = FIN check_variable = { v = 9 } }
+			localization_key = FIN_pat_party_long }
+		text = { trigger = { tag = FIN check_variable = { v = 10 } }
+			localization_key = FIN_desp_party_long }
+		text = { trigger = { tag = FIN check_variable = { v = 11 } }
+			localization_key = FIN_nat_party_long }
+		text = { trigger = { tag = FIN check_variable = { v = 12 } }
+			localization_key = FIN_fasc_party_long }
 		# SWE
 		text = { trigger = { tag = SWE check_variable = { v = 1 } }
 			localization_key = SWE_com_party_long }
@@ -202,25 +260,25 @@ defined_text = {
 		text = { trigger = { tag = SWE check_variable = { v = 10 } }
 			localization_key = SWE_fasc_party_long }
 	# generic
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 1 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 1 } }
 			localization_key = com_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 2 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 2 } }
 			localization_key = soc_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 3 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 3 } }
 			localization_key = prog_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 4 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 4 } }
 			localization_key = soclib_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 5 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 5 } }
 			localization_key = marktlib_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 6 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 6 } }
 			localization_key = con_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 7 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 7 } }
 			localization_key = pat_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 8 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 8 } }
 			localization_key = desp_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 9 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 9 } }
 			localization_key = nat_party }
-		text = { trigger = { NOT = { tag = SWE } check_variable = { v = 10 } }
+		text = { trigger = { NOT = { tag = SWE tag = FIN } check_variable = { v = 10 } }
 			localization_key = fasc_party }
 	text = { localization_key = "Error" }
 }

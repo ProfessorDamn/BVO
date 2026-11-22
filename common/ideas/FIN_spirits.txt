@@ -1,0 +1,30 @@
+ideas = {
+	country = {
+		# NATIONAL SPIRITS
+		# (do remember that the game loves adding GFX_idea before anything in the picture tag. That should go into the .gfx file)
+		FIN_ns_Sisu = {
+			name = sisu	picture = FIN_ns_Sisu
+			modifier = {
+				army_morale_factor = 0.25
+				attrition = -0.1
+				army_core_attack_factor = 0.2
+				army_core_defence_factor = 0.2
+			}
+		}
+		FIN_ns_UKK_democratic_dictatorship = {
+			name = FIN_ns_UKK_democratic_dictatorship	picture = FIN_ns_UKK_democratic_dictatorship
+			modifier = {
+			}
+		}
+		FIN_ns_Finlandisation_Kekkoversion = {
+			name = FIN_ns_Finlandisation	picture = FIN_ns_Finlandisation_Kekkoversion
+			modifier = {
+			}
+		}
+		FIN_ns_Defence_Forces_YVA = {	# here for the SEPARATE army debuffs
+			name = FIN_ns_Defence_Forces_YVA	picture = FIN_ns_Defence_Forces_YVA
+			modifier = {
+			}
+		}
+	}
+}

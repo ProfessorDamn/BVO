@@ -52,3 +52,61 @@ se_t2 = {
 se_t3 = {
 	THIS = { log = "1 [?head_of_government_token_as_var.GetDesc]" }
 }
+se_t4 = {
+	THIS = {
+		#clear_array = POL_arr_nat_LEG_parties
+		clear_array = POL_arr_nat_LEG_parties_ideology
+		
+		IF = { limit = { tag = FIN }
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 0 } # useless
+		#	add_to_array = { POL_arr_nat_LEG_parties =  1 } # com/SKDL
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 1 }	# com
+		#	add_to_array = { POL_arr_nat_LEG_parties =  2 } # soc/TPSL
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 2 }	# soc
+		#	add_to_array = { POL_arr_nat_LEG_parties =  3 } # prog/SDP
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 3 }	# prog
+		#	add_to_array = { POL_arr_nat_LEG_parties =  4 } # soclib/Kesk
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 4 }	# soclib
+		#	add_to_array = { POL_arr_nat_LEG_parties =  5 } # marktlib/Kok
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
+		#	add_to_array = { POL_arr_nat_LEG_parties =  6 } # marktlib/RKP-ÅS
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
+		#	add_to_array = { POL_arr_nat_LEG_parties =  7 } # marktlib/LKP
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
+		#	add_to_array = { POL_arr_nat_LEG_parties =  8 } # con/KD
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 6 }	# con
+		#	add_to_array = { POL_arr_nat_LEG_parties =  9 } # pat/SPP
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 7 }	# pat
+		#	add_to_array = { POL_arr_nat_LEG_parties =  10 } # desp
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 8 }	# desp
+		#	add_to_array = { POL_arr_nat_LEG_parties =  11 } # nat
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 9 }	# nat
+		#	add_to_array = { POL_arr_nat_LEG_parties =  12 } # fasc
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 10 }	# fasc
+		}
+		ELSE = {
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 0 } # useless
+		#	add_to_array = { POL_arr_nat_LEG_parties =  1 } # com
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 1 } # com
+		#	add_to_array = { POL_arr_nat_LEG_parties =  2 } # soc
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 2 } # soc
+		#	add_to_array = { POL_arr_nat_LEG_parties =  3 } # prog
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 3 } # prog
+		#	add_to_array = { POL_arr_nat_LEG_parties =  4 } # soclib
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 4 } # soclib
+		#	add_to_array = { POL_arr_nat_LEG_parties =  5 } # marktlib
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 5 } # marktlib
+		#	add_to_array = { POL_arr_nat_LEG_parties =  6 } # con
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 6 } # con
+		#	add_to_array = { POL_arr_nat_LEG_parties =  7 } # pat
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 7 } # pat
+		#	add_to_array = { POL_arr_nat_LEG_parties =  8 } # desp
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 8 } # desp
+		#	add_to_array = { POL_arr_nat_LEG_parties =  9 } # nat
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 9 } # nat
+		#	add_to_array = { POL_arr_nat_LEG_parties =  10 } # fasc
+				add_to_array = { POL_arr_nat_LEG_parties_ideology = 10 } # fasc
+		}
+	
+	}
+}

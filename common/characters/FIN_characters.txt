@@ -1,0 +1,49 @@
+characters = {
+	# Politics
+	  # Head of State
+	  	FIN_char_Urho_Kaleva_Kekkonen = { name = FIN_char_Urho_Kaleva_Kekkonen
+			portraits = { civilian = { large = GFX_FIN_char_Urho_Kaleva_Kekkonen_portrait_v0 } }
+
+			country_leader = {
+				ideology = socialism
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = com_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = soc_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = prog_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = soclib_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = marktlib_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = con_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = pat_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = desp_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = nat_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+			country_leader = { ideology = fasc_gen
+				desc = FIN_char_Urho_Kaleva_Kekkonen_cl_70	traits = { } }
+		}
+	  # Head of Government
+	  	FIN_char_Mauno_Koivisto = { name = FIN_char_Mauno_Koivisto
+			portraits = { civilian = { large = GFX_FIN_char_Mauno_Koivisto_portrait_v0
+									   small = GFX_FIN_char_Mauno_Koivisto_portrait_v0 } }	# tbf
+			
+			advisor = { idea_token = FIN_char_Mauno_Koivisto
+				slot = head_of_government
+				desc = FIN_char_Mauno_Koivisto_pm_70	traits = { }
+				cost = 0	removal_cost = 0
+				
+				on_add = { #ROOT = { set_variable = { head_of_government_token_as_var = THIS.token:FIN_char_Mauno_Koivisto }
+							#		set_variable = { portrait_version = 0 } 
+							#		se_t1 = yes } 
+							set_character_flag = employed
+							ROOT = { POL_se_EXEC_head_of_government_set = yes } }	#another char to test on add?
+				on_remove = { clr_character_flag = employed }
+			}
+		}
+}

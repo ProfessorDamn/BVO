@@ -1,4 +1,12 @@
 ﻿l_english:
+ # FINLAND
+  # Statesmen
+    # Heads of State
+      FIN_char_Urho_Kaleva_Kekkonen:0 "Urho Kekkonen"
+        FIN_char_Urho_Kaleva_Kekkonen_cl_70:0 "§gBorn:§! Urho Kaleva Kekkonen\n03. 09. 1900., Pielavesi, Grand Duchy of Finland, Russian Empire\n\nUrho Kaleva Kekkonen was a soldier, a law student, a secret police officer, a minister; and now, for nearly two decades, the indisputable President of Finland. Having held the post since 1956, his name could be heard from the growing metropolis of Helsinki to the diplomatic quarters of Europe and the Kremlin’s back garden, chanted in ways outscaling any other leader of similar circumstances, all attributable to his actions and effort.\n\nNo one could challenge Kekkonen’s record as a pragmatist, especially later in his career. First being one of the major faces of those who seek to exit the Winter War by a peace deal so as to not let Finnish independence sink with the Germans, Kekkonen was instrumental in negotiating settlements that allowed the Soviets their Leningrad security at the expense of Finnish territory – but not Finnish neutrality or Finnish democracy. And the Soviet Union seems to know he is one to be reasoned with – the sudden crisis-inducing Soviet diplomatic note of 1962 is still rumoured to be a plot to ensure Kekkonen’s re-election.\n\n And UKK is one to make such deals, having cracked down on any potential opposition to his position, gamified the Finnish party system to his benefit, and relied on a group of close friends to exert control over politics. Stability reigns paramount in Finland, yet many doubt whether this uncomfortable condominium of popularity and extralegality can sustain a democracy. As Kekkonen’s eyes look outward to European stability, those who ponder whether the old man or the new ideal will give first pile ever more, to the familiar anthem of every Presidential vote coming out of the Speaker’s dry, monotonous larynx, echoing throughout Parliament:\n§R'Kekkonen, Kekkonen, Kekkonen, Kekkonen, Kekkonen...'§!"
+    # Heads of Government
+      FIN_char_Mauno_Koivisto:0 "Mauno Koivisto"
+        FIN_char_Mauno_Koivisto_pm_70:0 ""
  # SWEDEN
   # Statesmen
     # Heads of State

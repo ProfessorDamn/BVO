@@ -24,9 +24,7 @@ scripted_gui = {
 				}
 			}
 			properties = {
-				parliament_member_icon = {
-					frame = v
-				}
+				parliament_member_icon = { frame = ROOT.FROM.POL_arr_nat_LEG_parties_ideology^v }
 			}
 		}
 }
