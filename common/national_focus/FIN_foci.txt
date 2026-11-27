@@ -275,7 +275,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 			}
 		# NEXT COALITION LED BY 
 			# SDP
-				focus = { id = FIN_focus_70Kek_SDP_treading_water
+				focus = { id = FIN_focus_70Kek_SDP_treading_water	# BYPASSED?
 					cost = 2	#icon = 
 					search_filters = { FOCUS_FILTER_POLITICAL }
 
@@ -283,7 +283,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 
 					prerequisite = { focus = FIN_focus_70Kek_the_Rose_Beckons }	prerequisite = { focus = FIN_focus_70Kek_the_Presidents_Party }	prerequisite = { focus = FIN_focus_70Kek_reassure_Soviets }	prerequisite = { focus = FIN_focus_70Kek_our_Old_Friends }	prerequisite = { focus = FIN_focus_70Kek_a_New_Force }	relative_position_id = FIN_focus_70Kek_reassure_Soviets
 					#mutually_exclusive = { focus =  }
-					available = { has_country_flag = cf_temp_SDP_tree }
+					allow_branch = { has_country_flag = cf_temp_SDP_tree }
 						#select_effect = {}
 					#bypass = {}
 						#bypass_effect = {}
@@ -295,4 +295,510 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 						
 					}
 				}
+				# mark_focus_tree_layout_dirty & load_focus_tree same ft.
+				# politics
+					focus = { id = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen
+						cost = 3	#icon = 
+						search_filters = { FOCUS_FILTER_POLITICAL }
+
+						x = 0	 y = 1
+
+						prerequisite = { focus = FIN_focus_70Kek_SDP_treading_water }	relative_position_id = FIN_focus_70Kek_SDP_treading_water
+						#mutually_exclusive = { focus =  }
+							#select_effect = {}
+						#bypass = {}
+							#bypass_effect = {}
+						#cancel = {}
+						cancel_if_invalid = no	continue_if_invalid = yes
+						#historical_ai = {}
+
+						completion_reward = {
+							
+						}
+					}
+					focus = { id = FIN_focus_70Kek_SDP_a_different_shade_of_red
+						cost = 1	#icon = 
+						search_filters = { FOCUS_FILTER_POLITICAL }
+
+						x = -2	 y = 1
+
+						prerequisite = { focus = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen }	relative_position_id = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen
+						#mutually_exclusive = { focus =  }
+						available = { count_triggers = { amount = 1 
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^0 = 2 }
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^1 = 2 } } }	# SKDL in coalition
+							#select_effect = {}
+						bypass = { NOT = { count_triggers = { amount = 1 
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^0 = 2 }
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^1 = 2 } } } } 
+							#bypass_effect = {}
+						#cancel = {}
+						cancel_if_invalid = no	continue_if_invalid = yes
+						#historical_ai = {}
+
+						completion_reward = {
+							
+						}
+					}
+					focus = { id = FIN_focus_70Kek_SDP_our_own_legitimacy
+						cost = 1	#icon = 
+						search_filters = { FOCUS_FILTER_POLITICAL }
+
+						x = 0	 y = 1
+
+						prerequisite = { focus = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen }	relative_position_id = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen
+						#mutually_exclusive = { focus =  }
+							#select_effect = {}
+						#bypass = {}
+							#bypass_effect = {}
+						#cancel = {}
+						cancel_if_invalid = no	continue_if_invalid = yes
+						#historical_ai = {}
+
+						completion_reward = {
+							
+						}
+					}
+					focus = { id = FIN_focus_70Kek_SDP_deal_with_Centre
+						cost = 1	#icon = 
+						search_filters = { FOCUS_FILTER_POLITICAL }
+
+						x = 2	 y = 1
+
+						prerequisite = { focus = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen }	relative_position_id = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen
+						#mutually_exclusive = { focus =  }
+						available = { count_triggers = { amount = 1 
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^0 = 4 }
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^1 = 4 }
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^2 = 4 }
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^3 = 4 } } }	# Centre in coalition
+							#select_effect = {}
+						bypass = { NOT = { count_triggers = { amount = 1 
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^0 = 4 }
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^1 = 4 }
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^2 = 4 }
+														 check_variable = { POL_arr_nat_LEG_parties_coalition^3 = 4 } } } }
+							#bypass_effect = {}
+						#cancel = {}
+						cancel_if_invalid = no	continue_if_invalid = yes
+						#historical_ai = {}
+
+						completion_reward = {
+							
+						}
+					}
+					focus = { id = FIN_focus_70Kek_SDP_ideological_compatibility
+						cost = 1	#icon = 
+						search_filters = { FOCUS_FILTER_POLITICAL }
+
+						x = -1	 y = 1
+
+						prerequisite = { focus = FIN_focus_70Kek_SDP_a_different_shade_of_red }	prerequisite = { focus = FIN_focus_70Kek_SDP_our_own_legitimacy }	relative_position_id = FIN_focus_70Kek_SDP_our_own_legitimacy
+						#mutually_exclusive = { focus =  }
+							#select_effect = {}
+						#bypass = {}
+							#bypass_effect = {}
+						#cancel = {}
+						cancel_if_invalid = no	continue_if_invalid = yes
+						#historical_ai = {}
+
+						completion_reward = {
+							
+						}
+					}
+					focus = { id = FIN_focus_70Kek_SDP_the_Presidents_regards
+						cost = 1	#icon = 
+						search_filters = { FOCUS_FILTER_POLITICAL }
+
+						x = 1	 y = 1
+
+						prerequisite = { focus = FIN_focus_70Kek_SDP_our_own_legitimacy }	prerequisite = { focus = FIN_focus_70Kek_SDP_deal_with_Centre }	relative_position_id = FIN_focus_70Kek_SDP_our_own_legitimacy
+						#mutually_exclusive = { focus =  }
+							#select_effect = {}
+						#bypass = {}
+							#bypass_effect = {}
+						#cancel = {}
+						cancel_if_invalid = no	continue_if_invalid = yes
+						#historical_ai = {}
+
+						completion_reward = {
+							
+						}
+					}
+					# internal party politics
+						focus = { id = FIN_focus_70Kek_SDP_a_few_lines_to_the_left
+							cost = 3	#icon = 
+							search_filters = { FOCUS_FILTER_POLITICAL }
+
+							x = -9	 y = 1
+
+							prerequisite = { focus = FIN_focus_70Kek_SDP_ideological_compatibility }	prerequisite = { focus = FIN_focus_70Kek_SDP_the_Presidents_regards }	relative_position_id = FIN_focus_70Kek_SDP_ideological_compatibility
+							#mutually_exclusive = { focus =  }
+								#select_effect = {}
+							#bypass = {}
+								#bypass_effect = {}
+							#cancel = {}
+							cancel_if_invalid = no	continue_if_invalid = yes
+							#historical_ai = {}
+
+							completion_reward = {
+								
+							}
+						}
+							focus = { id = FIN_focus_70Kek_SDP_Palkane_gang
+								cost = 2	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = -1	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_a_few_lines_to_the_left }	relative_position_id = FIN_focus_70Kek_SDP_a_few_lines_to_the_left
+								#mutually_exclusive = { focus =  }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
+						focus = { id = FIN_focus_70Kek_SDP_spirit_of_Cooperation
+							cost = 2	#icon = 
+							search_filters = { FOCUS_FILTER_POLITICAL }
+
+							x = 1	 y = 1
+
+							prerequisite = { focus = FIN_focus_70Kek_SDP_a_few_lines_to_the_left }	relative_position_id = FIN_focus_70Kek_SDP_a_few_lines_to_the_left
+							#mutually_exclusive = { focus =  }
+								#select_effect = {}
+							#bypass = {}
+								#bypass_effect = {}
+							#cancel = {}
+							cancel_if_invalid = no	continue_if_invalid = yes
+							#historical_ai = {}
+
+							completion_reward = {
+								
+							}
+						}
+						# TPSL
+							focus = { id = FIN_focus_70Kek_SDP_no_Mans_an_Island
+								cost = 1	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = -3	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_gang }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_gang
+								available = { check_variable = { POL_arr_nat_LEG_seats^1 > 0 } }
+								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_it_Tolls_for_Thee }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
+							focus = { id = FIN_focus_70Kek_SDP_it_Tolls_for_Thee
+								cost = 1	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = -1	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_gang }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_gang
+								available = { OR = { check_variable = { POL_arr_nat_LEG_seats^1 = 0 }	check_variable = { POL_arr_nat_LEG_seats^1 < 0 } } }
+								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_no_Mans_an_Island }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
+							focus = { id = FIN_focus_70Kek_SDP_trace_back_our_roots
+								cost = 1	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = -1	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_no_Mans_an_Island }	relative_position_id = FIN_focus_70Kek_SDP_no_Mans_an_Island
+								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_attract_the_Likeminded }	mutually_exclusive = { focus = FIN_focus_70Kek_SDP_the_One_Socialist_Party }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
+							focus = { id = FIN_focus_70Kek_SDP_attract_the_Likeminded
+								cost = 1	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = -1	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_no_Mans_an_Island focus = FIN_focus_70Kek_SDP_it_Tolls_for_Thee }	relative_position_id = FIN_focus_70Kek_SDP_it_Tolls_for_Thee
+								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_trace_back_our_roots }	mutually_exclusive = { focus = FIN_focus_70Kek_SDP_the_One_Socialist_Party }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
+							focus = { id = FIN_focus_70Kek_SDP_the_One_Socialist_Party
+								cost = 1	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = 1	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_it_Tolls_for_Thee }	relative_position_id = FIN_focus_70Kek_SDP_it_Tolls_for_Thee
+								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_trace_back_our_roots }	mutually_exclusive = { focus = FIN_focus_70Kek_SDP_attract_the_Likeminded }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
+						# unions
+							focus = { id = FIN_focus_70Kek_SDP_assess_TUs
+								cost = 2	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = 3	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_spirit_of_Cooperation }	relative_position_id = FIN_focus_70Kek_SDP_spirit_of_Cooperation
+								#mutually_exclusive = { focus =  }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
+					# laws
+						focus = { id = FIN_focus_70Kek_SDP_entrench_welfare_state
+							cost = 3	#icon = 
+							search_filters = { FOCUS_FILTER_POLITICAL }
+
+							x = 9	 y = 1
+
+							prerequisite = { focus = FIN_focus_70Kek_SDP_ideological_compatibility }	prerequisite = { focus = FIN_focus_70Kek_SDP_the_Presidents_regards }	relative_position_id = FIN_focus_70Kek_SDP_the_Presidents_regards
+							#mutually_exclusive = { focus =  }
+								#select_effect = {}
+							#bypass = {}
+								#bypass_effect = {}
+							#cancel = {}
+							cancel_if_invalid = no	continue_if_invalid = yes
+							#historical_ai = {}
+
+							completion_reward = {
+								
+							}
+						}
+						# Public Health Act
+							focus = { id = FIN_focus_70Kek_SDP_PHA
+								cost = 2	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = 5	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_entrench_welfare_state }	relative_position_id = FIN_focus_70Kek_SDP_entrench_welfare_state
+								#mutually_exclusive = { focus =  }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
+							# compromise
+								focus = { id = FIN_focus_70Kek_SDP_PHA_compromise
+									cost = 2	#icon = 
+									search_filters = { FOCUS_FILTER_POLITICAL }
+
+									x = -3	 y = 1
+
+									prerequisite = { focus = FIN_focus_70Kek_SDP_PHA }	relative_position_id = FIN_focus_70Kek_SDP_PHA
+									mutually_exclusive = { focus = FIN_focus_70Kek_SDP_PHA_push }
+										#select_effect = {}
+									#bypass = {}
+										#bypass_effect = {}
+									#cancel = {}
+									cancel_if_invalid = no	continue_if_invalid = yes
+									#historical_ai = {}
+
+									completion_reward = {
+										
+									}
+								}
+								focus = { id = FIN_focus_70Kek_SDP_PHA_weak_supervising_board
+									cost = 1	#icon = 
+									search_filters = { FOCUS_FILTER_POLITICAL }
+
+									x = -2	 y = 1
+
+									prerequisite = { focus = FIN_focus_70Kek_SDP_PHA_compromise }	relative_position_id = FIN_focus_70Kek_SDP_PHA_compromise
+									#mutually_exclusive = { focus =  }
+										#select_effect = {}
+									#bypass = {}
+										#bypass_effect = {}
+									#cancel = {}
+									cancel_if_invalid = no	continue_if_invalid = yes
+									#historical_ai = {}
+
+									completion_reward = {
+										
+									}
+								}
+								focus = { id = FIN_focus_70Kek_SDP_PHA_prepare_for_Thatcherisation
+									cost = 1	#icon = 
+									search_filters = { FOCUS_FILTER_POLITICAL }
+
+									x = 2	 y = 1
+
+									prerequisite = { focus = FIN_focus_70Kek_SDP_PHA_compromise }	relative_position_id = FIN_focus_70Kek_SDP_PHA_compromise
+									#mutually_exclusive = { focus =  }
+										#select_effect = {}
+									#bypass = {}
+										#bypass_effect = {}
+									#cancel = {}
+									cancel_if_invalid = no	continue_if_invalid = yes
+									#historical_ai = {}
+
+									completion_reward = {
+										
+									}
+								}
+							# you know what, fuck negotiations
+								focus = { id = FIN_focus_70Kek_SDP_PHA_push
+									cost = 2	#icon = 
+									search_filters = { FOCUS_FILTER_POLITICAL }
+
+									x = 3	 y = 1
+
+									prerequisite = { focus = FIN_focus_70Kek_SDP_PHA }	relative_position_id = FIN_focus_70Kek_SDP_PHA
+									mutually_exclusive = { focus = FIN_focus_70Kek_SDP_PHA_compromise }
+										#select_effect = {}
+									#bypass = {}
+										#bypass_effect = {}
+									#cancel = {}
+									cancel_if_invalid = no	continue_if_invalid = yes
+									#historical_ai = {}
+
+									completion_reward = {
+										
+									}
+								}
+								focus = { id = FIN_focus_70Kek_SDP_PHA_municipal_control
+									cost = 1	#icon = 
+									search_filters = { FOCUS_FILTER_POLITICAL }
+
+									x = -2	 y = 1
+
+									prerequisite = { focus = FIN_focus_70Kek_SDP_PHA_push }	relative_position_id = FIN_focus_70Kek_SDP_PHA_push
+									#mutually_exclusive = { focus =  }
+										#select_effect = {}
+									#bypass = {}
+										#bypass_effect = {}
+									#cancel = {}
+									cancel_if_invalid = no	continue_if_invalid = yes
+									#historical_ai = {}
+
+									completion_reward = {
+										
+									}
+								}
+								focus = { id = FIN_focus_70Kek_SDP_PHA_stronk_managing_board
+									cost = 1	#icon = 
+									search_filters = { FOCUS_FILTER_POLITICAL }
+
+									x = 2	 y = 1
+
+									prerequisite = { focus = FIN_focus_70Kek_SDP_PHA_push }	relative_position_id = FIN_focus_70Kek_SDP_PHA_push
+									#mutually_exclusive = { focus =  }
+										#select_effect = {}
+									#bypass = {}
+										#bypass_effect = {}
+									#cancel = {}
+									cancel_if_invalid = no	continue_if_invalid = yes
+									#historical_ai = {}
+
+									completion_reward = {
+										
+									}
+								}
+							focus = { id = FIN_focus_70Kek_SDP_PHA_vote
+								cost = 4.3	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = 1	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_PHA_weak_supervising_board focus = FIN_focus_70Kek_SDP_PHA_stronk_managing_board }	prerequisite = { focus = FIN_focus_70Kek_SDP_PHA_prepare_for_Thatcherisation focus = FIN_focus_70Kek_SDP_PHA_municipal_control }	relative_position_id = FIN_focus_70Kek_SDP_PHA_prepare_for_Thatcherisation
+								#mutually_exclusive = { focus =  }
+								available = { NOT = { has_country_flag = is_voting	has_variable = POL_arr_nat_LEG_laws_index } }
+									select_effect = {
+										clear_array = POL_arr_nat_LEG_laws_index	
+										add_to_array = { POL_arr_nat_LEG_laws_index = 3580001 }
+											# prepare compromise and push law conditions, push into arrays, and condition execution appropriately
+										POL_se_LEG_vote = yes
+									}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+								}
+							}	
+						# childcare or whatever
+							focus = { id = FIN_focus_70Kek_SDP_help_our_parents
+								cost = 2	#icon = 
+								search_filters = { FOCUS_FILTER_POLITICAL }
+
+								x = -5	 y = 1
+
+								prerequisite = { focus = FIN_focus_70Kek_SDP_entrench_welfare_state }	relative_position_id = FIN_focus_70Kek_SDP_entrench_welfare_state
+								#mutually_exclusive = { focus =  }
+									#select_effect = {}
+								#bypass = {}
+									#bypass_effect = {}
+								#cancel = {}
+								cancel_if_invalid = no	continue_if_invalid = yes
+								#historical_ai = {}
+
+								completion_reward = {
+									
+								}
+							}
 }

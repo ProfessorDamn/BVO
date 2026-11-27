@@ -135,9 +135,7 @@ scripted_gui = {
 						modify_parliament_seat = yes } }
 				}
 				properties = {
-					parliament_member_icon = {
-						frame = POL_arr_nat_LEG_parties_ideology^v
-					}
+					parliament_member_icon = { frame = POL_arr_nat_LEG_parties_ideology^v }
 				}
 			}
 			POL_cWT_content_legislative_coalitions = { window_name = "POL_cWT_content_legislative_coalitions"
@@ -170,9 +168,7 @@ scripted_gui = {
 					}
 				}
 				properties = {
-					parliament_member_icon = {
-						frame = POL_arr_nat_LEG_parties_ideology^v
-					}
+					parliament_member_icon = { frame = POL_arr_nat_LEG_parties_ideology^v }
 				}
 			}
 			POL_cWT_content_legislative_relations = { window_name = "POL_cWT_content_legislative_relations"

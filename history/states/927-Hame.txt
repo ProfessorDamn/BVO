@@ -1,0 +1,51 @@
+state = {
+	id = 927
+	name = "STATE_927" #HÄME
+
+	manpower = 404500
+	
+	state_category = rural
+	
+	history = {
+		owner = FIN
+		add_core_of = FIN
+
+		victory_points = { #Tampere
+			3137 3
+		}
+
+		victory_points = { #Lahti
+			67 2
+		}
+
+		victory_points = { #Hämeenlinna
+			9167 1
+		}
+	
+		buildings = {
+			infrastructure = 1 #MM: Was 2
+		}
+
+		# ECONS
+		set_variable = { ECON_var_state_GDP_nominal_B = 2 }
+		# POLITS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.2100 } # com/SKDL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0159 } # soc/TPSL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.2889 } # prog/SDP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0931 } # soclib/Kesk
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.2607 } # marktlib/Kok
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/RKP-ÅS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0518 } # marktlib/LKP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0076 } # con/KD
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0720 } # pat/SPP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # desp
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # nat
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # fasc
+	}
+
+	provinces = {
+		3025 3137 6047 6163 9160 9167 11066 11172 13100 13102 13103 13106 13107 67
+	}
+
+	local_supplies = 0.0
+}

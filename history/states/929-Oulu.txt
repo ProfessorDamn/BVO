@@ -1,0 +1,58 @@
+state = {
+	id = 929
+	name = "STATE_929" #OULU
+	
+	manpower = 318000
+	
+	state_category = rural
+	
+	resources = {
+	}
+
+	history = {
+
+		owner = FIN
+		add_core_of = FIN
+
+		victory_points = { 
+			158 2 # Oulu
+		}
+
+		victory_points = { 
+			3073 1 # Suomussalmi
+		}
+		
+		buildings = {
+			infrastructure = 1
+
+			# Merikoski Power Plant
+			#158 = { dam = 1 }
+		
+		}
+
+		# ECONS
+		set_variable = { ECON_var_state_GDP_nominal_B = 1 }
+		# POLITS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.2465 } # com/SKDL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0063 } # soc/TPSL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1065 } # prog/SDP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.3252 } # soclib/Kesk
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0942 } # marktlib/Kok
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/RKP-ÅS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0679 } # marktlib/LKP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0033 } # con/KD
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1501 } # pat/SPP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # desp
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # nat
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # fasc
+		
+	}
+
+
+	provinces = {
+		7 82 120 132 158 195 3026 3073 3115 3149 3153 3156 6045 6081 6134 6179 6212 9233 11024 11041 11079 11081 11121 11132 
+	}
+	
+	local_supplies = 0.0
+
+}

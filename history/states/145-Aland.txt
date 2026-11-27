@@ -1,0 +1,46 @@
+state=
+{
+	id=145
+	name="STATE_145" #ÅLAND
+	manpower = 28139
+	
+	state_category = small_island
+	
+	history = {
+		owner = FIN
+		
+		victory_points = { #Mariehman
+			9228 1
+		}
+
+		# ECONS
+		set_variable = { ECON_var_state_GDP_nominal_B = 0.1 }
+		# POLITS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # com/SKDL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # soc/TPSL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # prog/SDP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # soclib/Kesk
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/Kok
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 1 } # marktlib/RKP-ÅS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/LKP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # con/KD
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # pat/SPP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # desp
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # nat
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # fasc
+
+		buildings = {
+			infrastructure = 2 #MM: Was 3
+			9228 = {
+				naval_base = 1
+			}
+		}
+		add_core_of = FIN
+	}
+	
+	provinces=	{
+		9228
+	}
+
+	local_supplies=0.0 
+}

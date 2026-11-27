@@ -1,0 +1,57 @@
+
+state = {
+	id = 111
+	name = "STATE_111" # UUSIMA
+	manpower = 559000
+	
+	state_category = large_town
+	
+	history = {
+		owner = FIN
+		add_core_of = FIN
+		victory_points = { #Helsinki
+			11105 15 
+		}
+
+		victory_points = { #Porvoo
+			6009 1 
+		}
+
+		victory_points = { #Hanko
+			11211 1 
+		}
+
+		buildings = {
+			infrastructure = 2 #MM: Was 3
+			arms_factory = 2
+			industrial_complex = 1
+			air_base = 3
+			11105 = {
+				naval_base = 5
+				coastal_bunker = 2
+			}
+		}
+		
+		# ECONS
+		set_variable = { ECON_var_state_GDP_nominal_B = 5 }
+		# POLITS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1366 } # com/SKDL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0161 } # soc/TPSL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.3098 } # prog/SDP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0775 } # soclib/Kesk
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1600 } # marktlib/Kok
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1601 } # marktlib/RKP-ÅS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0797 } # marktlib/LKP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0068 } # con/KD
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0534 } # pat/SPP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # desp
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # nat
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # fasc
+	}
+
+	provinces={
+		204 3161 6009 6108 6144 9129 11105 11211 
+	}
+
+	local_supplies=0.0 
+}

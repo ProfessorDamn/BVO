@@ -27,6 +27,8 @@ defined_text = { name = POL_cWT_content_legislative_coalitions_law_number
 		localization_key = POL_tt_content_legislative_coalitions_law_index_8 }
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 9 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_9 }
+	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 3580001 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_index_3580001 }
 	text = { trigger = { NOT = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
@@ -48,6 +50,8 @@ defined_text = { name = POL_cWT_content_legislative_coalitions_law_name
 		localization_key = POL_tt_content_legislative_coalitions_law_name_8 }
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 9 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_9 }
+	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 3580001 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_name_3580001 }
 	text = { trigger = { NOT = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
@@ -69,6 +73,8 @@ defined_text = { name = POL_cWT_content_legislative_coalitions_law_content	# FAC
 		localization_key = POL_tt_content_legislative_coalitions_law_content_8 }
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 9 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_9 }
+	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 3580001 } } 
+		localization_key = POL_tt_content_legislative_coalitions_law_content_3580001 }
 	text = { trigger = { NOT = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "No bills are currently being voted on." }

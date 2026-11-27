@@ -1,0 +1,60 @@
+
+state = {
+	id = 150
+	name = "STATE_150" # KUOPIO
+	manpower = 392400
+	
+	state_category = rural
+	
+	resources={
+		steel=3 # was: 4
+	}
+	history={
+		owner = FIN
+		add_core_of = FIN
+
+		victory_points = { #Kuopio
+			11141 2
+		}
+
+		victory_points = { #Varkaus
+			136 1
+		}
+
+		victory_points = { #Joensuu
+			9061 1
+		}
+
+		victory_points = { #Kajaani
+			3125 1
+		}
+
+		buildings = {
+			infrastructure = 1 #MM: Was 2
+			industrial_complex = 1
+		}
+		
+		# ECONS
+		set_variable = { ECON_var_state_GDP_nominal_B = 0.5 }
+		# POLITS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1818 } # com/SKDL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # soc/TPSL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1818 } # prog/SDP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.2727 } # soclib/Kesk
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1818 } # marktlib/Kok
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/RKP-ÅS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/LKP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # con/KD
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1818 } # pat/SPP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # desp
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # nat
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # fasc
+		
+	}
+
+	provinces={
+		136 141 193 3030 3068 3125 3185 6033 6078 6146 6156 6210 9061 9104 9106 9169 9181 11076 11141 11199 11210 13109 13110 13111 13112 13114 13115 13118  
+	}
+
+	local_supplies = 0.0 
+}

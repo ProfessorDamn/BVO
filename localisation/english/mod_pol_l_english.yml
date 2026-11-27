@@ -71,5 +71,8 @@
     POL_tt_content_legislative_coalitions_law_index_9:0 "[GetTag]"
      POL_tt_content_legislative_coalitions_law_name_9:0 "[GetYear] Budget Proposal"
       POL_tt_content_legislative_coalitions_law_content_9:0 "MILITARY/AIR\n\nTakes effect on first day of first month after the vote.\nLight [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0|%] >> [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^0|%]\nMedium [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1|%] >> [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^1|%]\nHeavy [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^2|%] >> [?POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^2|%]"
+    POL_tt_content_legislative_coalitions_law_index_3580001:0 "66/1972"
+      POL_tt_content_legislative_coalitions_law_name_3580001:0 "Primary Health Care Bill"
+        POL_tt_content_legislative_coalitions_law_content_3580001:0 "HEALTHCARE IS A RIGHT YOU ABSOLUTE SNOCKUMS"
     
   #POL_cWT_content_executive_head_of_govt_name:0 "[?head_of_government_token_as_var]"

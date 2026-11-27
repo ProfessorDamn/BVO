@@ -110,3 +110,7 @@ se_t4 = {
 	
 	}
 }
+se_FIN_t1 = {
+	FIN = { set_country_flag = cf_temp_SDP_tree
+			mark_focus_tree_layout_dirty = yes }
+}

@@ -1,0 +1,49 @@
+state={
+	id=722
+	name="STATE_722" #PETSAMO
+	manpower = 2371
+
+	state_category = enclave
+
+	history={
+		owner = SOV
+		add_core_of = SOV
+		add_core_of = FIN
+		add_core_of = SMI
+
+		victory_points = { #Petsamo
+			9140 1
+		}
+
+		buildings = {
+			infrastructure = 1 #MM: Was 2
+			9140 = {
+				naval_base = 1
+			}
+		}
+		
+		# ECONS
+		set_variable = { ECON_var_state_GDP_nominal_B = 0.1 }
+		# POLITS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # com/SKDL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # soc/TPSL
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # prog/SDP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # soclib/Kesk
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/Kok
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/RKP-ÅS
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/LKP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # con/KD
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # pat/SPP
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # desp
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # nat
+		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # fasc
+		
+
+	}
+	
+	provinces={
+		6012 6183 9140 11142 
+	}
+
+	local_supplies=0.0 
+}
