@@ -5,6 +5,17 @@ defined_text = { name = POL_cWT_content_executive_head_of_govt_desc
 		localization_key = SWE_char_Thorbjorn_Falldin_cl_76 }
 	text = { trigger = { check_variable = { head_of_government_token_as_var = token:SWE_char_Ola_Ullsten } }
 		localization_key = SWE_char_Ola_Ullsten_cl_78 }
+	text = { trigger = { check_variable = { head_of_government_token_as_var = token:FIN_char_Mauno_Koivisto } }
+		localization_key = FIN_char_Mauno_Koivisto_cl_70 }
+	text = { localization_key = "" } }
+
+defined_text = { name = POL_cWT_content_legislative_coalitions_votes_status_text
+	text = { trigger = { NOT = { has_country_flag = is_voting } }
+		localization_key = "Present a bill first" }
+	text = { trigger = { check_variable = { POL_var_nat_LEG_parties_support_seats > POL_var_nat_LEG_seats_pass_required } }
+		localization_key = "The vote will pass" }
+	text = { trigger = { NOT = { check_variable = { POL_var_nat_LEG_parties_support_seats > POL_var_nat_LEG_seats_pass_required } } }
+		localization_key = "The vote will fail" }
 	text = { localization_key = "" } }
 
 # Update from:

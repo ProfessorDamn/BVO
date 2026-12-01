@@ -579,7 +579,7 @@ POL_se_LEG_vote = {
 			multiply_variable = { POL_var_nat_LEG_seats_pass_required = POL_arr_nat_LEG_laws_threshold_pct }	round_variable = POL_var_nat_LEG_seats_pass_required
 	    	activate_mission = POL_mission_LEG_vote_timeout
 	}
-	ELSE = { log = "[?TAG] is already having a vote." }
+	ELSE = { log = "[?TAG] is already having a vote. Consider adding NOT = { has_country_flag = is_voting } into trigger." }
 }
 # everything during the vote goes into another scripted effect
 

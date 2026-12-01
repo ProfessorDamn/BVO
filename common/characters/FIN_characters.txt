@@ -35,7 +35,7 @@ characters = {
 			
 			advisor = { idea_token = FIN_char_Mauno_Koivisto
 				slot = head_of_government
-				desc = FIN_char_Mauno_Koivisto_pm_70	traits = { }
+				desc = FIN_char_Mauno_Koivisto_cl_70	traits = { }
 				cost = 0	removal_cost = 0
 				
 				on_add = { #ROOT = { set_variable = { head_of_government_token_as_var = THIS.token:FIN_char_Mauno_Koivisto }

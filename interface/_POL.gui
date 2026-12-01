@@ -319,7 +319,7 @@ guiTypes = {
 							position = { x = 5 y = 25 }	orientation = UPPER_LEFT	maxWidth = 160 maxHeight = 15
 
 							font = "DOSVGA_12"	format = center
-							text = "The vote will ???"
+							text = "[POL_cWT_content_legislative_coalitions_votes_status_text]"
 						}
 					}
 				}
@@ -410,12 +410,19 @@ guiTypes = {
 							font = "DOSVGA_16"	format = centre
 							text = "[POL_cWT_content_legislative_relations_percentage]"
 						}
-						buttonType = { name = "POL_cWT_content_legislative_relations_negotiations"	# ACTIVATES A CHAIN OF EVENTS
+						buttonType = { name = "POL_cWT_content_legislative_relations_negotiate"	# ACTIVATES A CHAIN OF EVENTS
 							position = { x = 5 y = 100 }	size = { width = 50 height = 25 }	orientation = UPPER_LEFT	
 							quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
 							
 							buttonFont = "DOSVGA_15"	format = centre
-							buttonText = "we negotiate"
+							buttonText = "Negotiate Support"
+						}
+						buttonType = { name = "POL_cWT_content_legislative_relations_antagonise"	# ACTIVATES A CHAIN OF EVENTS
+							position = { x = 5 y = 130 }	size = { width = 50 height = 25 }	orientation = UPPER_LEFT	
+							quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
+							
+							buttonFont = "DOSVGA_15"	format = centre
+							buttonText = "Attack & Antagonise"
 						}
 						#instantTextBoxType = { name = "POL_cWT_content_legislative_relations_law_placeholder2"
 						#	position = { x = 0 y = 20 }	orientation = UPPER_LEFT	maxWidth = 170 maxHeight = 60	fixedsize = yes
@@ -562,7 +569,7 @@ guiTypes = {
 							name = "parliament_modify_button"
 							spriteType = "GFX_POL_parliament_icon_seat_empty"
 							position = { x = -20 y = 0 }
-							pdx_tooltip = "parliament_modify_button_tt"
+							#pdx_tooltip = "parliament_modify_button_tt"
 						}
 						instantTextboxType = {
 							name = "POL_cWT_content_legislative_party_list_MPs"

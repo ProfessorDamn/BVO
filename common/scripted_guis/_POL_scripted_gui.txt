@@ -194,6 +194,8 @@ scripted_gui = {
 							set_variable = { MOD_cWT_var_POL_LEG_coaltions_sub_party = 0 } }	# back to menu
 						ELSE = { set_variable = { MOD_cWT_var_POL_LEG_coaltions_sub_party = v } }
 					}
+					POL_cWT_content_legislative_relations_negotiate_click = {  }
+					POL_cWT_content_legislative_relations_antagonise_click = {  }
 				}
 				properties = {
 					parliament_member_icon = {
