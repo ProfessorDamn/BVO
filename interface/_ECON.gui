@@ -535,13 +535,37 @@ guiTypes = {
 				instantTextBoxType = { name = "ECON_cWT_RSV_expense_text"
 					position = { x = 305 y = 115 }	maxWidth = 100
 					format = right font = "DOSVGA_12"
-					text = "Expense:"
+					text = "Spending:"
 				}
 				instantTextBoxType = { name = "ECON_cWT_RSV_expense"
 					position = { x = 435 y = 115 }	maxWidth = 90
 					format = left font = "DOSVGA_15"
 					text = "[?ECON_var_nat_EXP_B|-^] B"
 					pdx_tooltip = "ECON_tt_RSV_spending"	pdx_tooltip_delayed = "ECON_tt_RSV_spending_delayed"
+				}
+
+				instantTextBoxType = { name = "ECON_cWT_content_macro_window_reserves_text"
+					position = { x = 305 y = 150 }	maxWidth = 100	orientation = LEFT	
+
+					font = "DOSVGA_16"	format = right
+					text = "RESERVES"
+				}
+				instantTextBoxType = { name = "ECON_cWT_content_macro_window_reserves"
+					position = { x = 435 y = 150 }	maxWidth = 200	orientation = LEFT	
+
+					font = "DOSVGA_20"	format = left
+					text = "[?ECON_var_Nat_RSV_liquid_B|+^] B"
+				}
+
+				instantTextBoxType = { name = "ECON_cWT_RSV_reserves_pct_GDP_text"
+					position = { x = 305 y = 170 }	maxWidth = 100
+					format = right font = "DOSVGA_12"
+					text = "% of GDP:"
+				}
+				instantTextBoxType = { name = "ECON_cWT_RSV_reserves_pct_GDP"
+					position = { x = 435 y = 170 }	maxWidth = 90
+					format = left font = "DOSVGA_15"
+					text = "[?ECON_var_nat_RSV_debt_per_GDP_pct|-%]"
 				}
 				
 				# menu buttons
