@@ -42,7 +42,7 @@ characters = {
 							#		set_variable = { portrait_version = 0 } 
 							#		se_t1 = yes } 
 							set_character_flag = employed
-							ROOT = { POL_se_EXEC_head_of_government_set = yes } }	#another char to test on add?
+							ROOT = { _POL_se_EXEC_head_of_government_set = yes } }	#another char to test on add?
 				on_remove = { clr_character_flag = employed }
 			}
 		}
@@ -56,7 +56,7 @@ characters = {
 				cost = 0	removal_cost = 0
 
 				on_add = { set_character_flag = employed
-							ROOT = { POL_se_EXEC_head_of_government_set = yes } }
+							ROOT = { _POL_se_EXEC_head_of_government_set = yes } }
 				on_remove = { clr_character_flag = employed }
 			}
 		}
@@ -70,7 +70,7 @@ characters = {
 				cost = 0	removal_cost = 0
 
 				on_add = { set_character_flag = employed
-							ROOT = { POL_se_EXEC_head_of_government_set = yes } }
+							ROOT = { _POL_se_EXEC_head_of_government_set = yes } }
 				on_remove = { clr_character_flag = employed }
 			}
 		}

@@ -7,7 +7,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				tag = FIN
 			}
 		}
-		continuous_focus_position = { x = 0 y = 0 }
+		continuous_focus_position = { x = 100 y = 0 }
 		initial_show_position = { focus = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa }
 	
 	# Focuses
@@ -16,7 +16,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				cost = 2	#icon = 
 				search_filters = { FOCUS_FILTER_POLITICAL }
 
-				x = 20	 y = 0
+				x = 0	 y = 0
 
 				#prerequisite = { focus =  }	#relative_position_id = 
 				#mutually_exclusive = { focus =  }
@@ -29,7 +29,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#historical_ai = {}
 
 				completion_reward = {
-					
+					add_political_power = 150
 				}
 			}
 			focus = { id = FIN_focus_70Kek_the_Presidents_circus
@@ -1493,7 +1493,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 										clear_array = POL_arr_nat_LEG_laws_index	
 										add_to_array = { POL_arr_nat_LEG_laws_index = 3580001 }
 											# prepare compromise and push law conditions, push into arrays, and condition execution appropriately
-										POL_se_LEG_vote = yes
+										_POL_se_LEG_vote = yes
 									}
 								#bypass = {}
 									#bypass_effect = {}

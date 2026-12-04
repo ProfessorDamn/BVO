@@ -87,7 +87,7 @@ guiTypes = {
 			containerWindowType = { name = "ECON_cWT_content_macro_graph"
 				position = { x = 160 y = 100 }	size = { width = 300 height = 225 }	orientation = UPPER_LEFT
 				clipping = no
-				background = { name = "POL_cWT_content_legislature_Wminster_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
+				background = { name = "_POL_cWT_content_legislature_Wminster_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
 
 				#instantTextBoxType = { name = "debug0"
 				#	position = { x = 310 y = 40 }	maxWidth = 100
@@ -4400,18 +4400,18 @@ guiTypes = {
 		}
 		containerWindowType = { name = "ECON_cWT_content_legislation_law_gridbox_contents_entry"
 			position = { x = 0 y = 0 }	size = { width = 25 height = 25 }
-			buttonType = { name = "POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry_serial"
+			buttonType = { name = "_POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry_serial"
 				position = { x = 0 y = 0 }	size = { width = 25 height = 25 }	orientation = UPPER_LEFT
 				quadTextureSprite = "GFX_MOD_cWT_DOS_btn"
 
 				font = "DOSVGA_15"	format = centre
 				text = "[?i]"
 			}
-			#instantTextBoxType = { name = "POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry_content"
+			#instantTextBoxType = { name = "_POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry_content"
 			#	position = { x = 25 y = 0 }	orientation = UPPER_LEFT	maxWidth = 145	maxHeight = 25	fixedsize = yes
 			#	
 			#	font = "DOSVGA_12"	format = left
-			#	text = "[POL_cWT_content_legislative_coalitions_law_content]"
+			#	text = "[_POL_cWT_content_legislative_coalitions_law_content]"
 			#}
 		}
 

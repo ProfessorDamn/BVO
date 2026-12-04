@@ -1,0 +1,7 @@
+﻿l_english:
+  FIN_decat_Kekkoslovakia_desc:0 ""
+    FIN_decat_Kekkoslovakia_selected_party_loc:0 "[GetParliamentLongPartyName]\nPower [?FIN_arr_nat_KEK_parties_pwr^v|1%]\nLoyalty [?FIN_arr_nat_KEK_parties_loyalty^v|1%]\nTrust [?FIN_arr_nat_KEK_parties_trust^v|1%]"
+#  [pct]
+#  [pct]
+#  [pct]
+# FIN_arr_nat_KEK_pwr [pct]

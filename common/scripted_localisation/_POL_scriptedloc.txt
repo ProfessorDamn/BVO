@@ -1,4 +1,4 @@
-defined_text = { name = POL_cWT_content_executive_head_of_govt_desc
+defined_text = { name = _POL_cWT_content_executive_head_of_govt_desc
 	text = { trigger = { check_variable = { head_of_government_token_as_var = token:SWE_char_Olof_Palme } }
 		localization_key = SWE_char_Olof_Palme_cl_70 }
 	text = { trigger = { check_variable = { head_of_government_token_as_var = token:SWE_char_Thorbjorn_Falldin } }
@@ -9,7 +9,7 @@ defined_text = { name = POL_cWT_content_executive_head_of_govt_desc
 		localization_key = FIN_char_Mauno_Koivisto_cl_70 }
 	text = { localization_key = "" } }
 
-defined_text = { name = POL_cWT_content_legislative_coalitions_votes_status_text
+defined_text = { name = _POL_cWT_content_legislative_coalitions_votes_status_text
 	text = { trigger = { NOT = { has_country_flag = is_voting } }
 		localization_key = "Present a bill first" }
 	text = { trigger = { check_variable = { POL_var_nat_LEG_parties_support_seats > POL_var_nat_LEG_seats_pass_required } }
@@ -21,7 +21,7 @@ defined_text = { name = POL_cWT_content_legislative_coalitions_votes_status_text
 # Update from:
 #	 - ECON_cWT_content_legislation_law_name... for all economic laws.
 # in tandem.
-defined_text = { name = POL_cWT_content_legislative_coalitions_law_number
+defined_text = { name = _POL_cWT_content_legislative_coalitions_law_number
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 1 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_1 }
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 3 } } 
@@ -44,7 +44,7 @@ defined_text = { name = POL_cWT_content_legislative_coalitions_law_number
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
 }
-defined_text = { name = POL_cWT_content_legislative_coalitions_law_name
+defined_text = { name = _POL_cWT_content_legislative_coalitions_law_name
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 1 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_1 }
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 3 } } 
@@ -67,7 +67,7 @@ defined_text = { name = POL_cWT_content_legislative_coalitions_law_name
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
 }
-defined_text = { name = POL_cWT_content_legislative_coalitions_law_content	# FACTOR THESE INTO CUSTOM GUI SLOTS?
+defined_text = { name = _POL_cWT_content_legislative_coalitions_law_content	# FACTOR THESE INTO CUSTOM GUI SLOTS?
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 1 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_1 }
 	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 3 } } 
@@ -91,7 +91,7 @@ defined_text = { name = POL_cWT_content_legislative_coalitions_law_content	# FAC
 	text = { localization_key = "No bills are currently being voted on." }
 }
 
-defined_text = { name = POL_cWT_content_legislative_relations_percentage
+defined_text = { name = _POL_cWT_content_legislative_relations_percentage
 	text = { trigger = { 
 		set_temp_variable = { v = MOD_cWT_var_POL_LEG_coaltions_sub_party }
 		subtract_from_temp_variable = { v = 1 }
@@ -100,7 +100,7 @@ defined_text = { name = POL_cWT_content_legislative_relations_percentage
 	text = { localization_key = "N/A" }
 }
 
-defined_text = { name = POL_cWT_content_legislative_coalitions_total_seats
+defined_text = { name = _POL_cWT_content_legislative_coalitions_total_seats
 	text = { trigger = { check_variable = { v = 1 } }
 		localization_key = POL_tt_content_legislative_coalitions_total_seats_0 }
 	text = { trigger = { check_variable = { v = 2 } }
@@ -127,7 +127,7 @@ defined_text = { name = POL_cWT_content_legislative_coalitions_total_seats
 		localization_key = POL_tt_content_legislative_coalitions_total_seats_11 }
 	text = { localization_key = "!!!" } }
 
-defined_text = { name = POL_cWT_content_legislative_coalitions_support_seats
+defined_text = { name = _POL_cWT_content_legislative_coalitions_support_seats
 	text = { trigger = { check_variable = { v = 1 } }
 		localization_key = POL_tt_content_legislative_coalitions_support_seats_0 }
 	text = { trigger = { check_variable = { v = 2 } }

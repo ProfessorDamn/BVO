@@ -107,7 +107,7 @@
 					# POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_max
 
 # Could use https://hoi4.paradoxwikis.com/Effect#log if things start fucking up w'o reason.
-ECON_sE_init = {
+_ECON_se_init = {
 	IF = { limit = { check_variable = { ECON_arr_nat_inflation_pct_yearly^0 = 0 } } set_variable = { ECON_arr_nat_inflation_pct_yearly^0 = 0.05 } }
 	IF = { limit = { check_variable = { ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0 } }	set_variable = { ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0.2 } }
 	IF = { limit = { check_variable = { ECON_var_nat_EXP_interest_pct = 0 } } set_variable = { ECON_var_nat_EXP_interest_pct = 0.005 } }	# REPLACE WITH SET CREDIT RATING LATER
@@ -347,7 +347,7 @@ ECON_sE_init = {
 	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = ECON_arr_nat_REV_tax_rates_pct^4 }
 }
 
-ECON_sE_count = { # STAGE SETTING _ relevant variables that are not in any way purely economic
+_ECON_se_count = { # STAGE SETTING _ relevant variables that are not in any way purely economic
 	# ARM
 		# Bns. & Coys. sorting
 			set_variable = { POLICIES_arr_nat_ARM_sorted_units^0 = num_battalions_with_type@infantry }	# infantry
@@ -480,7 +480,7 @@ ECON_sE_count = { # STAGE SETTING _ relevant variables that are not in any way p
 			multiply_variable = { ECON_var_nat_MISC_pensioners_K = ECON_var_nat_MISC_pensioners_pct }
 }
 
-ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
+_ECON_se_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 	# Revenue
 		# Taxes
 				# Tax modifiers - [Ctrl+F] to find reasoning
@@ -833,7 +833,7 @@ ECON_sE_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 			clamp_variable = { var = ECON_var_nat_GDP_stimulus_B max = ECON_var_nat_RSV_liquid_B }
 }
 
-ECON_sE_final_GDP_mods = { # GROSS DOMESTIC PRODUCT #2 _ things that can only be calculated into GDP AFTER all the other calcs
+_ECON_se_final_GDP_mods = { # GROSS DOMESTIC PRODUCT #2 _ things that can only be calculated into GDP AFTER all the other calcs
 	# Deficit spending GDP bonus
 		set_variable = { ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = ECON_var_nat_RSV_budget_B }
 		multiply_variable = { ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = -1 }
@@ -858,7 +858,7 @@ ECON_sE_final_GDP_mods = { # GROSS DOMESTIC PRODUCT #2 _ things that can only be
 		multiply_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^3 = ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^3 }
 }
 
-ECON_sE_GDP_rate = {
+_ECON_se_GDP_rate = {
 	# Nominal growth yearly -> monthly & deficit spending bonus
 		set_variable = { ECON_arr_nat_GDP_growth_pct^5 = ECON_arr_nat_GDP_growth_pct^3 }
 		divide_variable = { ECON_arr_nat_GDP_growth_pct^5 = 12 }
@@ -893,7 +893,7 @@ ECON_sE_GDP_rate = {
 
 }
 
-ECON_sE_GDP = { # GROSS DOMESTIC PRODUCT _ the metric of growth
+_ECON_se_GDP = { # GROSS DOMESTIC PRODUCT _ the metric of growth
 	set_variable = { ECON_arr_nat_GDP_B^1 = 0 }
 	
 	# State
@@ -927,7 +927,7 @@ ECON_sE_GDP = { # GROSS DOMESTIC PRODUCT _ the metric of growth
 	multiply_variable = { ECON_var_nat_GDP_capita_K = 1000 }	# 10^6 / 10^3 = 10^3 (tho)
 }
 
-ECON_sE_PUs = { # PRODUCTION UNITS _ usual overcomplicating oversimplification
+_ECON_se_PUs = { # PRODUCTION UNITS _ usual overcomplicating oversimplification
 	IF = { limit = { check_variable = { ECON_var_nat_PU_threshold_B = 0 } }	# in case national threshold unspecified
 		set_variable = { ECON_var_nat_PU_threshold_B = 0.1 } }
 	set_variable = { ECON_var_nat_PU_total = ECON_arr_nat_GDP_B^1 }
@@ -984,13 +984,13 @@ ECON_sE_PUs = { # PRODUCTION UNITS _ usual overcomplicating oversimplification
 ## chart
 # todo: switch chart (not make 3 different ones, make one so that it can recreate whatever fed into it)
 #		make chart respond better to variables > 0 and < 100.
-ECON_sE_chart_debug_del = {
+_ECON_se_chart_debug_del = {
 	clear_array = ECON_chart_graph_offsets
 	clear_array = ECON_chart_graph_slopes
 	clear_array = ECON_chart_numbers
 	set_variable = { ECON_chart_count  = 0 }
 }
-ECON_sE_chart_debug_add_values = {
+_ECON_se_chart_debug_add_values = {
 	clear_array = ECON_arr_nat_GDP_B_hist
 	clear_array = ECON_arr_nat_inflation_pct_hist
 	clear_array = ECON_arr_nat_RSV_debt_per_GDP_pct_hist
@@ -1070,30 +1070,30 @@ ECON_sE_chart_debug_add_values = {
 		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
 		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
 	
-		set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	ECON_sE_chart = yes
+		set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes
 }
 
-ECON_sE_chart = {	
+_ECON_se_chart = {	
 
 	IF = { limit = { check_variable = { ECON_var_nat_GRAPH_redraw = 1 } } 
-		ECON_sE_chart_debug_del = yes
+		_ECON_se_chart_debug_del = yes
 		IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 0 } }
 			for_each_loop = { array = ECON_arr_nat_GDP_B_hist
 				value = v	index = i
 				
-				ECON_sE_chart_draw = yes
+				_ECON_se_chart_draw = yes
 			} }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 1 } }
 			for_each_loop = { array = ECON_arr_nat_inflation_pct_hist
 				value = v	index = i
 				
-				ECON_sE_chart_draw = yes
+				_ECON_se_chart_draw = yes
 			} }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 2 } }
 			for_each_loop = { array = ECON_arr_nat_RSV_debt_per_GDP_pct_hist
 				value = v	index = i
 				
-				ECON_sE_chart_draw = yes
+				_ECON_se_chart_draw = yes
 			} }
 
 		set_variable = { ECON_var_nat_GRAPH_redraw = 0 }
@@ -1115,30 +1115,30 @@ ECON_sE_chart = {
 		subtract_from_temp_variable = { i = 1 }
 		clamp_variable = { var = i	min = 0 }
 
-		ECON_sE_chart_draw = yes
+		_ECON_se_chart_draw = yes
 		
-		ECON_sE_chart_debug_del = yes
+		_ECON_se_chart_debug_del = yes
 		IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 0 } }
 			for_each_loop = { array = ECON_arr_nat_GDP_B_hist
 				value = v	index = i
 				
-				ECON_sE_chart_draw = yes
+				_ECON_se_chart_draw = yes
 			} }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 1 } }
 			for_each_loop = { array = ECON_arr_nat_inflation_pct_hist
 				value = v	index = i
 				
-				ECON_sE_chart_draw = yes
+				_ECON_se_chart_draw = yes
 			} }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 2 } }
 			for_each_loop = { array = ECON_arr_nat_RSV_debt_per_GDP_pct_hist
 				value = v	index = i
 				
-				ECON_sE_chart_draw = yes
+				_ECON_se_chart_draw = yes
 			} }
 	}
 }
-ECON_sE_chart_draw = {	# CALLED WITHIN ECON_sE_chart
+_ECON_se_chart_draw = {	# CALLED WITHIN _ECON_se_chart
 	# This count is displayed as an x-axis label, increment it
 	add_to_variable = { ECON_chart_count = 1 }
 

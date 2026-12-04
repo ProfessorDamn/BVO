@@ -141,12 +141,12 @@ parliament_gui_initial = {
 	reload_parliament_gui = yes
 
 	# sets up coalitions
-	POL_se_LEG_set_up_coalitions = yes
+	_POL_se_LEG_set_up_coalitions = yes
 }
 
 # EXECUTIVE
 # sets head of government, should be called on any changing of prime ministers
-POL_se_EXEC_head_of_government_set = {	# country scope please!/from se_t1
+_POL_se_EXEC_head_of_government_set = {	# country scope please!/from se_t1
 	THIS = { every_character = {
 			IF = { limit = { is_character_slot = head_of_government is_hired_as_advisor = yes }
 				IF = { limit = { has_character_flag = employed }
@@ -157,11 +157,11 @@ POL_se_EXEC_head_of_government_set = {	# country scope please!/from se_t1
 
 # ELECTIONS et al.
 # groundwork - start
-POL_se_LEG_elections_start = {
+_POL_se_LEG_elections_start = {
 	
 }
 # support visualisation
-POL_se_LEG_elections_support_visualisation = {
+_POL_se_LEG_elections_support_visualisation = {
 	clear_variable = com_popularities	clear_variable = soc_popularities	clear_variable = prog_popularities	clear_variable = soclib_popularities	clear_variable = marktlib_popularities	clear_variable = con_popularities	clear_variable = pat_popularities	clear_variable = desp_popularities	clear_variable = nat_popularities	clear_variable = fasc_popularities
 	clear_variable = popularities_total	clear_variable = missing_fraction	clear_variable = excess_fraction	clear_variable = parties_with_popularity
 	clear_variable = v_offset
@@ -418,7 +418,7 @@ POL_se_LEG_elections_support_visualisation = {
 	}
 }
 # seat alocation
-POL_se_LEG_elections_seat_allocation = {
+_POL_se_LEG_elections_seat_allocation = {
 	#clear_array = POL_arr_nat_LEG_seats
 	IF = { limit = { check_variable = { POL_var_nat_LEG_electoral_threshold = 0 } } set_variable = { POL_var_nat_LEG_electoral_threshold = 0.05 } }
 	set_temp_variable = { total_seats_calculated = 0 }
@@ -426,7 +426,7 @@ POL_se_LEG_elections_seat_allocation = {
 	IF = { limit = { check_variable = { POL_var_nat_LEG_seats_total = 0 } }
 		set_variable = { POL_var_nat_LEG_seats_total = 350 } }
 
-	POL_se_LEG_elections_support_visualisation = yes
+	_POL_se_LEG_elections_support_visualisation = yes
 	for_each_loop = { array = POL_arr_nat_LEG_parties 	# assign support pct to vote pct
 		index = i	value = v
 
@@ -478,7 +478,7 @@ POL_se_LEG_elections_seat_allocation = {
 	reload_parliament_gui = yes
 }
 
-POL_se_LEG_set_up_coalitions_test = {
+_POL_se_LEG_set_up_coalitions_test = {
 	clear_array = POL_arr_nat_LEG_parties_coalition
 	clear_array = POL_arr_nat_LEG_parties_noncoalition
 	clear_array = POL_arr_nat_LEG_parties_support_pct
@@ -505,13 +505,13 @@ POL_se_LEG_set_up_coalitions_test = {
 	add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 10 }
 		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
 
-	POL_se_LEG_set_up_coalitions = yes
+	_POL_se_LEG_set_up_coalitions = yes
 	reload_parliament_gui = yes
 }
 
 # clear POL_arr_nat_LEG_parties_coalition before calling this
 # cannibalise this for other codes as well
-POL_se_LEG_set_up_coalitions = {
+_POL_se_LEG_set_up_coalitions = {
 	clear_variable = POL_var_nat_LEG_seats_total
 	clear_variable = POL_var_nat_LEG_seats_coalition
 		clear_variable = POL_var_nat_LEG_parties_coalition_support_seats
@@ -559,7 +559,7 @@ POL_se_LEG_set_up_coalitions = {
 }
 
 # call this to initiate parliamentary votes
-POL_se_LEG_vote = {
+_POL_se_LEG_vote = {
 	IF = { limit = { NOT = { has_country_flag = is_voting } } 
 	# define two things first:
 		# - bill index (POL_arr_nat_LEG_laws_index)	[do NOT bypass]
@@ -584,7 +584,7 @@ POL_se_LEG_vote = {
 # everything during the vote goes into another scripted effect
 
 # everything after the vote goes here
-POL_se_LEG_vote_finished = {
+_POL_se_LEG_vote_finished = {
 	# if passed? if not?
 	# clear the voting country flag first
 		clr_country_flag = is_voting
@@ -746,14 +746,14 @@ POL_se_LEG_vote_finished = {
 	clear_variable = POL_var_nat_LEG_laws_days_voting
 
 }
-POL_se_LEG_vote_test_cursed = { 
+_POL_se_LEG_vote_test_cursed = { 
 	clear_array = POL_arr_nat_LEG_laws_index
 
 	add_to_array = { POL_arr_nat_LEG_laws_index = 1 }
 	add_to_array = { POL_arr_nat_LEG_laws_index = 2 }
 	#set_variable = { POL_var_nat_LEG_laws_index = 1 } 
 	set_variable = { POL_arr_nat_LEG_laws_threshold_pct = 0.5 }
-	POL_se_LEG_vote = yes }
+	_POL_se_LEG_vote = yes }
 
 # The following scripted effect does the main job of generating the gui, by adding the seats for each party in a grid.
 # This should be called every time you need to update the gui, when you add/subtract seats for example.

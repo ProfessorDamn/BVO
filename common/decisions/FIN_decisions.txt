@@ -1,0 +1,6 @@
+FIN_decat_Kekkoslovakia = {
+	# kekkoperspective
+	FIN_decision_Kekkoslovakia_Kekkoperspective_loc = { visible = { always = yes }	available = { always = no } }
+	# head of government (hog)perspective
+	FIN_decision_Kekkoslovakia_hogperspective_loc = { visible = { always = yes }	available = { always = no } }
+}

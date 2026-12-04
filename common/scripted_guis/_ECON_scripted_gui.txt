@@ -34,11 +34,11 @@ scripted_gui = {
 
 			effects = {
 				ECON_cWT_sidebar_macro_gdp_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub = 0 }
-															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	ECON_sE_chart = yes }
+															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
 				ECON_cWT_sidebar_macro_inflation_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub = 1 }
-															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	ECON_sE_chart = yes }
+															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
 				ECON_cWT_sidebar_macro_budget_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub = 2 }
-															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	ECON_sE_chart = yes }
+															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
 			}
 			triggers = {
 
@@ -835,7 +835,7 @@ scripted_gui = {
 				}
 			}
 			effects = {
-				POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry_serial_click = {
+				_POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry_serial_click = {
 					IF = { limit = { check_variable = { MOD_cWT_var_ECON_sub_legislation_sub = i } }	# kept to prevent variable overlap
 						set_variable = { MOD_cWT_var_ECON_sub_legislation_sub = 0 } }
 					ELSE = { set_variable = { MOD_cWT_var_ECON_sub_legislation_sub = i } }
@@ -847,7 +847,7 @@ scripted_gui = {
 
 							add_to_array = { array = POL_arr_nat_LEG_laws_index value = ECON_arr_nat_LEG_laws_index^i }
 						}
-						POL_se_LEG_vote = yes
+						_POL_se_LEG_vote = yes
 						clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_army_ground_set	clr_country_flag = expense_army_nav_set	clr_country_flag = expense_army_air_set
 						set_variable = { MOD_cWT_var_POL_toggle = 1 } set_variable = { MOD_cWT_var_POL_sub = 1 } set_variable = { MOD_cWT_var_POL_LEG_sub = 1 }
 						log = "vote sent"

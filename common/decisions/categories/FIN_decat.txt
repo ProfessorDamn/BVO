@@ -1,0 +1,15 @@
+FIN_decat_Kekkoslovakia = {
+	priority = 9
+	allowed = { tag = FIN }	visible_when_empty = yes
+
+	picture = GFX_FIN_char_Urho_Kaleva_Kekkonen_portrait_v0	# replace this with something dedicated
+	scripted_gui = FIN_decat_Kekkoslovakia_cWT
+}
+#FIN_decat_ = {
+#	priority = 2
+#	allowed = { tag = FIN } visible_when_empty = yes
+#}
+FIN_decat_TTkomitea = {
+	priority = 8
+	allowed = { tag = FIN } visible_when_empty = yes
+}

@@ -1,0 +1,4 @@
+defined_text = { name = FIN_decat_Kekkoslovakia_selected_party
+    text = { trigger = { set_temp_variable = { v = FIN_decat_Kekkoslovakia_party_disp } }
+		localization_key = "FIN_decat_Kekkoslovakia_selected_party_loc" }
+}

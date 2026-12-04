@@ -7,9 +7,9 @@ on_actions = {
 			SWE = {
 				# You can put this in the country's history file alternatively too.
 				parliament_gui_initial = yes
-				POL_se_EXEC_head_of_government_set = yes
+				_POL_se_EXEC_head_of_government_set = yes
 			}
-			FIN = { parliament_gui_initial = yes	POL_se_EXEC_head_of_government_set = yes }
+			FIN = { parliament_gui_initial = yes	_POL_se_EXEC_head_of_government_set = yes }
 		}
 	}
 }

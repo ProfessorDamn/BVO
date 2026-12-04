@@ -114,3 +114,12 @@ se_FIN_t1 = {
 	FIN = { set_country_flag = cf_temp_SDP_tree
 			mark_focus_tree_layout_dirty = yes }
 }
+se_FIN_t2 = {
+	FIN = {
+		for_each_loop = { array = POL_arr_nat_LEG_parties 
+			value = v	index = i
+
+			log = "[?i] [GetParliamentPartyName] / [?FIN_arr_nat_KEK_parties_pwr^i] [?FIN_arr_nat_KEK_parties_loyalty^i] [?FIN_arr_nat_KEK_parties_trust^i]"
+		}
+	}
+}

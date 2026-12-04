@@ -1,0 +1,23 @@
+scripted_gui = {
+	FIN_decat_Kekkoslovakia_cWT = { window_name = "FIN_decat_Kekkoslovakia_cWT"
+		context_type = decision_category
+		
+		dynamic_lists = {
+			parliament_member_grid = {
+				array = POL_arr_nat_LEG_parties
+				index = parliament_member_index
+				change_scope = no
+				entry_container = parliament_member_entry_icon
+			}
+		}
+		effects = {
+			parliament_member_icon_click = {
+				set_variable = { FIN_decat_Kekkoslovakia_party_disp = v }
+				log = "[?i], [?v], [?FIN_decat_Kekkoslovakia_party_disp]"
+			}
+		}
+		properties = {
+			parliament_member_icon = { frame = POL_arr_nat_LEG_parties_ideology^v }
+		}
+	}
+}

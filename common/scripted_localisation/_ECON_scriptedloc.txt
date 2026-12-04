@@ -1,5 +1,5 @@
 # Link with
-# POL_cWT_content_legislative_coalitions_law_number.
+# _POL_cWT_content_legislative_coalitions_law_number.
 
 defined_text = { name = ECON_cWT_content_legislation_law_name
 	text = { trigger = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 1 } } 
