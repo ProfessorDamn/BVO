@@ -14,9 +14,37 @@ guiTypes = {
 			max_slots_horizontal = 20
 			add_horizontal = yes
 		}
-		instantTextBoxType = { name = "text"	# clean this up
-			position = { x = 5 y = 30 }	maxWidth = 500
-			text = "[FIN_decat_Kekkoslovakia_selected_party]"	font = DOSVGA_15
+		instantTextBoxType = { name = "FIN_decat_Kekkoslovakia_cWT_party_name"
+			position = { x = 5 y = 30 }	maxWidth = 55
+			font = DOSVGA_16	text = "[FIN_decat_Kekkoslovakia_selected_party]"
+		}
+		instantTextBoxType = { name = "FIN_decat_Kekkoslovakia_cWT_party_name_long"
+			position = { x = 60 y = 30 }	maxWidth = 445
+			font = DOSVGA_15	text = "[FIN_decat_Kekkoslovakia_selected_party_long]"
+		}
+		instantTextBoxType = { name = "FIN_decat_Kekkoslovakia_cWT_power_text"
+			position = { x = 10 y = 50 }	maxWidth = 45
+			font = DOSVGA_10	format = right	text = "Power"
+		}
+		instantTextBoxType = { name = "FIN_decat_Kekkoslovakia_cWT_power"
+			position = { x = 60 y = 50 }	maxWidth = 50
+			font = DOSVGA_12	text = "[FIN_decat_Kekkoslovakia_selected_party_power]"
+		}
+		instantTextBoxType = { name = "FIN_decat_Kekkoslovakia_cWT_loyalty_text"
+			position = { x = 10 y = 65 }	maxWidth = 45
+			font = DOSVGA_10	format = right	text = "Loyalty"
+		}
+		instantTextBoxType = { name = "FIN_decat_Kekkoslovakia_cWT_loyalty"
+			position = { x = 60 y = 65 }	maxWidth = 50
+			font = DOSVGA_12	text = "[FIN_decat_Kekkoslovakia_selected_party_loyalty]"
+		}
+		instantTextBoxType = { name = "FIN_decat_Kekkoslovakia_cWT_trust_text"
+			position = { x = 10 y = 80 }	maxWidth = 45
+			font = DOSVGA_10	format = right	text = "Trust"
+		}
+		instantTextBoxType = { name = "FIN_decat_Kekkoslovakia_cWT_trust"
+			position = { x = 60 y = 80 }	maxWidth = 50
+			font = DOSVGA_12	text = "[FIN_decat_Kekkoslovakia_selected_party_trust]"
 		}
 	}
 	containerWindowType = {

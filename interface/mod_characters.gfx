@@ -22,3 +22,4 @@ spriteTypes = {
 	spriteType = { name = "GFX_SWE_char_Ola_Ullsten_portrait_v0" 	# https://commons.wikimedia.org/wiki/File:Ola_Ullsten_1978.png
 		textureFile = "gfx/characters/SWE/GFX_SWE_char_Ola_Ullsten_portrait_v0.dds" }
 }
+# https://images.cdn.yle.fi/image/upload//w_1198,h_785,f_auto,fl_lossy,q_auto/13-3-9667095.jpg

@@ -7,7 +7,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				tag = FIN
 			}
 		}
-		continuous_focus_position = { x = 100 y = 0 }
+		continuous_focus_position = { x = 5000 y = 1000 }
 		initial_show_position = { focus = FIN_focus_70Kek_Vankaa_Vakaa_Vapaa }
 	
 	# Focuses
@@ -150,27 +150,37 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#historical_ai = {}
 
 				completion_reward = {
-					
-				}
-			}
-			focus = { id = FIN_focus_70Kek_a_new_Eduskunta
-				cost = 2	#icon = 
-				search_filters = { FOCUS_FILTER_POLITICAL }
-
-				x = -1	 y = 1
-
-				prerequisite = { focus = FIN_focus_70Kek_Red_Pink_Green }	prerequisite = { focus = FIN_focus_70Kek_K_linja }	relative_position_id = FIN_focus_70Kek_K_linja
-				#mutually_exclusive = { focus =  }
-				available = { always = yes }
-					#select_effect = {}
-				#bypass = {}
-					#bypass_effect = {}
-				#cancel = {}
-				cancel_if_invalid = no	continue_if_invalid = yes
-				#historical_ai = {}
-
-				completion_reward = {
-					
+					#hidden_effect = {
+						clear_array = POL_arr_nat_LEG_parties_coalition
+						clear_array = POL_arr_nat_LEG_parties_noncoalition
+						clear_array = POL_arr_nat_LEG_parties_support_pct
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 1 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 2 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 3 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 4 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 5 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 6 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 7 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 8 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 9 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 10 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 11 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 12 }
+							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						_POL_se_LEG_set_up_coalitions = yes
+						set_country_flag = FIN_cf_coalition_formation
+					#}	
 				}
 			}
 			focus = { id = FIN_focus_70Kek_the_Rose_Beckons

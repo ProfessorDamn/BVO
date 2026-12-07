@@ -509,7 +509,7 @@ _POL_se_LEG_set_up_coalitions_test = {
 	reload_parliament_gui = yes
 }
 
-# clear POL_arr_nat_LEG_parties_coalition before calling this
+# clear POL_arr_nat_LEG_parties_coalition & POL_arr_nat_LEG_parties_noncoalition before calling this
 # cannibalise this for other codes as well
 _POL_se_LEG_set_up_coalitions = {
 	clear_variable = POL_var_nat_LEG_seats_total

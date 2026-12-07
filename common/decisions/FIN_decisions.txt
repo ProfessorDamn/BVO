@@ -1,6 +1,75 @@
+# Coalition formation
+# FIN_var_Kekkoslovakia_coalition_formation_designated_lead - leading party
+# FIN_var_Kekkoslovakia_coalition_formation_negotiating_with
+	# FIN_arr_Kekkoslovakia_coalition_formation_parties_promises - [^i [party #], ^v [concessions lvl.]]
+	# FIN_arr_Kekkoslovakia_coalition_formation_parties_reception_pct - [^i [party #], ^v [reception]]
+# FIN_arr_Kekkoslovakia_coalition_formation_parties_secured - [^i [party #], ^v [1 = secured, 0 = not]]
+# FIN_var_Kekkoslovakia_coalition_formation_parties_secured_seats
+	# FIN_arr_Kekkoslovakia_coalition_formation_parties_secured_seats - [^i [party #], ^v [seats #]]
+
 FIN_decat_Kekkoslovakia = {
 	# kekkoperspective
-	FIN_decision_Kekkoslovakia_Kekkoperspective_loc = { visible = { always = yes }	available = { always = no } }
+	FIN_decision_Kekkoslovakia_Kekkoperspective_loc = { visible = { always = yes }	available = { always = no }	priority = 200 }
+		FIN_decision_Kekkoslovakia_Kekkoperspective_coalition_formation = {	priority = 199 # forms coalition
+			visible = { has_country_flag = FIN_cf_coalition_formation }	available = { check_variable = { POL_var_nat_LEG_seats_coalition > POL_var_nat_LEG_seats_half } }
+			complete_effect = { clr_country_flag = FIN_cf_coalition_formation }	# accounts supporting parties & forms coalition
+		}
+		FIN_decision_Kekkoslovakia_Kekkoperspective_coalition_break_glass = {	priority = 199	# cancels current negotiations
+			activation = { has_country_flag = FIN_cf_coalition_formation has_country_flag = FIN_cf_coalition_formation_lead_desig }
+			days_mission_timeout = 60	is_good = no	selectable_mission = yes
+			timeout_effect = {	# fail, repeat/force event
+				add_political_power = -5	# temp
+				clear_variable = FIN_var_Kekkoslovakia_coalition_formation_designated_lead
+			#	clear_array = FIN_arr_Kekkoslovakia_coalition_formation_parties_promises
+			#	clear_array = FIN_arr_Kekkoslovakia_coalition_formation_parties_reception_pct
+			#	clear_array = FIN_arr_Kekkoslovakia_coalition_formation_parties_secured
+			#	clear_variable = FIN_var_Kekkoslovakia_coalition_formation_parties_secured_seats
+			#	clear_array = FIN_arr_Kekkoslovakia_coalition_formation_parties_secured_seats
+				clr_country_flag = FIN_cf_coalition_formation_lead_desig
+			}
+			cancel_trigger = { check_variable = { POL_var_nat_LEG_seats_coalition > POL_var_nat_LEG_seats_half }	} # success conditions
+			cancel_effect = {	# success
+				add_political_power = 5	# temp
+				activate_decision = FIN_decision_Kekkoslovakia_Kekkoperspective_coalition_formation
+			}
+		}
+		FIN_decision_Kekkoslovakia_Kekkoperspective_coalition_designate_lead = {	priority = 198
+			visible = { has_country_flag = FIN_cf_coalition_formation NOT = { has_country_flag = FIN_cf_coalition_formation_lead_desig } } available = { has_country_flag = FIN_cf_coalition_formation NOT = { check_variable = { FIN_decat_Kekkoslovakia_party_disp = 0 } } NOT = { check_variable = { POL_arr_nat_LEG_seats^FIN_decat_Kekkoslovakia_party_disp = 0 } } }
+			complete_effect = { activate_mission = FIN_decision_Kekkoslovakia_Kekkoperspective_coalition_break_glass set_country_flag = FIN_cf_coalition_formation_lead_desig	set_variable = { FIN_var_Kekkoslovakia_coalition_formation_designated_lead = FIN_decat_Kekkoslovakia_party_disp } }
+		}
 	# head of government (hog)perspective
-	FIN_decision_Kekkoslovakia_hogperspective_loc = { visible = { always = yes }	available = { always = no } }
+	FIN_decision_Kekkoslovakia_hogperspective_loc = { visible = { always = yes }	available = { always = no }	priority = 100 }
+		# after leading party is designated:
+		# initiate negotiation with other parties (if seats > 0, decisions will be increasingly conciliatory [ref Guangdong Riots negotiations])
+			FIN_decision_Kekkoslovakia_hogperspective_negotiations_set = { priority = 99	# designate current negotiations party
+				visible = { has_country_flag = FIN_cf_coalition_formation has_country_flag = FIN_cf_coalition_formation_lead_desig NOT = { has_country_flag = FIN_cf_coalition_formation_negotiate_desig } NOT = { check_variable = { POL_arr_nat_LEG_seats^FIN_decat_Kekkoslovakia_party_disp = 0 } } } available = { NOT = { check_variable = { FIN_decat_Kekkoslovakia_party_disp = FIN_var_Kekkoslovakia_coalition_formation_designated_lead } } }
+				complete_effect = { set_variable = { FIN_var_Kekkoslovakia_coalition_formation_negotiating_with = FIN_decat_Kekkoslovakia_party_disp } set_country_flag = FIN_cf_coalition_formation_negotiate_desig }
+			}
+			FIN_decision_Kekkoslovakia_hogperspective_negotiations_cancel = {	priority = 98	# undesignate current negotiations party
+				visible = { has_country_flag = FIN_cf_coalition_formation has_country_flag = FIN_cf_coalition_formation_lead_desig has_country_flag = FIN_cf_coalition_formation_negotiate_desig check_variable = { FIN_decat_Kekkoslovakia_party_disp = FIN_var_Kekkoslovakia_coalition_formation_negotiating_with } }
+				complete_effect = { 
+					clear_variable = FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp
+					clear_variable = FIN_var_Kekkoslovakia_coalition_formation_negotiating_with
+					clr_country_flag = FIN_cf_coalition_formation_negotiate_desig }
+			}
+			FIN_decision_Kekkoslovakia_hogperspective_coalition_concession1 = {	priority = 95
+				visible = { has_country_flag = FIN_cf_coalition_formation has_country_flag = FIN_cf_coalition_formation_negotiate_desig check_variable = { FIN_decat_Kekkoslovakia_party_disp = FIN_var_Kekkoslovakia_coalition_formation_negotiating_with } NOT = { check_variable = { FIN_var_Kekkoslovakia_coalition_formation_designated_lead = FIN_decat_Kekkoslovakia_party_disp } } }	available = { check_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 0 } }
+				complete_effect = { set_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 1 } }
+			}
+			FIN_decision_Kekkoslovakia_hogperspective_coalition_concession2 = {	priority = 94
+				visible = { has_country_flag = FIN_cf_coalition_formation has_country_flag = FIN_cf_coalition_formation_negotiate_desig check_variable = { FIN_decat_Kekkoslovakia_party_disp = FIN_var_Kekkoslovakia_coalition_formation_negotiating_with } NOT = { check_variable = { FIN_var_Kekkoslovakia_coalition_formation_designated_lead = FIN_decat_Kekkoslovakia_party_disp } } }	available = { check_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 1 } }
+				complete_effect = { set_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 2 } }
+			}
+			FIN_decision_Kekkoslovakia_hogperspective_coalition_concession3 = {	priority = 93
+				visible = { has_country_flag = FIN_cf_coalition_formation has_country_flag = FIN_cf_coalition_formation_negotiate_desig check_variable = { FIN_decat_Kekkoslovakia_party_disp = FIN_var_Kekkoslovakia_coalition_formation_negotiating_with } NOT = { check_variable = { FIN_var_Kekkoslovakia_coalition_formation_designated_lead = FIN_decat_Kekkoslovakia_party_disp } } }	available = { check_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 2 } }
+				complete_effect = { set_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 3 } }
+			}
+			FIN_decision_Kekkoslovakia_hogperspective_coalition_concession4 = {	priority = 92
+				visible = { has_country_flag = FIN_cf_coalition_formation has_country_flag = FIN_cf_coalition_formation_negotiate_desig check_variable = { FIN_decat_Kekkoslovakia_party_disp = FIN_var_Kekkoslovakia_coalition_formation_negotiating_with } NOT = { check_variable = { FIN_var_Kekkoslovakia_coalition_formation_designated_lead = FIN_decat_Kekkoslovakia_party_disp } } }	available = { check_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 3 } }
+				complete_effect = { set_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 4 } }
+			}
+			FIN_decision_Kekkoslovakia_hogperspective_coalition_concession5 = {	priority = 91
+				visible = { has_country_flag = FIN_cf_coalition_formation has_country_flag = FIN_cf_coalition_formation_negotiate_desig check_variable = { FIN_decat_Kekkoslovakia_party_disp = FIN_var_Kekkoslovakia_coalition_formation_negotiating_with } NOT = { check_variable = { FIN_var_Kekkoslovakia_coalition_formation_designated_lead = FIN_decat_Kekkoslovakia_party_disp } } }	available = { check_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 4 } }
+				complete_effect = { set_variable = { FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp = 5 } }
+			}
 }

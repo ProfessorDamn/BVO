@@ -1,4 +1,23 @@
 defined_text = { name = FIN_decat_Kekkoslovakia_selected_party
     text = { trigger = { set_temp_variable = { v = FIN_decat_Kekkoslovakia_party_disp } }
-		localization_key = "FIN_decat_Kekkoslovakia_selected_party_loc" }
+		localization_key = "[GetParliamentPartyName]" }
+}
+defined_text = { name = FIN_decat_Kekkoslovakia_selected_party_long
+    text = { trigger = { set_temp_variable = { v = FIN_decat_Kekkoslovakia_party_disp } }
+		localization_key = "[GetParliamentLongPartyName]" }
+}
+defined_text = { name = FIN_decat_Kekkoslovakia_selected_party_power
+    text = { trigger = { set_temp_variable = { v = FIN_decat_Kekkoslovakia_party_disp }
+						 subtract_from_temp_variable = { v = 1 } }
+		localization_key = "[?FIN_arr_nat_KEK_parties_pwr^v]" }
+}
+defined_text = { name = FIN_decat_Kekkoslovakia_selected_party_loyalty
+    text = { trigger = { set_temp_variable = { v = FIN_decat_Kekkoslovakia_party_disp }
+						 subtract_from_temp_variable = { v = 1 } }
+		localization_key = "[?FIN_arr_nat_KEK_parties_loyalty^v]" }
+}
+defined_text = { name = FIN_decat_Kekkoslovakia_selected_party_trust
+    text = { trigger = { set_temp_variable = { v = FIN_decat_Kekkoslovakia_party_disp }
+						 subtract_from_temp_variable = { v = 1 } }
+		localization_key = "[?FIN_arr_nat_KEK_parties_trust^v]" }
 }

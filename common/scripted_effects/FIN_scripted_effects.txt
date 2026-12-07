@@ -46,4 +46,6 @@ FIN_se_init = {
     add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0 }    # fasc
         add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0 }
         add_to_array = { FIN_arr_nat_KEK_parties_trust = 0 }
+
+    set_variable = { FIN_decat_Kekkoslovakia_party_disp = 3 }
 }

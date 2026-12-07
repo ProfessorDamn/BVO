@@ -9,7 +9,7 @@ FIN_decat_Kekkoslovakia = {
 #	priority = 2
 #	allowed = { tag = FIN } visible_when_empty = yes
 #}
-FIN_decat_TTkomitea = {
+FIN_decat_leMedved = {
 	priority = 8
 	allowed = { tag = FIN } visible_when_empty = yes
 }
