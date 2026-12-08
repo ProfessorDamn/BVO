@@ -465,7 +465,7 @@ set_convoys = 5
 FIN = {
 # POL STUFF
 	set_variable = { MOD_cWT_var_POL_parliament_disp_type = 1 }	# allows westminster block style parliament by default
-	set_variable = { POL_var_nat_LEG_electoral_threshold = 0.04 }
+	set_variable = { _POL_var_nat_LEG_electoral_threshold = 0.04 }
 }
 
 set_politics = {

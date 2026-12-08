@@ -151,33 +151,33 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 
 				completion_reward = {
 					#hidden_effect = {
-						clear_array = POL_arr_nat_LEG_parties_coalition
-						clear_array = POL_arr_nat_LEG_parties_noncoalition
-						clear_array = POL_arr_nat_LEG_parties_support_pct
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 1 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 2 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 3 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 4 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 5 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 6 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 7 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 8 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 9 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 10 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 11 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
-						add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 12 }
-							add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }
+						clear_array = _POL_arr_nat_LEG_parties_coalition
+						clear_array = _POL_arr_nat_LEG_parties_noncoalition
+						clear_array = _POL_arr_nat_LEG_parties_support_pct
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 1 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 2 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 3 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 4 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 5 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 6 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 7 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 8 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 9 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 10 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 11 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 12 }
+							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
 						_POL_se_LEG_set_up_coalitions = yes
 						set_country_flag = FIN_cf_coalition_formation
 					#}	
@@ -335,12 +335,12 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 						prerequisite = { focus = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen }	relative_position_id = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen
 						#mutually_exclusive = { focus =  }
 						available = { count_triggers = { amount = 1 
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^0 = 2 }
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^1 = 2 } } }	# SKDL in coalition
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^0 = 2 }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^1 = 2 } } }	# SKDL in coalition
 							#select_effect = {}
 						bypass = { NOT = { count_triggers = { amount = 1 
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^0 = 2 }
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^1 = 2 } } } } 
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^0 = 2 }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^1 = 2 } } } } 
 							#bypass_effect = {}
 						#cancel = {}
 						cancel_if_invalid = no	continue_if_invalid = yes
@@ -378,16 +378,16 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 						prerequisite = { focus = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen }	relative_position_id = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen
 						#mutually_exclusive = { focus =  }
 						available = { count_triggers = { amount = 1 
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^0 = 4 }
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^1 = 4 }
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^2 = 4 }
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^3 = 4 } } }	# Centre in coalition
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^0 = 4 }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^1 = 4 }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^2 = 4 }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^3 = 4 } } }	# Centre in coalition
 							#select_effect = {}
 						bypass = { NOT = { count_triggers = { amount = 1 
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^0 = 4 }
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^1 = 4 }
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^2 = 4 }
-														 check_variable = { POL_arr_nat_LEG_parties_coalition^3 = 4 } } } }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^0 = 4 }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^1 = 4 }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^2 = 4 }
+														 check_variable = { _POL_arr_nat_LEG_parties_coalition^3 = 4 } } } }
 							#bypass_effect = {}
 						#cancel = {}
 						cancel_if_invalid = no	continue_if_invalid = yes
@@ -463,7 +463,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								x = -1	 y = 1
 
 								prerequisite = { focus = FIN_focus_70Kek_SDP_a_few_lines_to_the_left }	relative_position_id = FIN_focus_70Kek_SDP_a_few_lines_to_the_left
-								available = { check_variable = { POL_arr_nat_LEG_seats^1 > 0 }  }
+								available = { check_variable = { _POL_arr_nat_LEG_seats^1 > 0 }  }
 								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_it_Tolls_for_Thee }
 									#select_effect = {}
 								#bypass = {}
@@ -483,7 +483,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								x = 1	 y = 1
 
 								prerequisite = { focus = FIN_focus_70Kek_SDP_a_few_lines_to_the_left }	relative_position_id = FIN_focus_70Kek_SDP_a_few_lines_to_the_left
-								available = { OR = { check_variable = { POL_arr_nat_LEG_seats^1 = 0 }	check_variable = { POL_arr_nat_LEG_seats^1 < 0 } } }
+								available = { OR = { check_variable = { _POL_arr_nat_LEG_seats^1 = 0 }	check_variable = { _POL_arr_nat_LEG_seats^1 < 0 } } }
 								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_no_Mans_an_Island }
 									#select_effect = {}
 								#bypass = {}
@@ -1498,10 +1498,10 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 
 								prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_weak_supervising_board focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_stronk_managing_board }	prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_prepare_for_Thatcherisation focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_municipal_control }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_PHA
 								#mutually_exclusive = { focus =  }
-								available = { NOT = { has_country_flag = is_voting	has_variable = POL_arr_nat_LEG_laws_index } }
+								available = { NOT = { has_country_flag = is_voting	has_variable = _POL_arr_nat_LEG_laws_index } }
 									select_effect = {
-										clear_array = POL_arr_nat_LEG_laws_index	
-										add_to_array = { POL_arr_nat_LEG_laws_index = 3580001 }
+										clear_array = _POL_arr_nat_LEG_laws_index	
+										add_to_array = { _POL_arr_nat_LEG_laws_index = 3580001 }
 											# prepare compromise and push law conditions, push into arrays, and condition execution appropriately
 										_POL_se_LEG_vote = yes
 									}

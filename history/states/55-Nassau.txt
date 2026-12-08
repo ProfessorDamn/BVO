@@ -44,7 +44,7 @@ state = {
 		}
 
 		# ECONS
-		set_variable = { ECON_var_state_GDP_nominal_B = 216.626 }
+		set_variable = { _ECON_var_state_GDP_nominal_B = 216.626 }
 	}
 
 	provinces = {

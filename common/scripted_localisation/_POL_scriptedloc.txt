@@ -12,9 +12,9 @@ defined_text = { name = _POL_cWT_content_executive_head_of_govt_desc
 defined_text = { name = _POL_cWT_content_legislative_coalitions_votes_status_text
 	text = { trigger = { NOT = { has_country_flag = is_voting } }
 		localization_key = "Present a bill first" }
-	text = { trigger = { check_variable = { POL_var_nat_LEG_parties_support_seats > POL_var_nat_LEG_seats_pass_required } }
+	text = { trigger = { check_variable = { _POL_var_nat_LEG_parties_support_seats > _POL_var_nat_LEG_seats_pass_required } }
 		localization_key = "The vote will pass" }
-	text = { trigger = { NOT = { check_variable = { POL_var_nat_LEG_parties_support_seats > POL_var_nat_LEG_seats_pass_required } } }
+	text = { trigger = { NOT = { check_variable = { _POL_var_nat_LEG_parties_support_seats > _POL_var_nat_LEG_seats_pass_required } } }
 		localization_key = "The vote will fail" }
 	text = { localization_key = "" } }
 
@@ -22,71 +22,71 @@ defined_text = { name = _POL_cWT_content_legislative_coalitions_votes_status_tex
 #	 - ECON_cWT_content_legislation_law_name... for all economic laws.
 # in tandem.
 defined_text = { name = _POL_cWT_content_legislative_coalitions_law_number
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 1 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 1 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_1 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 3 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 3 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_3 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 4 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 4 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_4 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 5 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 5 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_5 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 6 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 6 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_6 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 7 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 7 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_7 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 8 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 8 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_8 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 9 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 9 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_9 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 3580001 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 3580001 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_index_3580001 }
-	text = { trigger = { NOT = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
+	text = { trigger = { NOT = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
 }
 defined_text = { name = _POL_cWT_content_legislative_coalitions_law_name
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 1 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 1 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_1 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 3 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 3 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_3 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 4 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 4 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_4 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 5 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 5 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_5 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 6 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 6 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_6 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 7 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 7 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_7 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 8 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 8 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_8 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 9 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 9 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_9 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 3580001 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 3580001 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_name_3580001 }
-	text = { trigger = { NOT = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
+	text = { trigger = { NOT = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "..." }
 }
 defined_text = { name = _POL_cWT_content_legislative_coalitions_law_content	# FACTOR THESE INTO CUSTOM GUI SLOTS?
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 1 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 1 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_1 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 3 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 3 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_3 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 4 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 4 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_4 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 5 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 5 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_5 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 6 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 6 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_6 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 7 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 7 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_7 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 8 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 8 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_8 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 9 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 9 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_9 }
-	text = { trigger = { check_variable = { POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 3580001 } } 
+	text = { trigger = { check_variable = { _POL_arr_nat_LEG_laws_index^MOD_cWT_var_POL_LEG_coalitions_sub_legislation = 3580001 } } 
 		localization_key = POL_tt_content_legislative_coalitions_law_content_3580001 }
-	text = { trigger = { NOT = { check_variable = { POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
+	text = { trigger = { NOT = { check_variable = { _POL_arr_nat_LEG_laws_index^0 = 0 } } }	# bin collection for no loc
 		localization_key = "NO LOCALISATION" }
 	text = { localization_key = "No bills are currently being voted on." }
 }

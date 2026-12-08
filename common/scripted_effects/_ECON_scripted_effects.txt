@@ -2,74 +2,74 @@
 # _B means bln. USD (or any other standard accounting unit) at starting year. I AM NOT DOING ANY MORE MATHS, PERIOD.
 
 # ECON VARS & SYSTEM OUTLINE - TNO-ish I know hadn't taken A/AS econ classes yet calm down
-# ECON_arr_nat_GDP_B [^1 = [GDP (real)]
-	# ECON_arr_nat_GDP_growth_pct [^0 [monthly (nominal)], ^1 [monthly (real)], ^2 [yearly (real)], ^3 [yearly (input)], ^5 [monthly (base)]]
-	# ECON_var_nat_GDP_capita_K [GDP/capita, based on ECON_arr_nat_GDP_B^1]
-# ECON_arr_nat_inflation_pct_yearly [^0 [set], ^1 [final (displayed)]
-	# ECON_arr_nat_inflation_pct_monthly [^0 [inherited], ^1 [final]]
-	# ECON_arr_nat_inflation_modifier_pct_monthly [^0 [sum], ^1 [random], ^2 [others]]
-# ECON_var_state_GDP_nominal_B [State GDP]
+# _ECON_arr_nat_GDP_B [^1 = [GDP (real)]
+	# _ECON_arr_nat_GDP_growth_pct [^0 [monthly (nominal)], ^1 [monthly (real)], ^2 [yearly (real)], ^3 [yearly (input)], ^5 [monthly (base)]]
+	# _ECON_var_nat_GDP_capita_K [GDP/capita, based on _ECON_arr_nat_GDP_B^1]
+# _ECON_arr_nat_inflation_pct_yearly [^0 [set], ^1 [final (displayed)]
+	# _ECON_arr_nat_inflation_pct_monthly [^0 [inherited], ^1 [final]]
+	# _ECON_arr_nat_inflation_modifier_pct_monthly [^0 [sum], ^1 [random], ^2 [others]]
+# _ECON_var_state_GDP_nominal_B [State GDP]
 
-# ECON_var_nat_PU_total [total PUs]
-	# ECON_arr_nat_PU_assignment [^0 [not assigned], ^1 [assigned], ^2 [civilian], ^3 [military], ^4 [naval], ^5 [goods]]
-		# ECON_arr_nat_PU_consumer_goods_pct [^0 [expected (assigned by laws)], ^1 modifier]
-	# ECON_var_nat_PU_threshold_B [GDP/PU conv threshold]
+# _ECON_var_nat_PU_total [total PUs]
+	# _ECON_arr_nat_PU_assignment [^0 [not assigned], ^1 [assigned], ^2 [civilian], ^3 [military], ^4 [naval], ^5 [goods]]
+		# _ECON_arr_nat_PU_consumer_goods_pct [^0 [expected (assigned by laws)], ^1 modifier]
+	# _ECON_var_nat_PU_threshold_B [GDP/PU conv threshold]
 
-# ECON_var_nat_RSV_liquid_B [Hard Solid Green Cash]
-	# ECON_var_nat_RSV_liquid_malus_pct
-	# ECON_var_nat_RSV_debt_per_GDP_pct [only counts debt / gdp]
-# ECON_var_nat_RSV_budget_B [REV - EXP]
-	# ECON_var_nat_RSV_budget_per_GDP_pct [positive (budget / gdp)]
-		# ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct
-# ECON_var_nat_REV_B [Gov't. Income]
-	# ECON_arr_nat_REV_sources_B [^0 [ECON_var_nat_REV_B], ^1 [income tax], ^2 [impoverished effective income], ^3 [business], ^4 [tariff], ^5 [misc]]
-		# ECON_arr_nat_REV_tax_rates_pct [^0 [= 0 buffer], ^1 [income], ^2 [impoverished effective income], ^3 [business], ^4 [tariff]]
-			# ECON_arr_nat_REV_tax_rates_proposal_pct [used in ECON.gui]
-			# ECON_arr_nat_REV_tax_rates_modifier_pct [^0 [general], ^1 [income], ^2 [impoverished effective income]]
-			# ECON_arr_nat_REV_tax_GDP_malus_pct [^1 [income], ^3 [business]]
-				# ECON_arr_nat_REV_tax_GDP_malus_modifier_pct [link to credit rating]
-		# ECON_var_nat_RSV_weimar_B [goes to ^5]
-			# ECON_var_nat_RSV_weimar_per_gdp_pct [goes to inflation]
-# ECON_var_nat_EXP_B [Gov't. Expenditures]
-	# ECON_arr_nat_EXP_sources_B [^0 [civilian spending], ^1 [military spending], ^2 [debt servicing], ^3 [misc]]
-			# ECON_arr_nat_EXP_SEC_B [^99 [sum], ^5 [policing], ^6 [prison]]
-				# ECON_arr_nat_EXP_SEC_capita
+# _ECON_var_nat_RSV_liquid_B [Hard Solid Green Cash]
+	# _ECON_var_nat_RSV_liquid_malus_pct
+	# _ECON_var_nat_RSV_debt_per_GDP_pct [only counts debt / gdp]
+# _ECON_var_nat_RSV_budget_B [REV - EXP]
+	# _ECON_var_nat_RSV_budget_per_GDP_pct [positive (budget / gdp)]
+		# _ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct
+# _ECON_var_nat_REV_B [Gov't. Income]
+	# _ECON_arr_nat_REV_sources_B [^0 [_ECON_var_nat_REV_B], ^1 [income tax], ^2 [impoverished effective income], ^3 [business], ^4 [tariff], ^5 [misc]]
+		# _ECON_arr_nat_REV_tax_rates_pct [^0 [= 0 buffer], ^1 [income], ^2 [impoverished effective income], ^3 [business], ^4 [tariff]]
+			# _ECON_arr_nat_REV_tax_rates_proposal_pct [used in ECON.gui]
+			# _ECON_arr_nat_REV_tax_rates_modifier_pct [^0 [general], ^1 [income], ^2 [impoverished effective income]]
+			# _ECON_arr_nat_REV_tax_GDP_malus_pct [^1 [income], ^3 [business]]
+				# _ECON_arr_nat_REV_tax_GDP_malus_modifier_pct [link to credit rating]
+		# _ECON_var_nat_RSV_weimar_B [goes to ^5]
+			# _ECON_var_nat_RSV_weimar_per_gdp_pct [goes to inflation]
+# _ECON_var_nat_EXP_B [Gov't. Expenditures]
+	# _ECON_arr_nat_EXP_sources_B [^0 [civilian spending], ^1 [military spending], ^2 [debt servicing], ^3 [misc]]
+			# _ECON_arr_nat_EXP_SEC_B [^99 [sum], ^5 [policing], ^6 [prison]]
+				# _ECON_arr_nat_EXP_SEC_capita
 				# POLICIES_arr_nat_SEC_spending_modifier_pct
 				# POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct [WIP, set by menu]
 					# POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal [menu set, transferred]
 					# POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_min
 					# POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_max
-			# ECON_arr_nat_EXP_SOCL_B [^99 [sum], ^0 [education], ^1 [healthcare], ^2 [pension], ^3 [(unemployment) benefits]]
-				# ECON_arr_nat_EXP_SOCL_capita
+			# _ECON_arr_nat_EXP_SOCL_B [^99 [sum], ^0 [education], ^1 [healthcare], ^2 [pension], ^3 [(unemployment) benefits]]
+				# _ECON_arr_nat_EXP_SOCL_capita
 				# POLICIES_arr_nat_SOCL_spending_modifier_pct
 				# POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct [WIP, set by menu]
 					# POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal [menu set, transferred]
 					# POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_min
 					# POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_max
-		# ECON_arr_nat_EXP_military_B [^0 [ground], ^1 [naval], ^2 [air] ^3 [procurement (mil facs)]]
-			# ECON_arr_nat_EXP_military_GROUND_sorted_B [ref POLICIES_arr_nat_ARM_spending_unit_K]
-			# ECON_arr_nat_EXP_military_NAVAL_sorted_B [ref POLICIES_arr_nat_ARM_spending_ship_K]
-			# ECON_arr_nat_EXP_military_AIR_sorted_B [ref POLICIES_arr_nat_ARM_spending_air_per_wing_K]
-		# ECON_var_nat_EXP_debt_servicing_B [debt / 100 * interest (pct)]
-			# ECON_var_nat_EXP_interest_pct
-		# ECON_var_nat_EXP_misc_B [miscellaneaous expenditure]
-			# ECON_arr_nat_EXP_import_B [^0 [total import costs _B], ^1 [resource import total cost _B], ^2 [resource import cost per unit _B], ...]
+		# _ECON_arr_nat_EXP_military_B [^0 [ground], ^1 [naval], ^2 [air] ^3 [procurement (mil facs)]]
+			# _ECON_arr_nat_EXP_military_GROUND_sorted_B [ref POLICIES_arr_nat_ARM_spending_unit_K]
+			# _ECON_arr_nat_EXP_military_NAVAL_sorted_B [ref POLICIES_arr_nat_ARM_spending_ship_K]
+			# _ECON_arr_nat_EXP_military_AIR_sorted_B [ref POLICIES_arr_nat_ARM_spending_air_per_wing_K]
+		# _ECON_var_nat_EXP_debt_servicing_B [debt / 100 * interest (pct)]
+			# _ECON_var_nat_EXP_interest_pct
+		# _ECON_var_nat_EXP_misc_B [miscellaneaous expenditure]
+			# _ECON_arr_nat_EXP_import_B [^0 [total import costs _B], ^1 [resource import total cost _B], ^2 [resource import cost per unit _B], ...]
 
 # please think of how to implement these properly
-# ECON_var_nat_MISC_unemployment_pct [obviously unique to every single country]
-	# ECON_var_nat_MISC_unemployment_change_pct
-	# ECON_var_nat_MISC_unemployment_K
-# ECON_var_nat_MISC_poverty_rate_pct [the lowest 20%?]
-	# ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC	[let's just say 20%]
-	# ECON_var_nat_MISC_poverty_change_pct
-	# ECON_var_nat_MISC_poverty_K
-	# ECON_var_nat_MISC_poverty_NOT_K
-# ECON_var_nat_MISC_pensioners_pct [retirees]
-	# ECON_var_nat_MISC_pensioners_change_pct
-	# ECON_var_nat_MISC_pensioners_K
-# ECON_var_nat_GDP_stimulus_pct
-	# ECON_var_nat_GDP_stimulus_type
-	# ECON_var_nat_GDP_stimulus_B
+# _ECON_var_nat_MISC_unemployment_pct [obviously unique to every single country]
+	# _ECON_var_nat_MISC_unemployment_change_pct
+	# _ECON_var_nat_MISC_unemployment_K
+# _ECON_var_nat_MISC_poverty_rate_pct [the lowest 20%?]
+	# _ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC	[let's just say 20%]
+	# _ECON_var_nat_MISC_poverty_change_pct
+	# _ECON_var_nat_MISC_poverty_K
+	# _ECON_var_nat_MISC_poverty_NOT_K
+# _ECON_var_nat_MISC_pensioners_pct [retirees]
+	# _ECON_var_nat_MISC_pensioners_change_pct
+	# _ECON_var_nat_MISC_pensioners_K
+# _ECON_var_nat_GDP_stimulus_pct
+	# _ECON_var_nat_GDP_stimulus_type
+	# _ECON_var_nat_GDP_stimulus_B
 
 # THINGS THAT MAY BE RELEVANT OUTLINE - if it is involved here...
 # POLICIES_arr_nat_SEC_progress_level [^5 [policing], ^6 [prison]]
@@ -108,9 +108,9 @@
 
 # Could use https://hoi4.paradoxwikis.com/Effect#log if things start fucking up w'o reason.
 _ECON_se_init = {
-	IF = { limit = { check_variable = { ECON_arr_nat_inflation_pct_yearly^0 = 0 } } set_variable = { ECON_arr_nat_inflation_pct_yearly^0 = 0.05 } }
-	IF = { limit = { check_variable = { ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0 } }	set_variable = { ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0.2 } }
-	IF = { limit = { check_variable = { ECON_var_nat_EXP_interest_pct = 0 } } set_variable = { ECON_var_nat_EXP_interest_pct = 0.005 } }	# REPLACE WITH SET CREDIT RATING LATER
+	IF = { limit = { check_variable = { _ECON_arr_nat_inflation_pct_yearly^0 = 0 } } set_variable = { _ECON_arr_nat_inflation_pct_yearly^0 = 0.05 } }
+	IF = { limit = { check_variable = { _ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0 } }	set_variable = { _ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0.2 } }
+	IF = { limit = { check_variable = { _ECON_var_nat_EXP_interest_pct = 0 } } set_variable = { _ECON_var_nat_EXP_interest_pct = 0.005 } }	# REPLACE WITH SET CREDIT RATING LATER
 	# ARMED FORCES MAINTENANCE
 		# GROUND FORCES
 			# COMBAT BNS
@@ -343,8 +343,8 @@ _ECON_se_init = {
 		set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^0 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }	set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^1 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1 }	set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^2 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^2 }	
 		set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_min^0 = 0.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_min^1 = 0.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_min^2 = 0.5 }
 		set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_max^0 = 1.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_max^1 = 1.5 }	set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_max^2 = 1.5 }
-	set_variable = { ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^1 = 1 }	set_variable = { ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^3 = 1 }
-	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = ECON_arr_nat_REV_tax_rates_pct^4 }
+	set_variable = { _ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^1 = 1 }	set_variable = { _ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^3 = 1 }
+	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = _ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = _ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = _ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = _ECON_arr_nat_REV_tax_rates_pct^4 }
 }
 
 _ECON_se_count = { # STAGE SETTING _ relevant variables that are not in any way purely economic
@@ -468,517 +468,517 @@ _ECON_se_count = { # STAGE SETTING _ relevant variables that are not in any way 
 
 	# MISC [WIP]
 		# Unemployment
-			set_variable = { ECON_var_nat_MISC_unemployment_K = max_manpower_k }
-			multiply_variable = { ECON_var_nat_MISC_unemployment_K = ECON_var_nat_MISC_unemployment_pct }
+			set_variable = { _ECON_var_nat_MISC_unemployment_K = max_manpower_k }
+			multiply_variable = { _ECON_var_nat_MISC_unemployment_K = _ECON_var_nat_MISC_unemployment_pct }
 		# Poverty
-			set_variable = { ECON_var_nat_MISC_poverty_K = max_manpower_k }
-			multiply_variable = { ECON_var_nat_MISC_poverty_K = ECON_var_nat_MISC_poverty_rate_pct }
-				set_variable = { ECON_var_nat_MISC_poverty_NOT_K = max_manpower_k }
-				subtract_from_variable = { ECON_var_nat_MISC_poverty_NOT_K = ECON_var_nat_MISC_poverty_K }
+			set_variable = { _ECON_var_nat_MISC_poverty_K = max_manpower_k }
+			multiply_variable = { _ECON_var_nat_MISC_poverty_K = _ECON_var_nat_MISC_poverty_rate_pct }
+				set_variable = { _ECON_var_nat_MISC_poverty_NOT_K = max_manpower_k }
+				subtract_from_variable = { _ECON_var_nat_MISC_poverty_NOT_K = _ECON_var_nat_MISC_poverty_K }
 		# Pensioners
-			set_variable = { ECON_var_nat_MISC_pensioners_K = max_manpower_k }
-			multiply_variable = { ECON_var_nat_MISC_pensioners_K = ECON_var_nat_MISC_pensioners_pct }
+			set_variable = { _ECON_var_nat_MISC_pensioners_K = max_manpower_k }
+			multiply_variable = { _ECON_var_nat_MISC_pensioners_K = _ECON_var_nat_MISC_pensioners_pct }
 }
 
 _ECON_se_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 	# Revenue
 		# Taxes
 				# Tax modifiers - [Ctrl+F] to find reasoning
-				set_variable = { ECON_arr_nat_REV_tax_rates_modifier_pct^0 = 1 }	set_variable = { ECON_arr_nat_REV_tax_rates_modifier_pct^1 = 1 }	set_variable = { ECON_arr_nat_REV_tax_rates_modifier_pct^2 = 1 }
-				add_to_variable = { ECON_arr_nat_REV_tax_rates_modifier_pct^0 = POLICIES_arr_nat_SOCL_tax_rate_modifier_pct^0 }
+				set_variable = { _ECON_arr_nat_REV_tax_rates_modifier_pct^0 = 1 }	set_variable = { _ECON_arr_nat_REV_tax_rates_modifier_pct^1 = 1 }	set_variable = { _ECON_arr_nat_REV_tax_rates_modifier_pct^2 = 1 }
+				add_to_variable = { _ECON_arr_nat_REV_tax_rates_modifier_pct^0 = POLICIES_arr_nat_SOCL_tax_rate_modifier_pct^0 }
 
-			set_variable = { ECON_arr_nat_REV_sources_B^1 = ECON_var_nat_MISC_poverty_NOT_K }	# Income tax - above poverty
-				multiply_variable = { ECON_arr_nat_REV_sources_B^1 = ECON_var_nat_GDP_capita_K }
-				multiply_variable = { ECON_arr_nat_REV_sources_B^1 = ECON_arr_nat_REV_tax_rates_pct^1 }
-				multiply_variable = { ECON_arr_nat_REV_sources_B^1 = ECON_arr_nat_REV_tax_rates_modifier_pct^0 }	# General modifier
-				multiply_variable = { ECON_arr_nat_REV_sources_B^1 = ECON_arr_nat_REV_tax_rates_modifier_pct^1 }	# Specific modifier
-				divide_variable = { ECON_arr_nat_REV_sources_B^1 = 1000 }
-				set_variable = { ECON_arr_nat_REV_sources_B^0 = ECON_arr_nat_REV_sources_B^1 }
-			set_variable = { ECON_arr_nat_REV_sources_B^2 = ECON_var_nat_MISC_poverty_K }	# Income tax - below poverty
-				multiply_variable = { ECON_arr_nat_REV_sources_B^2 = ECON_var_nat_GDP_capita_K }
-				multiply_variable = { ECON_arr_nat_REV_sources_B^2 = ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC }
-				multiply_variable = { ECON_arr_nat_REV_sources_B^2 = ECON_arr_nat_REV_tax_rates_pct^2 }
-				multiply_variable = { ECON_arr_nat_REV_sources_B^2 = ECON_arr_nat_REV_tax_rates_modifier_pct^0 }	# General modifier
-				multiply_variable = { ECON_arr_nat_REV_sources_B^2 = ECON_arr_nat_REV_tax_rates_modifier_pct^2 }	# Specific modifier
-				divide_variable = { ECON_arr_nat_REV_sources_B^2 = 1000 }
-				add_to_variable = { ECON_arr_nat_REV_sources_B^0 = ECON_arr_nat_REV_sources_B^2 }
-			set_variable = { ECON_arr_nat_REV_sources_B^3 = ECON_arr_nat_PU_assignment^5 }	# Business tax - on consumer goods production
-				multiply_variable = { ECON_arr_nat_REV_sources_B^3 = ECON_var_nat_PU_threshold_B }
-				multiply_variable = { var:ECON_arr_nat_REV_sources_B^3 = ECON_arr_nat_REV_tax_rates_pct^3 }	# Business tax rate
-				add_to_variable = { ECON_arr_nat_REV_sources_B^0 = ECON_arr_nat_REV_sources_B^3 }
-			set_variable = { ECON_arr_nat_REV_sources_B^4 = 0 }	# Tariffs - all imported multiply value multiply this
-				add_to_variable = { ECON_arr_nat_REV_sources_B^0 = ECON_arr_nat_REV_sources_B^4 }
+			set_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_var_nat_MISC_poverty_NOT_K }	# Income tax - above poverty
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_var_nat_GDP_capita_K }
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_arr_nat_REV_tax_rates_pct^1 }
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_arr_nat_REV_tax_rates_modifier_pct^0 }	# General modifier
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_arr_nat_REV_tax_rates_modifier_pct^1 }	# Specific modifier
+				divide_variable = { _ECON_arr_nat_REV_sources_B^1 = 1000 }
+				set_variable = { _ECON_arr_nat_REV_sources_B^0 = _ECON_arr_nat_REV_sources_B^1 }
+			set_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_var_nat_MISC_poverty_K }	# Income tax - below poverty
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_var_nat_GDP_capita_K }
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC }
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_arr_nat_REV_tax_rates_pct^2 }
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_arr_nat_REV_tax_rates_modifier_pct^0 }	# General modifier
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_arr_nat_REV_tax_rates_modifier_pct^2 }	# Specific modifier
+				divide_variable = { _ECON_arr_nat_REV_sources_B^2 = 1000 }
+				add_to_variable = { _ECON_arr_nat_REV_sources_B^0 = _ECON_arr_nat_REV_sources_B^2 }
+			set_variable = { _ECON_arr_nat_REV_sources_B^3 = _ECON_arr_nat_PU_assignment^5 }	# Business tax - on consumer goods production
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^3 = _ECON_var_nat_PU_threshold_B }
+				multiply_variable = { var:_ECON_arr_nat_REV_sources_B^3 = _ECON_arr_nat_REV_tax_rates_pct^3 }	# Business tax rate
+				add_to_variable = { _ECON_arr_nat_REV_sources_B^0 = _ECON_arr_nat_REV_sources_B^3 }
+			set_variable = { _ECON_arr_nat_REV_sources_B^4 = 0 }	# Tariffs - all imported multiply value multiply this
+				add_to_variable = { _ECON_arr_nat_REV_sources_B^0 = _ECON_arr_nat_REV_sources_B^4 }
 		# Misc
-			set_variable = { ECON_arr_nat_REV_sources_B^5 = 0 }
+			set_variable = { _ECON_arr_nat_REV_sources_B^5 = 0 }
 			# Money printing/Weimaring
-				add_to_variable = { ECON_arr_nat_REV_sources_B^5 = ECON_var_nat_RSV_weimar_B }
-		set_variable = { ECON_var_nat_REV_B = ECON_arr_nat_REV_sources_B^0 }	# redundant but ORDNUNG MUSS SEIN!
+				add_to_variable = { _ECON_arr_nat_REV_sources_B^5 = _ECON_var_nat_RSV_weimar_B }
+		set_variable = { _ECON_var_nat_REV_B = _ECON_arr_nat_REV_sources_B^0 }	# redundant but ORDNUNG MUSS SEIN!
 	# Expenditure
 		# Civilian
 			# Spending levels application
 			# SEC
 				# Policing
-					set_variable = { ECON_arr_nat_EXP_SEC_capita^5 = POLICIES_arr_nat_SEC_spending_capita_K^5 }
+					set_variable = { _ECON_arr_nat_EXP_SEC_capita^5 = POLICIES_arr_nat_SEC_spending_capita_K^5 }
 
-					set_variable = { ECON_arr_nat_EXP_SEC_B^5 = max_manpower_k }
-						multiply_variable = { ECON_arr_nat_EXP_SEC_B^5 = ECON_arr_nat_EXP_SEC_capita^5 }
-						multiply_variable = { ECON_arr_nat_EXP_SEC_B^5 = POLICIES_arr_nat_SEC_spending_modifier_pct^5 }
-						multiply_variable = { ECON_arr_nat_EXP_SEC_B^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^5 }
-						divide_variable = { ECON_arr_nat_EXP_SEC_B^5 = 1000 }
-						set_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SEC_B^5 }
+					set_variable = { _ECON_arr_nat_EXP_SEC_B^5 = max_manpower_k }
+						multiply_variable = { _ECON_arr_nat_EXP_SEC_B^5 = _ECON_arr_nat_EXP_SEC_capita^5 }
+						multiply_variable = { _ECON_arr_nat_EXP_SEC_B^5 = POLICIES_arr_nat_SEC_spending_modifier_pct^5 }
+						multiply_variable = { _ECON_arr_nat_EXP_SEC_B^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^5 }
+						divide_variable = { _ECON_arr_nat_EXP_SEC_B^5 = 1000 }
+						set_variable = { _ECON_arr_nat_EXP_sources_B^0 = _ECON_arr_nat_EXP_SEC_B^5 }
 				# Prison
-					set_variable = { ECON_arr_nat_EXP_SEC_capita^6 = POLICIES_arr_nat_SEC_spending_capita_K^6 }
+					set_variable = { _ECON_arr_nat_EXP_SEC_capita^6 = POLICIES_arr_nat_SEC_spending_capita_K^6 }
 
-					set_variable = { ECON_arr_nat_EXP_SEC_B^6 = max_manpower_k }	# should later be per prison building
-						multiply_variable = { ECON_arr_nat_EXP_SEC_B^6 = ECON_arr_nat_EXP_SEC_capita^6 }
-						multiply_variable = { ECON_arr_nat_EXP_SEC_B^6 = POLICIES_arr_nat_SEC_spending_modifier_pct^6 }
-						multiply_variable = { ECON_arr_nat_EXP_SEC_B^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 }
-						divide_variable = { ECON_arr_nat_EXP_SEC_B^6 = 1000 }
-						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SEC_B^6 }
+					set_variable = { _ECON_arr_nat_EXP_SEC_B^6 = max_manpower_k }	# should later be per prison building
+						multiply_variable = { _ECON_arr_nat_EXP_SEC_B^6 = _ECON_arr_nat_EXP_SEC_capita^6 }
+						multiply_variable = { _ECON_arr_nat_EXP_SEC_B^6 = POLICIES_arr_nat_SEC_spending_modifier_pct^6 }
+						multiply_variable = { _ECON_arr_nat_EXP_SEC_B^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 }
+						divide_variable = { _ECON_arr_nat_EXP_SEC_B^6 = 1000 }
+						add_to_variable = { _ECON_arr_nat_EXP_sources_B^0 = _ECON_arr_nat_EXP_SEC_B^6 }
 				# Sum
-					set_variable = { ECON_arr_nat_EXP_SEC_B^99 = ECON_arr_nat_EXP_SEC_B^5 }
-					add_to_variable = { ECON_arr_nat_EXP_SEC_B^99 = ECON_arr_nat_EXP_SEC_B^6 }
+					set_variable = { _ECON_arr_nat_EXP_SEC_B^99 = _ECON_arr_nat_EXP_SEC_B^5 }
+					add_to_variable = { _ECON_arr_nat_EXP_SEC_B^99 = _ECON_arr_nat_EXP_SEC_B^6 }
 			# SOCL
 				# Education
-					set_variable = { ECON_arr_nat_EXP_SOCL_capita^0 = POLICIES_arr_nat_SOCL_spending_capita_K^0 }
+					set_variable = { _ECON_arr_nat_EXP_SOCL_capita^0 = POLICIES_arr_nat_SOCL_spending_capita_K^0 }
 
-					set_variable = { ECON_arr_nat_EXP_SOCL_B^0 = max_manpower_k }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^0 = ECON_arr_nat_EXP_SOCL_capita^0 }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^0 = POLICIES_arr_nat_SOCL_spending_modifier_pct^0 }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^0 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^0 }
-						divide_variable = { ECON_arr_nat_EXP_SOCL_B^0 = 1000 }
-						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SOCL_B^0 }
+					set_variable = { _ECON_arr_nat_EXP_SOCL_B^0 = max_manpower_k }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^0 = _ECON_arr_nat_EXP_SOCL_capita^0 }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^0 = POLICIES_arr_nat_SOCL_spending_modifier_pct^0 }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^0 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^0 }
+						divide_variable = { _ECON_arr_nat_EXP_SOCL_B^0 = 1000 }
+						add_to_variable = { _ECON_arr_nat_EXP_sources_B^0 = _ECON_arr_nat_EXP_SOCL_B^0 }
 				# Healthcare
-					set_variable = { ECON_arr_nat_EXP_SOCL_capita^1 = POLICIES_arr_nat_SOCL_spending_capita_K^1 }
+					set_variable = { _ECON_arr_nat_EXP_SOCL_capita^1 = POLICIES_arr_nat_SOCL_spending_capita_K^1 }
 
-					set_variable = { ECON_arr_nat_EXP_SOCL_B^1 = max_manpower_k }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^1 = ECON_arr_nat_EXP_SOCL_capita^1 }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^1 = POLICIES_arr_nat_SOCL_spending_modifier_pct^1 }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^1 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^1 }
-						divide_variable = { ECON_arr_nat_EXP_SOCL_B^1 = 1000 }
-						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SOCL_B^1 }
+					set_variable = { _ECON_arr_nat_EXP_SOCL_B^1 = max_manpower_k }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^1 = _ECON_arr_nat_EXP_SOCL_capita^1 }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^1 = POLICIES_arr_nat_SOCL_spending_modifier_pct^1 }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^1 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^1 }
+						divide_variable = { _ECON_arr_nat_EXP_SOCL_B^1 = 1000 }
+						add_to_variable = { _ECON_arr_nat_EXP_sources_B^0 = _ECON_arr_nat_EXP_SOCL_B^1 }
 				# Pension
-					set_variable = { ECON_arr_nat_EXP_SOCL_capita^2 = POLICIES_arr_nat_SOCL_spending_capita_K^2 }
+					set_variable = { _ECON_arr_nat_EXP_SOCL_capita^2 = POLICIES_arr_nat_SOCL_spending_capita_K^2 }
 
-					set_variable = { ECON_arr_nat_EXP_SOCL_B^2 = ECON_var_nat_MISC_pensioners_K }	# Pensions aren't paid to 20-year-olds aye?
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^2 = ECON_arr_nat_EXP_SOCL_capita^2 }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^2 = POLICIES_arr_nat_SOCL_spending_modifier_pct^2 }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^2 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^2 }
-						divide_variable = { ECON_arr_nat_EXP_SOCL_B^2 = 1000 }
-						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SOCL_B^2 }
+					set_variable = { _ECON_arr_nat_EXP_SOCL_B^2 = _ECON_var_nat_MISC_pensioners_K }	# Pensions aren't paid to 20-year-olds aye?
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^2 = _ECON_arr_nat_EXP_SOCL_capita^2 }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^2 = POLICIES_arr_nat_SOCL_spending_modifier_pct^2 }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^2 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^2 }
+						divide_variable = { _ECON_arr_nat_EXP_SOCL_B^2 = 1000 }
+						add_to_variable = { _ECON_arr_nat_EXP_sources_B^0 = _ECON_arr_nat_EXP_SOCL_B^2 }
 				# (Unemployment) Benefits	COUNTED AS PERCENTAGE OF GDP/CAPITA
-					set_variable = { ECON_arr_nat_EXP_SOCL_capita^3 = ECON_var_nat_GDP_capita_K }
-					multiply_variable = { ECON_arr_nat_EXP_SOCL_capita^3 = POLICIES_arr_nat_SOCL_spending_capita_K^3 }	# PERCENTAGE
+					set_variable = { _ECON_arr_nat_EXP_SOCL_capita^3 = _ECON_var_nat_GDP_capita_K }
+					multiply_variable = { _ECON_arr_nat_EXP_SOCL_capita^3 = POLICIES_arr_nat_SOCL_spending_capita_K^3 }	# PERCENTAGE
 
-					set_variable = { ECON_arr_nat_EXP_SOCL_B^3 = ECON_var_nat_MISC_unemployment_K }	# Are unemployment benefits paid to working people?
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^3 = ECON_arr_nat_EXP_SOCL_capita^3 }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^3 = POLICIES_arr_nat_SOCL_spending_modifier_pct^3 }
-						multiply_variable = { ECON_arr_nat_EXP_SOCL_B^3 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^3 }
-						divide_variable = { ECON_arr_nat_EXP_SOCL_B^3 = 1000 }
-						add_to_variable = { ECON_arr_nat_EXP_sources_B^0 = ECON_arr_nat_EXP_SOCL_B^3 }
+					set_variable = { _ECON_arr_nat_EXP_SOCL_B^3 = _ECON_var_nat_MISC_unemployment_K }	# Are unemployment benefits paid to working people?
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^3 = _ECON_arr_nat_EXP_SOCL_capita^3 }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^3 = POLICIES_arr_nat_SOCL_spending_modifier_pct^3 }
+						multiply_variable = { _ECON_arr_nat_EXP_SOCL_B^3 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^3 }
+						divide_variable = { _ECON_arr_nat_EXP_SOCL_B^3 = 1000 }
+						add_to_variable = { _ECON_arr_nat_EXP_sources_B^0 = _ECON_arr_nat_EXP_SOCL_B^3 }
 				# Sum
-					set_variable = { ECON_arr_nat_EXP_SOCL_B^99 = ECON_arr_nat_EXP_SOCL_B^0 }
-					add_to_variable = { ECON_arr_nat_EXP_SOCL_B^99 = ECON_arr_nat_EXP_SOCL_B^1 }
-					add_to_variable = { ECON_arr_nat_EXP_SOCL_B^99 = ECON_arr_nat_EXP_SOCL_B^2 }
-					add_to_variable = { ECON_arr_nat_EXP_SOCL_B^99 = ECON_arr_nat_EXP_SOCL_B^3 }
+					set_variable = { _ECON_arr_nat_EXP_SOCL_B^99 = _ECON_arr_nat_EXP_SOCL_B^0 }
+					add_to_variable = { _ECON_arr_nat_EXP_SOCL_B^99 = _ECON_arr_nat_EXP_SOCL_B^1 }
+					add_to_variable = { _ECON_arr_nat_EXP_SOCL_B^99 = _ECON_arr_nat_EXP_SOCL_B^2 }
+					add_to_variable = { _ECON_arr_nat_EXP_SOCL_B^99 = _ECON_arr_nat_EXP_SOCL_B^3 }
 		# Military
-			set_variable = { ECON_arr_nat_EXP_military_B^0 = 0 }	# Ground
+			set_variable = { _ECON_arr_nat_EXP_military_B^0 = 0 }	# Ground
 				# vis
 					set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^0 = 0 }
 					set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^1 = 0 }
 					set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^2 = 0 }
 					set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^3 = 0 }
 				# Infantry & support
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_sorted_units^0 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_spending_unit_K^0 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^0 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^0 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^0 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^0 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_sorted_units^0 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_spending_unit_K^0 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^0 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^0 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^0 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^0 }
 				# Animal-bound infantry, bicyclers, light & irregular inf.
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_sorted_units^1 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_spending_unit_K^1 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^1 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^0 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^1 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^1 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_sorted_units^1 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_spending_unit_K^1 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^1 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^0 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^1 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^1 }
 				# Marines, Paras, Mountaineers
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_sorted_units^2 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_spending_unit_K^2 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = 1000 }
-						multiply_variable = {  ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^2 }
-						multiply_variable = {  ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^2 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_GROUND_sorted_B^2 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_sorted_units^2 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_spending_unit_K^2 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = 1000 }
+						multiply_variable = {  _ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^2 }
+						multiply_variable = {  _ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^2 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^1 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^2 }
 				# Motorised
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_sorted_units^3 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_spending_unit_K^3 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^3 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^3 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_GROUND_sorted_B^3 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_sorted_units^3 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_spending_unit_K^3 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^3 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^3 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^1 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^3 }
 				# APC
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_sorted_units^4 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_spending_unit_K^4 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^4 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^4 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_GROUND_sorted_B^4 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_sorted_units^4 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_spending_unit_K^4 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^4 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^4 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^4 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^1 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^4 }
 				# IFV & amphibious armoured
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_sorted_units^5 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_spending_unit_K^5 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^5 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^2 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^5 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^2 = ECON_arr_nat_EXP_military_GROUND_sorted_B^5 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_sorted_units^5 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_spending_unit_K^5 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^5 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^5 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^2 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^5 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^2 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^5 }
 				# MBT
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_sorted_units^6 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_spending_unit_K^6 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^6 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^2 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^6 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^2 = ECON_arr_nat_EXP_military_GROUND_sorted_B^6 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_sorted_units^6 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_spending_unit_K^6 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^6 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^6 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^2 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^6 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^2 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^6 }
 				# Heli support
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = POLICIES_arr_nat_ARM_sorted_units^7 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = POLICIES_arr_nat_ARM_spending_unit_K^7 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^7 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^3 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^7 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^3 = ECON_arr_nat_EXP_military_GROUND_sorted_B^7 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = POLICIES_arr_nat_ARM_sorted_units^7 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = POLICIES_arr_nat_ARM_spending_unit_K^7 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^7 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^7 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^3 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^7 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^3 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^7 }
 				# Other support
-					set_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_sorted_units^8 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_spending_unit_K^8 }
-						divide_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^8 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^3 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^0 = ECON_arr_nat_EXP_military_GROUND_sorted_B^8 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^3 = ECON_arr_nat_EXP_military_GROUND_sorted_B^8 }
-				set_variable = { ECON_arr_nat_EXP_sources_B^1 = ECON_arr_nat_EXP_military_B^0 }
+					set_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_sorted_units^8 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_spending_unit_K^8 }
+						divide_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^8 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_spending_unit_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_GROUND_sorted_B^8 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^3 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^0 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^8 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_groups_B^3 = _ECON_arr_nat_EXP_military_GROUND_sorted_B^8 }
+				set_variable = { _ECON_arr_nat_EXP_sources_B^1 = _ECON_arr_nat_EXP_military_B^0 }
 
-			set_variable = { ECON_arr_nat_EXP_military_B^1 = 0 }	# naval
+			set_variable = { _ECON_arr_nat_EXP_military_B^1 = 0 }	# naval
 				# vis
 					set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^0 = 0 }
 					set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^1 = 0 }
 					set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^2 = 0 }
 					set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^3 = 0 }
 				# Submarines
-					set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_sorted_ships^0 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ship_K^0 }
-						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^0 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^0 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^0 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 }
+					set_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_sorted_ships^0 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ship_K^0 }
+						divide_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^0 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^0 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^1 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^0 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^0 }
 				# corvettes & frigates
-					set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_sorted_ships^1 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ship_K^1 }
-						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^1 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 }
+					set_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_sorted_ships^1 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ship_K^1 }
+						divide_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^1 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^1 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^1 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^1 }
 				# destroyers
-					set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_sorted_ships^2 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ship_K^2 }
-						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^2 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 }
+					set_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_sorted_ships^2 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ship_K^2 }
+						divide_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^2 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^1 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^1 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^2 }
 				# cruisers
-					set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_sorted_ships^3 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ship_K^3 }
-						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^3 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^2 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 }
+					set_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_sorted_ships^3 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ship_K^3 }
+						divide_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^3 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^1 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^2 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^3 }
 				# battle -cruisers & -ships
-					set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_sorted_ships^4 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ship_K^4 }
-						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^4 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^2 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 }
+					set_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_sorted_ships^4 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ship_K^4 }
+						divide_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^4 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^2 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^1 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^2 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^4 }
 				# aircraft carriers
-					set_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_sorted_ships^5 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ship_K^5 }
-						divide_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^5 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^3 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^1 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^3 = ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 }
-				add_to_variable = { ECON_arr_nat_EXP_sources_B^1 = ECON_arr_nat_EXP_military_B^1 }
+					set_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_sorted_ships^5 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ship_K^5 }
+						divide_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^5 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^3 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^1 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_groups_B^3 = _ECON_arr_nat_EXP_military_NAVAL_sorted_B^5 }
+				add_to_variable = { _ECON_arr_nat_EXP_sources_B^1 = _ECON_arr_nat_EXP_military_B^1 }
 
-			set_variable = { ECON_arr_nat_EXP_military_B^2 = 0 }	# air force
+			set_variable = { _ECON_arr_nat_EXP_military_B^2 = 0 }	# air force
 				# vis
 					set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = 0 }
 					set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^1 = 0 }
 					set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^2 = 0 }
 				# fighter
-					set_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_sorted_aircrafts^0 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_spending_air_K^0 }
-						divide_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^0 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^0 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^2 = ECON_arr_nat_EXP_military_AIR_sorted_B^0 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = ECON_arr_nat_EXP_military_AIR_sorted_B^0 }
+					set_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_sorted_aircrafts^0 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_spending_air_K^0 }
+						divide_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^0 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^0 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^0 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^2 = _ECON_arr_nat_EXP_military_AIR_sorted_B^0 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = _ECON_arr_nat_EXP_military_AIR_sorted_B^0 }
 				# attacker
-					set_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_sorted_aircrafts^1 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_spending_air_K^1 }
-						divide_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^1 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^1 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^2 = ECON_arr_nat_EXP_military_AIR_sorted_B^1 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = ECON_arr_nat_EXP_military_AIR_sorted_B^1 }
+					set_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_sorted_aircrafts^1 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_spending_air_K^1 }
+						divide_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^1 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^1 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^1 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^2 = _ECON_arr_nat_EXP_military_AIR_sorted_B^1 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = _ECON_arr_nat_EXP_military_AIR_sorted_B^1 }
 				# navb
-					set_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_sorted_aircrafts^3 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_spending_air_K^3 }
-						divide_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^3 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^3 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^2 = ECON_arr_nat_EXP_military_AIR_sorted_B^3 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = ECON_arr_nat_EXP_military_AIR_sorted_B^3 }
+					set_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_sorted_aircrafts^3 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_spending_air_K^3 }
+						divide_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^3 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^3 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^3 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^2 = _ECON_arr_nat_EXP_military_AIR_sorted_B^3 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = _ECON_arr_nat_EXP_military_AIR_sorted_B^3 }
 				# multirole
-					set_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_sorted_aircrafts^4 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_spending_air_K^4 }
-						divide_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^4 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^4 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^2 = ECON_arr_nat_EXP_military_AIR_sorted_B^4 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = ECON_arr_nat_EXP_military_AIR_sorted_B^4 }
+					set_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_sorted_aircrafts^4 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_spending_air_K^4 }
+						divide_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^4 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^4 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^4 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^2 = _ECON_arr_nat_EXP_military_AIR_sorted_B^4 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^0 = _ECON_arr_nat_EXP_military_AIR_sorted_B^4 }
 				# tac
-					set_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_sorted_aircrafts^5 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_spending_air_K^5 }
-						divide_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^5 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^5 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^2 = ECON_arr_nat_EXP_military_AIR_sorted_B^5 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_AIR_sorted_B^5 }
+					set_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_sorted_aircrafts^5 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_spending_air_K^5 }
+						divide_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^5 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^5 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^5 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^2 = _ECON_arr_nat_EXP_military_AIR_sorted_B^5 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^1 = _ECON_arr_nat_EXP_military_AIR_sorted_B^5 }
 				# strat
-					set_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_sorted_aircrafts^6 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_spending_air_K^6 }
-						divide_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^6 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^6 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^2 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^2 = ECON_arr_nat_EXP_military_AIR_sorted_B^6 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^2 = ECON_arr_nat_EXP_military_AIR_sorted_B^6 }
+					set_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_sorted_aircrafts^6 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_spending_air_K^6 }
+						divide_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^6 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^6 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^6 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^2 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^2 = _ECON_arr_nat_EXP_military_AIR_sorted_B^6 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^2 = _ECON_arr_nat_EXP_military_AIR_sorted_B^6 }
 				# tsp
-					set_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_sorted_aircrafts^7 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_spending_air_K^7 }
-						divide_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^7 = 1000 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^7 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
-						multiply_variable = { ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1 }
-						add_to_variable = { ECON_arr_nat_EXP_military_B^2 = ECON_arr_nat_EXP_military_AIR_sorted_B^7 }
-						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^1 = ECON_arr_nat_EXP_military_AIR_sorted_B^7 }
-				add_to_variable = { ECON_arr_nat_EXP_sources_B^1 = ECON_arr_nat_EXP_military_B^2 }
+					set_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_sorted_aircrafts^7 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_spending_air_K^7 }
+						divide_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^7 = 1000 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^7 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_spending_air_modifier_pct^99 }
+						multiply_variable = { _ECON_arr_nat_EXP_military_AIR_sorted_B^7 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1 }
+						add_to_variable = { _ECON_arr_nat_EXP_military_B^2 = _ECON_arr_nat_EXP_military_AIR_sorted_B^7 }
+						add_to_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_groups_B^1 = _ECON_arr_nat_EXP_military_AIR_sorted_B^7 }
+				add_to_variable = { _ECON_arr_nat_EXP_sources_B^1 = _ECON_arr_nat_EXP_military_B^2 }
 		# Others
-			set_variable = { ECON_arr_nat_EXP_sources_B^3 = 0 }
-		set_variable = { ECON_var_nat_EXP_B = ECON_arr_nat_EXP_sources_B^0 }
-		add_to_variable = { ECON_var_nat_EXP_B = ECON_arr_nat_EXP_sources_B^1 }
-		add_to_variable = { ECON_var_nat_EXP_B = ECON_arr_nat_EXP_sources_B^3 }
+			set_variable = { _ECON_arr_nat_EXP_sources_B^3 = 0 }
+		set_variable = { _ECON_var_nat_EXP_B = _ECON_arr_nat_EXP_sources_B^0 }
+		add_to_variable = { _ECON_var_nat_EXP_B = _ECON_arr_nat_EXP_sources_B^1 }
+		add_to_variable = { _ECON_var_nat_EXP_B = _ECON_arr_nat_EXP_sources_B^3 }
 	# Reserve
-		set_variable = { ECON_var_nat_RSV_budget_B = ECON_var_nat_REV_B }
-		subtract_from_variable = { ECON_var_nat_RSV_budget_B = ECON_var_nat_EXP_B }
-		add_to_variable = { ECON_var_nat_RSV_liquid_B = ECON_var_nat_RSV_budget_B }
+		set_variable = { _ECON_var_nat_RSV_budget_B = _ECON_var_nat_REV_B }
+		subtract_from_variable = { _ECON_var_nat_RSV_budget_B = _ECON_var_nat_EXP_B }
+		add_to_variable = { _ECON_var_nat_RSV_liquid_B = _ECON_var_nat_RSV_budget_B }
 		
 		# Debt servicing
-			set_variable = { ECON_var_nat_EXP_debt_servicing_B = ECON_var_nat_RSV_liquid_B }
-			multiply_variable = { ECON_var_nat_EXP_debt_servicing_B = ECON_var_nat_EXP_interest_pct }
-			multiply_variable = { ECON_var_nat_EXP_debt_servicing_B = -1 }
-			IF = { limit = { check_variable = { ECON_var_nat_EXP_debt_servicing_B > 0 } }	# reserves negative = indebted = paying interest
-				set_variable = { ECON_arr_nat_EXP_sources_B^2 = ECON_var_nat_EXP_debt_servicing_B } }
-			ELSE = { set_variable = { ECON_arr_nat_EXP_sources_B^2 = 0 } }	# reserves positive = not indebted = not paying interest
-			subtract_from_variable = { ECON_var_nat_RSV_budget_B = ECON_arr_nat_EXP_sources_B^2 }
-			subtract_from_variable = { ECON_var_nat_RSV_liquid_B = ECON_arr_nat_EXP_sources_B^2 }
+			set_variable = { _ECON_var_nat_EXP_debt_servicing_B = _ECON_var_nat_RSV_liquid_B }
+			multiply_variable = { _ECON_var_nat_EXP_debt_servicing_B = _ECON_var_nat_EXP_interest_pct }
+			multiply_variable = { _ECON_var_nat_EXP_debt_servicing_B = -1 }
+			IF = { limit = { check_variable = { _ECON_var_nat_EXP_debt_servicing_B > 0 } }	# reserves negative = indebted = paying interest
+				set_variable = { _ECON_arr_nat_EXP_sources_B^2 = _ECON_var_nat_EXP_debt_servicing_B } }
+			ELSE = { set_variable = { _ECON_arr_nat_EXP_sources_B^2 = 0 } }	# reserves positive = not indebted = not paying interest
+			subtract_from_variable = { _ECON_var_nat_RSV_budget_B = _ECON_arr_nat_EXP_sources_B^2 }
+			subtract_from_variable = { _ECON_var_nat_RSV_liquid_B = _ECON_arr_nat_EXP_sources_B^2 }
 		
 		# Debt/GDP
-			IF = { limit = { check_variable = { ECON_var_nat_RSV_liquid_B < 0 } }	# in debt
-		 		set_variable = { ECON_var_nat_RSV_debt_per_GDP_pct = ECON_var_nat_RSV_liquid_B }
-				divide_variable = { ECON_var_nat_RSV_debt_per_GDP_pct = ECON_arr_nat_GDP_B^1 }
-				multiply_variable = { ECON_var_nat_RSV_debt_per_GDP_pct = -1 }
-				clamp_variable = { var = ECON_var_nat_RSV_debt_per_GDP_pct	min = 0 } }
-			ELSE = { set_variable = { ECON_var_nat_RSV_debt_per_GDP_pct = 0 }	clamp_variable = { var = ECON_var_nat_RSV_debt_per_GDP_pct	min = 0 } }
+			IF = { limit = { check_variable = { _ECON_var_nat_RSV_liquid_B < 0 } }	# in debt
+		 		set_variable = { _ECON_var_nat_RSV_debt_per_GDP_pct = _ECON_var_nat_RSV_liquid_B }
+				divide_variable = { _ECON_var_nat_RSV_debt_per_GDP_pct = _ECON_arr_nat_GDP_B^1 }
+				multiply_variable = { _ECON_var_nat_RSV_debt_per_GDP_pct = -1 }
+				clamp_variable = { var = _ECON_var_nat_RSV_debt_per_GDP_pct	min = 0 } }
+			ELSE = { set_variable = { _ECON_var_nat_RSV_debt_per_GDP_pct = 0 }	clamp_variable = { var = _ECON_var_nat_RSV_debt_per_GDP_pct	min = 0 } }
 		
 		# Should be here to prevent any kind of stimulus overflow
-			clamp_variable = { var = ECON_var_nat_GDP_stimulus_B max = ECON_var_nat_RSV_liquid_B }
+			clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B max = _ECON_var_nat_RSV_liquid_B }
 }
 
 _ECON_se_final_GDP_mods = { # GROSS DOMESTIC PRODUCT #2 _ things that can only be calculated into GDP AFTER all the other calcs
 	# Deficit spending GDP bonus
-		set_variable = { ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = ECON_var_nat_RSV_budget_B }
-		multiply_variable = { ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = -1 }
-		divide_variable = { ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = ECON_arr_nat_GDP_B^1 }
-		divide_variable = { ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = 100 }
+		set_variable = { _ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = _ECON_var_nat_RSV_budget_B }
+		multiply_variable = { _ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = -1 }
+		divide_variable = { _ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = _ECON_arr_nat_GDP_B^1 }
+		divide_variable = { _ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct = 100 }
 	# Surplus GDP malus
-		set_variable = { ECON_var_nat_RSV_liquid_malus_pct = ECON_var_nat_RSV_liquid_B }
-		divide_variable = { ECON_var_nat_RSV_liquid_malus_pct = ECON_arr_nat_GDP_B^1 }
-		divide_variable = { ECON_var_nat_RSV_liquid_malus_pct = 100 }
+		set_variable = { _ECON_var_nat_RSV_liquid_malus_pct = _ECON_var_nat_RSV_liquid_B }
+		divide_variable = { _ECON_var_nat_RSV_liquid_malus_pct = _ECON_arr_nat_GDP_B^1 }
+		divide_variable = { _ECON_var_nat_RSV_liquid_malus_pct = 100 }
 	# Weimar GDP malus
-		set_variable = { ECON_var_nat_RSV_weimar_per_gdp_pct = ECON_var_nat_RSV_weimar_B }
-		divide_variable = { ECON_var_nat_RSV_weimar_per_gdp_pct = ECON_arr_nat_GDP_B^1 }
-		divide_variable = { ECON_var_nat_RSV_weimar_per_gdp_pct = 1 }
+		set_variable = { _ECON_var_nat_RSV_weimar_per_gdp_pct = _ECON_var_nat_RSV_weimar_B }
+		divide_variable = { _ECON_var_nat_RSV_weimar_per_gdp_pct = _ECON_arr_nat_GDP_B^1 }
+		divide_variable = { _ECON_var_nat_RSV_weimar_per_gdp_pct = 1 }
 	# Tax GDP malus
-	set_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^1 = ECON_arr_nat_REV_sources_B^1 }
-		divide_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^1 = ECON_arr_nat_GDP_B^1 }
-		divide_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^1 = 100 }
-		multiply_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^1 = ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^1 }
-	set_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^3 = ECON_arr_nat_REV_sources_B^3 }
-		divide_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^3 = ECON_arr_nat_GDP_B^1 }
-		divide_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^3 = 100 }
-		multiply_variable = { ECON_arr_nat_REV_tax_GDP_malus_pct^3 = ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^3 }
+	set_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^1 = _ECON_arr_nat_REV_sources_B^1 }
+		divide_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^1 = _ECON_arr_nat_GDP_B^1 }
+		divide_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^1 = 100 }
+		multiply_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^1 = _ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^1 }
+	set_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^3 = _ECON_arr_nat_REV_sources_B^3 }
+		divide_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^3 = _ECON_arr_nat_GDP_B^1 }
+		divide_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^3 = 100 }
+		multiply_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^3 = _ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^3 }
 }
 
 _ECON_se_GDP_rate = {
 	# Nominal growth yearly -> monthly & deficit spending bonus
-		set_variable = { ECON_arr_nat_GDP_growth_pct^5 = ECON_arr_nat_GDP_growth_pct^3 }
-		divide_variable = { ECON_arr_nat_GDP_growth_pct^5 = 12 }
-		set_variable = { ECON_arr_nat_GDP_growth_pct^0 = ECON_arr_nat_GDP_growth_pct^3 }
-		divide_variable = { ECON_arr_nat_GDP_growth_pct^0 = 12 }
-		IF = { limit = { check_variable = { ECON_var_nat_GDP_stimulus_pct > 0 } } add_to_variable = { ECON_arr_nat_GDP_growth_pct^0 = ECON_var_nat_GDP_stimulus_pct } }
-		IF = { limit = { check_variable = { ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct > 0 } } add_to_variable = { ECON_arr_nat_GDP_growth_pct^0 = ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct } }
-		subtract_from_variable = { ECON_arr_nat_GDP_growth_pct^0 = ECON_arr_nat_REV_tax_GDP_malus_pct^1 }
-		subtract_from_variable = { ECON_arr_nat_GDP_growth_pct^0 = ECON_arr_nat_REV_tax_GDP_malus_pct^3 }
-		IF = { limit = { check_variable = { ECON_var_nat_RSV_liquid_malus_pct > 0 } } subtract_from_variable = { ECON_arr_nat_GDP_growth_pct^0 = ECON_var_nat_RSV_liquid_malus_pct } }
-			set_variable = { ECON_arr_nat_GDP_growth_pct^4 = ECON_arr_nat_GDP_growth_pct^0 }
-			multiply_variable = { ECON_arr_nat_GDP_growth_pct^4 = 12 }	# accounting for other changes
+		set_variable = { _ECON_arr_nat_GDP_growth_pct^5 = _ECON_arr_nat_GDP_growth_pct^3 }
+		divide_variable = { _ECON_arr_nat_GDP_growth_pct^5 = 12 }
+		set_variable = { _ECON_arr_nat_GDP_growth_pct^0 = _ECON_arr_nat_GDP_growth_pct^3 }
+		divide_variable = { _ECON_arr_nat_GDP_growth_pct^0 = 12 }
+		IF = { limit = { check_variable = { _ECON_var_nat_GDP_stimulus_pct > 0 } } add_to_variable = { _ECON_arr_nat_GDP_growth_pct^0 = _ECON_var_nat_GDP_stimulus_pct } }
+		IF = { limit = { check_variable = { _ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct > 0 } } add_to_variable = { _ECON_arr_nat_GDP_growth_pct^0 = _ECON_var_nat_RSV_deficit_spending_GDP_bonus_pct } }
+		subtract_from_variable = { _ECON_arr_nat_GDP_growth_pct^0 = _ECON_arr_nat_REV_tax_GDP_malus_pct^1 }
+		subtract_from_variable = { _ECON_arr_nat_GDP_growth_pct^0 = _ECON_arr_nat_REV_tax_GDP_malus_pct^3 }
+		IF = { limit = { check_variable = { _ECON_var_nat_RSV_liquid_malus_pct > 0 } } subtract_from_variable = { _ECON_arr_nat_GDP_growth_pct^0 = _ECON_var_nat_RSV_liquid_malus_pct } }
+			set_variable = { _ECON_arr_nat_GDP_growth_pct^4 = _ECON_arr_nat_GDP_growth_pct^0 }
+			multiply_variable = { _ECON_arr_nat_GDP_growth_pct^4 = 12 }	# accounting for other changes
 	# Inflation
-		set_variable = { ECON_arr_nat_inflation_pct_monthly^0 = ECON_arr_nat_inflation_pct_yearly^0 }	
-			divide_variable = { ECON_arr_nat_inflation_pct_monthly^0 = 12 }
+		set_variable = { _ECON_arr_nat_inflation_pct_monthly^0 = _ECON_arr_nat_inflation_pct_yearly^0 }	
+			divide_variable = { _ECON_arr_nat_inflation_pct_monthly^0 = 12 }
 
-		set_variable_to_random = { var = ECON_arr_nat_inflation_modifier_pct_monthly^1	min = 0.5 max = 1.5 }
-		set_variable = { ECON_arr_nat_inflation_modifier_pct_monthly^0 = ECON_arr_nat_inflation_modifier_pct_monthly^1 }
-		add_to_variable = { ECON_arr_nat_inflation_modifier_pct_monthly^0 = ECON_arr_nat_inflation_modifier_pct_monthly^2 }
-		set_variable = { ECON_arr_nat_inflation_pct_monthly^1 = ECON_arr_nat_inflation_pct_monthly^0 }
-		multiply_variable = { ECON_arr_nat_inflation_pct_monthly^1 = ECON_arr_nat_inflation_modifier_pct_monthly^0 }
-		clamp_variable = { var = ECON_arr_nat_inflation_pct_monthly^1	min = 0 }
+		set_variable_to_random = { var = _ECON_arr_nat_inflation_modifier_pct_monthly^1	min = 0.5 max = 1.5 }
+		set_variable = { _ECON_arr_nat_inflation_modifier_pct_monthly^0 = _ECON_arr_nat_inflation_modifier_pct_monthly^1 }
+		add_to_variable = { _ECON_arr_nat_inflation_modifier_pct_monthly^0 = _ECON_arr_nat_inflation_modifier_pct_monthly^2 }
+		set_variable = { _ECON_arr_nat_inflation_pct_monthly^1 = _ECON_arr_nat_inflation_pct_monthly^0 }
+		multiply_variable = { _ECON_arr_nat_inflation_pct_monthly^1 = _ECON_arr_nat_inflation_modifier_pct_monthly^0 }
+		clamp_variable = { var = _ECON_arr_nat_inflation_pct_monthly^1	min = 0 }
 
-		set_variable = { ECON_arr_nat_inflation_pct_yearly^1 = ECON_arr_nat_inflation_pct_monthly^1 }
-			multiply_variable = { ECON_arr_nat_inflation_pct_yearly^1 = 12 }
+		set_variable = { _ECON_arr_nat_inflation_pct_yearly^1 = _ECON_arr_nat_inflation_pct_monthly^1 }
+			multiply_variable = { _ECON_arr_nat_inflation_pct_yearly^1 = 12 }
 	# RGDP conversion
-		set_variable = { ECON_arr_nat_GDP_growth_pct^1 = ECON_arr_nat_GDP_growth_pct^0 }
-			subtract_from_variable = { ECON_arr_nat_GDP_growth_pct^1 = ECON_arr_nat_inflation_pct_monthly^1 }
+		set_variable = { _ECON_arr_nat_GDP_growth_pct^1 = _ECON_arr_nat_GDP_growth_pct^0 }
+			subtract_from_variable = { _ECON_arr_nat_GDP_growth_pct^1 = _ECON_arr_nat_inflation_pct_monthly^1 }
 
-			set_variable = { ECON_arr_nat_GDP_growth_pct^2 = ECON_arr_nat_GDP_growth_pct^1 }
-				multiply_variable = { ECON_arr_nat_GDP_growth_pct^2 = 12 }
+			set_variable = { _ECON_arr_nat_GDP_growth_pct^2 = _ECON_arr_nat_GDP_growth_pct^1 }
+				multiply_variable = { _ECON_arr_nat_GDP_growth_pct^2 = 12 }
 
 }
 
 _ECON_se_GDP = { # GROSS DOMESTIC PRODUCT _ the metric of growth
-	set_variable = { ECON_arr_nat_GDP_B^1 = 0 }
+	set_variable = { _ECON_arr_nat_GDP_B^1 = 0 }
 	
 	# State
 		every_owned_state = {
-			set_variable = { ECON_var_state_GDP_growth_B = ECON_var_state_GDP_nominal_B }
-			multiply_variable = { ECON_var_state_GDP_growth_B = PREV.ECON_arr_nat_GDP_growth_pct^1 }
-			add_to_variable = { ECON_var_state_GDP_nominal_B = ECON_var_state_GDP_growth_B }
-				clamp_variable = { var = ECON_var_state_GDP_nominal_B	min = 0.001 }
-			add_to_variable = { PREV.ECON_arr_nat_GDP_B^1 = ECON_var_state_GDP_nominal_B }
+			set_variable = { _ECON_var_state_GDP_growth_B = _ECON_var_state_GDP_nominal_B }
+			multiply_variable = { _ECON_var_state_GDP_growth_B = PREV._ECON_arr_nat_GDP_growth_pct^1 }
+			add_to_variable = { _ECON_var_state_GDP_nominal_B = _ECON_var_state_GDP_growth_B }
+				clamp_variable = { var = _ECON_var_state_GDP_nominal_B	min = 0.001 }
+			add_to_variable = { PREV._ECON_arr_nat_GDP_B^1 = _ECON_var_state_GDP_nominal_B }
 		}
 
-	#set_variable = { ECON_arr_nat_GDP_B^1 = ECON_arr_nat_GDP_B^0 }
-	#	set_variable = { ECON_var_td_nat_GDP_B_nominal = var:ECON_arr_nat_GDP_B^1 }
-	#	multiply_variable = { ECON_var_td_nat_GDP_B_nominal = ECON_arr_nat_GDP_growth_pct^1 }
-	add_to_variable = { ECON_arr_nat_GDP_B^1 = ECON_var_td_nat_GDP_B_nominal }
+	#set_variable = { _ECON_arr_nat_GDP_B^1 = _ECON_arr_nat_GDP_B^0 }
+	#	set_variable = { _ECON_var_td_nat_GDP_B_nominal = var:_ECON_arr_nat_GDP_B^1 }
+	#	multiply_variable = { _ECON_var_td_nat_GDP_B_nominal = _ECON_arr_nat_GDP_growth_pct^1 }
+	add_to_variable = { _ECON_arr_nat_GDP_B^1 = _ECON_var_td_nat_GDP_B_nominal }
 		
 		# modding values for display (GDP growth, deflator)
-			#set_variable = { ECON_var_td_nat_GDP_deflator_disp_B = ECON_arr_nat_GDP_B^0 }	set_variable = { ECON_var_td_nat_GDP_deflator_disp_pct = 1 }
-			#subtract_from_variable = { ECON_var_td_nat_GDP_deflator_disp_pct = ECON_var_td_nat_GDP_deflator_pct }
-			#multiply_variable = { ECON_var_td_nat_GDP_deflator_disp_B = ECON_var_td_nat_GDP_deflator_disp_pct }
+			#set_variable = { _ECON_var_td_nat_GDP_deflator_disp_B = _ECON_arr_nat_GDP_B^0 }	set_variable = { _ECON_var_td_nat_GDP_deflator_disp_pct = 1 }
+			#subtract_from_variable = { _ECON_var_td_nat_GDP_deflator_disp_pct = _ECON_var_td_nat_GDP_deflator_pct }
+			#multiply_variable = { _ECON_var_td_nat_GDP_deflator_disp_B = _ECON_var_td_nat_GDP_deflator_disp_pct }
 
-			#set_variable = { ECON_var_td_nat_GDP_growth_real_disp_pct = ECON_arr_nat_GDP_growth_pct^0 }
-			#subtract_from_variable = { ECON_var_td_nat_GDP_growth_real_disp_pct = ECON_var_td_nat_GDP_deflator_disp_pct }
+			#set_variable = { _ECON_var_td_nat_GDP_growth_real_disp_pct = _ECON_arr_nat_GDP_growth_pct^0 }
+			#subtract_from_variable = { _ECON_var_td_nat_GDP_growth_real_disp_pct = _ECON_var_td_nat_GDP_deflator_disp_pct }
 
-			#set_variable = { ECON_var_td_nat_GDP_growth_disp_B = ECON_arr_nat_GDP_B^1 }
-			#divide_variable = { ECON_var_td_nat_GDP_growth_disp_B = 100 }
-			#multiply_variable = { ECON_var_td_nat_GDP_growth_disp_B = ECON_var_td_nat_GDP_growth_real_disp_pct }
+			#set_variable = { _ECON_var_td_nat_GDP_growth_disp_B = _ECON_arr_nat_GDP_B^1 }
+			#divide_variable = { _ECON_var_td_nat_GDP_growth_disp_B = 100 }
+			#multiply_variable = { _ECON_var_td_nat_GDP_growth_disp_B = _ECON_var_td_nat_GDP_growth_real_disp_pct }
 
-	set_variable = { ECON_var_nat_GDP_capita_K = ECON_arr_nat_GDP_B^1 }	# PROOF I AM SO FUCKING BAD AT MATHS
-	divide_variable = { ECON_var_nat_GDP_capita_K = max_manpower_k }	# 10^9 / 10^3 = 10^6 (mln)
-	multiply_variable = { ECON_var_nat_GDP_capita_K = 1000 }	# 10^6 / 10^3 = 10^3 (tho)
+	set_variable = { _ECON_var_nat_GDP_capita_K = _ECON_arr_nat_GDP_B^1 }	# PROOF I AM SO FUCKING BAD AT MATHS
+	divide_variable = { _ECON_var_nat_GDP_capita_K = max_manpower_k }	# 10^9 / 10^3 = 10^6 (mln)
+	multiply_variable = { _ECON_var_nat_GDP_capita_K = 1000 }	# 10^6 / 10^3 = 10^3 (tho)
 }
 
 _ECON_se_PUs = { # PRODUCTION UNITS _ usual overcomplicating oversimplification
-	IF = { limit = { check_variable = { ECON_var_nat_PU_threshold_B = 0 } }	# in case national threshold unspecified
-		set_variable = { ECON_var_nat_PU_threshold_B = 0.1 } }
-	set_variable = { ECON_var_nat_PU_total = ECON_arr_nat_GDP_B^1 }
-	divide_variable = { ECON_var_nat_PU_total = ECON_var_nat_PU_threshold_B }
-	round_variable = ECON_var_nat_PU_total
+	IF = { limit = { check_variable = { _ECON_var_nat_PU_threshold_B = 0 } }	# in case national threshold unspecified
+		set_variable = { _ECON_var_nat_PU_threshold_B = 0.1 } }
+	set_variable = { _ECON_var_nat_PU_total = _ECON_arr_nat_GDP_B^1 }
+	divide_variable = { _ECON_var_nat_PU_total = _ECON_var_nat_PU_threshold_B }
+	round_variable = _ECON_var_nat_PU_total
 	
-	set_variable = { ECON_arr_nat_PU_consumer_goods_pct^0 = modifier@consumer_goods_expected_value }
-		set_variable = { ECON_arr_nat_PU_consumer_goods_pct^1 = 1 }
-		add_to_variable = { ECON_arr_nat_PU_consumer_goods_pct^1 = modifier@consumer_goods_factor }
-	multiply_variable = { ECON_arr_nat_PU_consumer_goods_pct^0 = ECON_arr_nat_PU_consumer_goods_pct^1 }
-	set_variable = { ECON_arr_nat_PU_assignment^5 = ECON_var_nat_PU_total }	# consumer goods
-	multiply_variable = { ECON_arr_nat_PU_assignment^5 = ECON_arr_nat_PU_consumer_goods_pct^0 }
-	round_variable = ECON_arr_nat_PU_assignment^5
+	set_variable = { _ECON_arr_nat_PU_consumer_goods_pct^0 = modifier@consumer_goods_expected_value }
+		set_variable = { _ECON_arr_nat_PU_consumer_goods_pct^1 = 1 }
+		add_to_variable = { _ECON_arr_nat_PU_consumer_goods_pct^1 = modifier@consumer_goods_factor }
+	multiply_variable = { _ECON_arr_nat_PU_consumer_goods_pct^0 = _ECON_arr_nat_PU_consumer_goods_pct^1 }
+	set_variable = { _ECON_arr_nat_PU_assignment^5 = _ECON_var_nat_PU_total }	# consumer goods
+	multiply_variable = { _ECON_arr_nat_PU_assignment^5 = _ECON_arr_nat_PU_consumer_goods_pct^0 }
+	round_variable = _ECON_arr_nat_PU_assignment^5
 	
-	set_variable = { ECON_arr_nat_PU_assignment^0 = ECON_var_nat_PU_total }	# unassigned PUs
-	subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = ECON_arr_nat_PU_assignment^5 }
-	set_variable = { ECON_arr_var_PU_assignment_0_original = ECON_arr_nat_PU_assignment^0 }
+	set_variable = { _ECON_arr_nat_PU_assignment^0 = _ECON_var_nat_PU_total }	# unassigned PUs
+	subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = _ECON_arr_nat_PU_assignment^5 }
+	set_variable = { _ECON_arr_var_PU_assignment_0_original = _ECON_arr_nat_PU_assignment^0 }
 	
-	IF = { limit = { check_variable = { ECON_arr_nat_PU_assignment^1 > ECON_arr_nat_PU_assignment^0 } } 	# assigned > real PUs - production capacity reduction
-		set_variable = { ECON_var_nat_PU_overassignment = ECON_arr_nat_PU_assignment^1 }
-		subtract_from_variable = { ECON_var_nat_PU_overassignment = ECON_arr_var_PU_assignment_0_original }
-		IF = { limit = { check_variable = { ECON_arr_nat_PU_assignment^4 > 0 } } 
-			subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = ECON_var_nat_PU_overassignment }	# hit naval production first
-			subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = ECON_var_nat_PU_overassignment }
-			subtract_from_variable = { ECON_var_nat_PU_overassignment = ECON_arr_nat_PU_assignment^4 }
-			IF = { limit = { check_variable = { ECON_arr_nat_PU_assignment^4 < 0 } }
-				multiply_variable = { ECON_arr_nat_PU_assignment^4 = -1 }
-				subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = ECON_arr_nat_PU_assignment^4 }
-				set_variable = { ECON_arr_nat_PU_assignment^4 = 0 } } }
-		ELSE_IF = { limit = { check_variable = { ECON_arr_nat_PU_assignment^2 > 0 } } 
-			subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = ECON_var_nat_PU_overassignment }	# civilian second
-			subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = ECON_var_nat_PU_overassignment }
-			subtract_from_variable = { ECON_var_nat_PU_overassignment = ECON_arr_nat_PU_assignment^2 }
-			IF = { limit = { check_variable = { ECON_arr_nat_PU_assignment^2 < 0 } }
-				multiply_variable = { ECON_arr_nat_PU_assignment^2 = -1 }
-				subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = ECON_arr_nat_PU_assignment^2 }
-				set_variable = { ECON_arr_nat_PU_assignment^2 = 0 } } }
-		ELSE_IF = { limit = { check_variable = { ECON_arr_nat_PU_assignment^3 > 0 } } 
-			subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = ECON_var_nat_PU_overassignment }	# military third
-			subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = ECON_var_nat_PU_overassignment }
-			subtract_from_variable = { ECON_var_nat_PU_overassignment = ECON_arr_nat_PU_assignment^3 }
-			IF = { limit = { check_variable = { ECON_arr_nat_PU_assignment^4 < 0 } }
-				multiply_variable = { ECON_arr_nat_PU_assignment^3 = -1 }
-				subtract_from_variable = { ECON_arr_nat_PU_assignment^5 = ECON_arr_nat_PU_assignment^3 }
-				set_variable = { ECON_arr_nat_PU_assignment^3 = 0 } } }
-		#ELSE = { subtract_from_variable = { ECON_arr_nat_PU_assignment^5 = ECON_var_nat_PU_overassignment }	# goods last
-		#	subtract_from_variable = { ECON_var_nat_PU_overassignment = ECON_arr_nat_PU_assignment^5 } }
+	IF = { limit = { check_variable = { _ECON_arr_nat_PU_assignment^1 > _ECON_arr_nat_PU_assignment^0 } } 	# assigned > real PUs - production capacity reduction
+		set_variable = { _ECON_var_nat_PU_overassignment = _ECON_arr_nat_PU_assignment^1 }
+		subtract_from_variable = { _ECON_var_nat_PU_overassignment = _ECON_arr_var_PU_assignment_0_original }
+		IF = { limit = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 0 } } 
+			subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = _ECON_var_nat_PU_overassignment }	# hit naval production first
+			subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = _ECON_var_nat_PU_overassignment }
+			subtract_from_variable = { _ECON_var_nat_PU_overassignment = _ECON_arr_nat_PU_assignment^4 }
+			IF = { limit = { check_variable = { _ECON_arr_nat_PU_assignment^4 < 0 } }
+				multiply_variable = { _ECON_arr_nat_PU_assignment^4 = -1 }
+				subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = _ECON_arr_nat_PU_assignment^4 }
+				set_variable = { _ECON_arr_nat_PU_assignment^4 = 0 } } }
+		ELSE_IF = { limit = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 0 } } 
+			subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = _ECON_var_nat_PU_overassignment }	# civilian second
+			subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = _ECON_var_nat_PU_overassignment }
+			subtract_from_variable = { _ECON_var_nat_PU_overassignment = _ECON_arr_nat_PU_assignment^2 }
+			IF = { limit = { check_variable = { _ECON_arr_nat_PU_assignment^2 < 0 } }
+				multiply_variable = { _ECON_arr_nat_PU_assignment^2 = -1 }
+				subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = _ECON_arr_nat_PU_assignment^2 }
+				set_variable = { _ECON_arr_nat_PU_assignment^2 = 0 } } }
+		ELSE_IF = { limit = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 0 } } 
+			subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = _ECON_var_nat_PU_overassignment }	# military third
+			subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = _ECON_var_nat_PU_overassignment }
+			subtract_from_variable = { _ECON_var_nat_PU_overassignment = _ECON_arr_nat_PU_assignment^3 }
+			IF = { limit = { check_variable = { _ECON_arr_nat_PU_assignment^4 < 0 } }
+				multiply_variable = { _ECON_arr_nat_PU_assignment^3 = -1 }
+				subtract_from_variable = { _ECON_arr_nat_PU_assignment^5 = _ECON_arr_nat_PU_assignment^3 }
+				set_variable = { _ECON_arr_nat_PU_assignment^3 = 0 } } }
+		#ELSE = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^5 = _ECON_var_nat_PU_overassignment }	# goods last
+		#	subtract_from_variable = { _ECON_var_nat_PU_overassignment = _ECON_arr_nat_PU_assignment^5 } }
 	}
 
-	subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = ECON_arr_nat_PU_assignment^1 }	
-	clamp_variable = { var = ECON_arr_nat_PU_assignment^0	min = 0 }
+	subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = _ECON_arr_nat_PU_assignment^1 }	
+	clamp_variable = { var = _ECON_arr_nat_PU_assignment^0	min = 0 }
 }
 
 ## chart
@@ -991,127 +991,127 @@ _ECON_se_chart_debug_del = {
 	set_variable = { ECON_chart_count  = 0 }
 }
 _ECON_se_chart_debug_add_values = {
-	clear_array = ECON_arr_nat_GDP_B_hist
-	clear_array = ECON_arr_nat_inflation_pct_hist
-	clear_array = ECON_arr_nat_RSV_debt_per_GDP_pct_hist
+	clear_array = _ECON_arr_nat_GDP_B_hist
+	clear_array = _ECON_arr_nat_inflation_pct_hist
+	clear_array = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist
 
-	add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-		add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
-	add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-		add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
-	add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
-		add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
+	add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+		add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
+	add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+		add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
+	add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
+		add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
 	
-		set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes
+		set_variable = { _ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes
 }
 
 _ECON_se_chart = {	
 
-	IF = { limit = { check_variable = { ECON_var_nat_GRAPH_redraw = 1 } } 
+	IF = { limit = { check_variable = { _ECON_var_nat_GRAPH_redraw = 1 } } 
 		_ECON_se_chart_debug_del = yes
 		IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 0 } }
-			for_each_loop = { array = ECON_arr_nat_GDP_B_hist
+			for_each_loop = { array = _ECON_arr_nat_GDP_B_hist
 				value = v	index = i
 				
 				_ECON_se_chart_draw = yes
 			} }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 1 } }
-			for_each_loop = { array = ECON_arr_nat_inflation_pct_hist
+			for_each_loop = { array = _ECON_arr_nat_inflation_pct_hist
 				value = v	index = i
 				
 				_ECON_se_chart_draw = yes
 			} }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 2 } }
-			for_each_loop = { array = ECON_arr_nat_RSV_debt_per_GDP_pct_hist
+			for_each_loop = { array = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist
 				value = v	index = i
 				
 				_ECON_se_chart_draw = yes
 			} }
 
-		set_variable = { ECON_var_nat_GRAPH_redraw = 0 }
+		set_variable = { _ECON_var_nat_GRAPH_redraw = 0 }
 	}
 	ELSE = {
 		# GDP
-			add_to_array = { ECON_arr_nat_GDP_B_hist = ECON_arr_nat_GDP_B^1 }
+			add_to_array = { _ECON_arr_nat_GDP_B_hist = _ECON_arr_nat_GDP_B^1 }
 		# inflation
-			add_to_array = { ECON_arr_nat_inflation_pct_hist = ECON_arr_nat_inflation_pct_monthly^1 }
+			add_to_array = { _ECON_arr_nat_inflation_pct_hist = _ECON_arr_nat_inflation_pct_monthly^1 }
 		# reserves 
-			add_to_array = { ECON_arr_nat_RSV_debt_per_GDP_pct_hist = ECON_var_nat_RSV_debt_per_GDP_pct }
+			add_to_array = { _ECON_arr_nat_RSV_debt_per_GDP_pct_hist = _ECON_var_nat_RSV_debt_per_GDP_pct }
 
 		IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 0 } }
-			set_temp_variable = { i = ECON_arr_nat_GDP_B_hist^num } }
+			set_temp_variable = { i = _ECON_arr_nat_GDP_B_hist^num } }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 1 } }
-			set_temp_variable = { i = ECON_arr_nat_inflation_pct_hist^num } }
+			set_temp_variable = { i = _ECON_arr_nat_inflation_pct_hist^num } }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 2 } }
-			set_temp_variable = { i = ECON_arr_nat_RSV_debt_per_GDP_pct_hist^num } }
+			set_temp_variable = { i = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist^num } }
 		subtract_from_temp_variable = { i = 1 }
 		clamp_variable = { var = i	min = 0 }
 
@@ -1119,19 +1119,19 @@ _ECON_se_chart = {
 		
 		_ECON_se_chart_debug_del = yes
 		IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 0 } }
-			for_each_loop = { array = ECON_arr_nat_GDP_B_hist
+			for_each_loop = { array = _ECON_arr_nat_GDP_B_hist
 				value = v	index = i
 				
 				_ECON_se_chart_draw = yes
 			} }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 1 } }
-			for_each_loop = { array = ECON_arr_nat_inflation_pct_hist
+			for_each_loop = { array = _ECON_arr_nat_inflation_pct_hist
 				value = v	index = i
 				
 				_ECON_se_chart_draw = yes
 			} }
 		ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 2 } }
-			for_each_loop = { array = ECON_arr_nat_RSV_debt_per_GDP_pct_hist
+			for_each_loop = { array = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist
 				value = v	index = i
 				
 				_ECON_se_chart_draw = yes
@@ -1148,60 +1148,60 @@ _ECON_se_chart_draw = {	# CALLED WITHIN _ECON_se_chart
 	# new y position, 10-90
 	clear_variable = centrepoint	# experiment worked - now expand centrepoints to every single graph offset and voila!
 	IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 0 } }
-		for_each_loop = { array = ECON_arr_nat_GDP_B_hist
+		for_each_loop = { array = _ECON_arr_nat_GDP_B_hist
 			index = x	break = b
 
-			set_temp_variable = { limit = ECON_arr_nat_GDP_B_hist^num }
+			set_temp_variable = { limit = _ECON_arr_nat_GDP_B_hist^num }
 				subtract_from_temp_variable = { limit = ECON_chart_graph_offsets^num }
 
 			add_to_temp_variable = { x = limit }
 			
 			#log = "init [?x], [?limit] / [?b]"
 
-			IF = { limit = { check_variable = { x < ECON_arr_nat_GDP_B_hist^num } } 
-				add_to_variable = { centrepoint = ECON_arr_nat_GDP_B_hist^x }
-				set_variable = { last_considered_hist = ECON_arr_nat_GDP_B_hist^x }	}
+			IF = { limit = { check_variable = { x < _ECON_arr_nat_GDP_B_hist^num } } 
+				add_to_variable = { centrepoint = _ECON_arr_nat_GDP_B_hist^x }
+				set_variable = { last_considered_hist = _ECON_arr_nat_GDP_B_hist^x }	}
 			ELSE = { set_temp_variable = { b = 1 } }
 		} }
 	ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 1 } } 
-		for_each_loop = { array = ECON_arr_nat_inflation_pct_hist
+		for_each_loop = { array = _ECON_arr_nat_inflation_pct_hist
 			index = x	break = b
 
-			set_temp_variable = { limit = ECON_arr_nat_inflation_pct_hist^num }
+			set_temp_variable = { limit = _ECON_arr_nat_inflation_pct_hist^num }
 				subtract_from_temp_variable = { limit = ECON_chart_graph_offsets^num }
 
 			add_to_temp_variable = { x = limit }
 			
 			#log = "init [?x], [?limit] / [?b]"
 
-			IF = { limit = { check_variable = { x < ECON_arr_nat_inflation_pct_hist^num } } 
-				add_to_variable = { centrepoint = ECON_arr_nat_inflation_pct_hist^x }
-				set_variable = { last_considered_hist = ECON_arr_nat_inflation_pct_hist^x }	}
+			IF = { limit = { check_variable = { x < _ECON_arr_nat_inflation_pct_hist^num } } 
+				add_to_variable = { centrepoint = _ECON_arr_nat_inflation_pct_hist^x }
+				set_variable = { last_considered_hist = _ECON_arr_nat_inflation_pct_hist^x }	}
 			ELSE = { set_temp_variable = { b = 1 } }
 		} }
 	ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 2 } }
-		for_each_loop = { array = ECON_arr_nat_RSV_debt_per_GDP_pct_hist
+		for_each_loop = { array = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist
 			index = x	break = b
 
-			set_temp_variable = { limit = ECON_arr_nat_RSV_debt_per_GDP_pct_hist^num }
+			set_temp_variable = { limit = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist^num }
 				subtract_from_temp_variable = { limit = ECON_chart_graph_offsets^num }
 
 			add_to_temp_variable = { x = limit }
 			
 			log = "init [?x], [?limit] / [?b]"
 
-			IF = { limit = { check_variable = { x < ECON_arr_nat_RSV_debt_per_GDP_pct_hist^num } } 
-				add_to_variable = { centrepoint = ECON_arr_nat_RSV_debt_per_GDP_pct_hist^x }
-				set_variable = { last_considered_hist = ECON_arr_nat_RSV_debt_per_GDP_pct_hist^x }	}
+			IF = { limit = { check_variable = { x < _ECON_arr_nat_RSV_debt_per_GDP_pct_hist^num } } 
+				add_to_variable = { centrepoint = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist^x }
+				set_variable = { last_considered_hist = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist^x }	}
 			ELSE = { set_temp_variable = { b = 1 } }
 		} }
 	
 	set_variable = { centrepoint_debug = centrepoint }
 	divide_variable = { centrepoint = ECON_chart_graph_offsets^num }
 
-	IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 0 } } set_variable = { ECON_chart_y_position = ECON_arr_nat_GDP_B_hist^i } }
-	ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 1 } } set_variable = { ECON_chart_y_position = ECON_arr_nat_inflation_pct_hist^i } }
-	ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 2 } } set_variable = { ECON_chart_y_position = ECON_arr_nat_RSV_debt_per_GDP_pct_hist^i } }
+	IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 0 } } set_variable = { ECON_chart_y_position = _ECON_arr_nat_GDP_B_hist^i } }
+	ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 1 } } set_variable = { ECON_chart_y_position = _ECON_arr_nat_inflation_pct_hist^i } }
+	ELSE_IF = { limit = { check_variable = { MOD_cWT_var_ECON_macro_sub = 2 } } set_variable = { ECON_chart_y_position = _ECON_arr_nat_RSV_debt_per_GDP_pct_hist^i } }
 		divide_variable = { ECON_chart_y_position = centrepoint }
 		#subtract_from_variable = { ECON_chart_y_position = 1 }
 		multiply_variable = { ECON_chart_y_position = 50 }

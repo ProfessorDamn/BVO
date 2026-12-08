@@ -5,136 +5,136 @@
 parliament_gui_initial = {
 	# Put simply an array stores a list of things, used here to store the list of parties and list of seats.
 
-	# POL_arr_nat_LEG_seats stores the list of seat numbers for each party
+	# _POL_arr_nat_LEG_seats stores the list of seat numbers for each party
 	# code in a check to distribute seats according to party popularity if not already distributed later.
 	IF = { limit = { tag = SWE } 
-		add_to_array = { POL_arr_nat_LEG_seats = 17 } # com
-		add_to_array = { POL_arr_nat_LEG_seats = 33 } # soc
-		add_to_array = { POL_arr_nat_LEG_seats = 130 } # prog
-		add_to_array = { POL_arr_nat_LEG_seats = 71 } # soclib
-		add_to_array = { POL_arr_nat_LEG_seats = 58 } # marktlib
-		add_to_array = { POL_arr_nat_LEG_seats = 41 } # con
-		add_to_array = { POL_arr_nat_LEG_seats = 0 } # pat
-		add_to_array = { POL_arr_nat_LEG_seats = 0 } # desp
-		add_to_array = { POL_arr_nat_LEG_seats = 0 } # nat
-		add_to_array = { POL_arr_nat_LEG_seats = 0 } # fasc
+		add_to_array = { _POL_arr_nat_LEG_seats = 17 } # com
+		add_to_array = { _POL_arr_nat_LEG_seats = 33 } # soc
+		add_to_array = { _POL_arr_nat_LEG_seats = 130 } # prog
+		add_to_array = { _POL_arr_nat_LEG_seats = 71 } # soclib
+		add_to_array = { _POL_arr_nat_LEG_seats = 58 } # marktlib
+		add_to_array = { _POL_arr_nat_LEG_seats = 41 } # con
+		add_to_array = { _POL_arr_nat_LEG_seats = 0 } # pat
+		add_to_array = { _POL_arr_nat_LEG_seats = 0 } # desp
+		add_to_array = { _POL_arr_nat_LEG_seats = 0 } # nat
+		add_to_array = { _POL_arr_nat_LEG_seats = 0 } # fasc
 	}
 	ELSE_IF = { limit = { tag = FIN }
-		add_to_array = { POL_arr_nat_LEG_seats = 41 }	# com/SKDL
-		add_to_array = { POL_arr_nat_LEG_seats = 7 }	# soc/TPSL
-		add_to_array = { POL_arr_nat_LEG_seats = 55 }	# prog/SDP
-		add_to_array = { POL_arr_nat_LEG_seats = 49 }	# soclib/Kesk
-		add_to_array = { POL_arr_nat_LEG_seats = 26 }	# marktlib/Kok
-		add_to_array = { POL_arr_nat_LEG_seats = 12 }	# marktlib/RKP-ÅS
-		add_to_array = { POL_arr_nat_LEG_seats = 9 }	# marktlib/LKP
-		add_to_array = { POL_arr_nat_LEG_seats = 0 }	# con/KD
-		add_to_array = { POL_arr_nat_LEG_seats = 1 }	# pat/SPP
-		add_to_array = { POL_arr_nat_LEG_seats = 0 }	# desp
-		add_to_array = { POL_arr_nat_LEG_seats = 0 }	# nat
-		add_to_array = { POL_arr_nat_LEG_seats = 0 }	# fasc
+		add_to_array = { _POL_arr_nat_LEG_seats = 41 }	# com/SKDL
+		add_to_array = { _POL_arr_nat_LEG_seats = 7 }	# soc/TPSL
+		add_to_array = { _POL_arr_nat_LEG_seats = 55 }	# prog/SDP
+		add_to_array = { _POL_arr_nat_LEG_seats = 49 }	# soclib/Kesk
+		add_to_array = { _POL_arr_nat_LEG_seats = 26 }	# marktlib/Kok
+		add_to_array = { _POL_arr_nat_LEG_seats = 12 }	# marktlib/RKP-ÅS
+		add_to_array = { _POL_arr_nat_LEG_seats = 9 }	# marktlib/LKP
+		add_to_array = { _POL_arr_nat_LEG_seats = 0 }	# con/KD
+		add_to_array = { _POL_arr_nat_LEG_seats = 1 }	# pat/SPP
+		add_to_array = { _POL_arr_nat_LEG_seats = 0 }	# desp
+		add_to_array = { _POL_arr_nat_LEG_seats = 0 }	# nat
+		add_to_array = { _POL_arr_nat_LEG_seats = 0 }	# fasc
 	}
-	# (sorry Bernard referencing POL_arr_nat_LEG_seats^x LITERALLY MEANS GETTING THOSE PARTIES' SEATS. WHAT THE FUCK IS WRONG WITH YOU, THAT'S ONE GOOD HOUR YOU FUCKING IDIOT!)
+	# (sorry Bernard referencing _POL_arr_nat_LEG_seats^x LITERALLY MEANS GETTING THOSE PARTIES' SEATS. WHAT THE FUCK IS WRONG WITH YOU, THAT'S ONE GOOD HOUR YOU FUCKING IDIOT!)
 	# coalition setup
 	IF = { limit = { tag = FIN } 
-		add_to_array = { POL_arr_nat_LEG_parties_coalition = 1 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.5 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_coalition = 2 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.5 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_coalition = 3 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 1 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_coalition = 4 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.5 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 5 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.05 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_coalition = 6 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.5 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 7 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.05 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 8 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.05 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 9 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 10 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 11 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 12 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_coalition = 1 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.5 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_coalition = 2 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.5 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_coalition = 3 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 1 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_coalition = 4 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.5 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 5 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.05 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_coalition = 6 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.5 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 7 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.05 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 8 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.05 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 9 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 10 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 11 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 12 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
 	}
 	ELSE_IF = { limit = { tag = SWE } 
-		add_to_array = { POL_arr_nat_LEG_parties_coalition = 1 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.5 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_coalition = 2 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 1 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_coalition = 3 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 1 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 4 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.2 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 5 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.1 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 6 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.05 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 7 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 8 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 9 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-		add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 10 }
-			add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_coalition = 1 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.5 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_coalition = 2 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 1 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_coalition = 3 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 1 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 4 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.2 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 5 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.1 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 6 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.05 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 7 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 8 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 9 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+		add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 10 }
+			add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
 	}
 
-	# POL_arr_nat_LEG_parties stores the list of parties
+	# _POL_arr_nat_LEG_parties stores the list of parties
 	# This basically assigns an id for each party, so Party A = 1, Party B = 2, etc. (must start from 1 and is in order)
 	IF = { limit = { tag = FIN }
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 0 } # useless
-		add_to_array = { POL_arr_nat_LEG_parties =   1 } # com/SKDL
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 1 }	# com
-		add_to_array = { POL_arr_nat_LEG_parties =   2 } # soc/TPSL
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 2 }	# soc
-		add_to_array = { POL_arr_nat_LEG_parties =   3 } # prog/SDP
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 3 }	# prog
-		add_to_array = { POL_arr_nat_LEG_parties =   4 } # soclib/Kesk
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 4 }	# soclib
-		add_to_array = { POL_arr_nat_LEG_parties =   5 } # marktlib/Kok
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
-		add_to_array = { POL_arr_nat_LEG_parties =   6 } # marktlib/RKP-ÅS
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
-		add_to_array = { POL_arr_nat_LEG_parties =   7 } # marktlib/LKP
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
-		add_to_array = { POL_arr_nat_LEG_parties =   8 } # con/KD
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 6 }	# con
-		add_to_array = { POL_arr_nat_LEG_parties =   9 } # pat/SPP
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 7 }	# pat
-		add_to_array = { POL_arr_nat_LEG_parties =   10 } # desp
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 8 }	# desp
-		add_to_array = { POL_arr_nat_LEG_parties =   11 } # nat
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 9 }	# nat
-		add_to_array = { POL_arr_nat_LEG_parties =   12 } # fasc
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 10 }	# fasc
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 0 } # useless
+		add_to_array = { _POL_arr_nat_LEG_parties =   1 } # com/SKDL
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 1 }	# com
+		add_to_array = { _POL_arr_nat_LEG_parties =   2 } # soc/TPSL
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 2 }	# soc
+		add_to_array = { _POL_arr_nat_LEG_parties =   3 } # prog/SDP
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 3 }	# prog
+		add_to_array = { _POL_arr_nat_LEG_parties =   4 } # soclib/Kesk
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 4 }	# soclib
+		add_to_array = { _POL_arr_nat_LEG_parties =   5 } # marktlib/Kok
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
+		add_to_array = { _POL_arr_nat_LEG_parties =   6 } # marktlib/RKP-ÅS
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
+		add_to_array = { _POL_arr_nat_LEG_parties =   7 } # marktlib/LKP
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 5 }	# marktlib
+		add_to_array = { _POL_arr_nat_LEG_parties =   8 } # con/KD
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 6 }	# con
+		add_to_array = { _POL_arr_nat_LEG_parties =   9 } # pat/SPP
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 7 }	# pat
+		add_to_array = { _POL_arr_nat_LEG_parties =   10 } # desp
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 8 }	# desp
+		add_to_array = { _POL_arr_nat_LEG_parties =   11 } # nat
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 9 }	# nat
+		add_to_array = { _POL_arr_nat_LEG_parties =   12 } # fasc
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 10 }	# fasc
 	}
 	ELSE = {
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 0 } # useless
-		add_to_array = { POL_arr_nat_LEG_parties =   1 } # com
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 1 } # com
-		add_to_array = { POL_arr_nat_LEG_parties =   2 } # soc
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 2 } # soc
-		add_to_array = { POL_arr_nat_LEG_parties =   3 } # prog
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 3 } # prog
-		add_to_array = { POL_arr_nat_LEG_parties =   4 } # soclib
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 4 } # soclib
-		add_to_array = { POL_arr_nat_LEG_parties =   5 } # marktlib
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 5 } # marktlib
-		add_to_array = { POL_arr_nat_LEG_parties =   6 } # con
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 6 } # con
-		add_to_array = { POL_arr_nat_LEG_parties =   7 } # pat
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 7 } # pat
-		add_to_array = { POL_arr_nat_LEG_parties =   8 } # desp
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 8 } # desp
-		add_to_array = { POL_arr_nat_LEG_parties =   9 } # nat
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 9 } # nat
-		add_to_array = { POL_arr_nat_LEG_parties =   10 } # fasc
-			add_to_array = { POL_arr_nat_LEG_parties_ideology = 10 } # fasc
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 0 } # useless
+		add_to_array = { _POL_arr_nat_LEG_parties =   1 } # com
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 1 } # com
+		add_to_array = { _POL_arr_nat_LEG_parties =   2 } # soc
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 2 } # soc
+		add_to_array = { _POL_arr_nat_LEG_parties =   3 } # prog
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 3 } # prog
+		add_to_array = { _POL_arr_nat_LEG_parties =   4 } # soclib
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 4 } # soclib
+		add_to_array = { _POL_arr_nat_LEG_parties =   5 } # marktlib
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 5 } # marktlib
+		add_to_array = { _POL_arr_nat_LEG_parties =   6 } # con
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 6 } # con
+		add_to_array = { _POL_arr_nat_LEG_parties =   7 } # pat
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 7 } # pat
+		add_to_array = { _POL_arr_nat_LEG_parties =   8 } # desp
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 8 } # desp
+		add_to_array = { _POL_arr_nat_LEG_parties =   9 } # nat
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 9 } # nat
+		add_to_array = { _POL_arr_nat_LEG_parties =   10 } # fasc
+			add_to_array = { _POL_arr_nat_LEG_parties_ideology = 10 } # fasc
 	}
 
 	# Modify what shows up in the gui
@@ -166,49 +166,49 @@ _POL_se_LEG_elections_support_visualisation = {
 	clear_variable = popularities_total	clear_variable = missing_fraction	clear_variable = excess_fraction	clear_variable = parties_with_popularity
 	clear_variable = v_offset
 
-	# recode this to follow POL_arr_nat_LEG_parties_ideology
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+	# recode this to follow _POL_arr_nat_LEG_parties_ideology
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 1 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { com_parties = temp }	log = "com [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^]; [?com_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 1 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { com_parties = temp }	log = "com [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^]; [?com_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 2 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { soc_parties = temp }	log = "soc [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?soc_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 2 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { soc_parties = temp }	log = "soc [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?soc_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 3 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { prog_parties = temp }	log = "prog [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?prog_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 3 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { prog_parties = temp }	log = "prog [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?prog_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 4 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { soclib_parties = temp }	log = "soclib [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?soclib_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 4 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { soclib_parties = temp }	log = "soclib [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?soclib_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 5 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { marktlib_parties = temp }	log = "marktlib [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?marktlib_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 5 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { marktlib_parties = temp }	log = "marktlib [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?marktlib_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 6 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { con_parties = temp }	log = "con [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?con_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 6 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { con_parties = temp }	log = "con [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?con_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 7 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { pat_parties = temp }	log = "pat [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?pat_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 7 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { pat_parties = temp }	log = "pat [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?pat_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 8 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { desp_parties = temp }	log = "desp [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?desp_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 8 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { desp_parties = temp }	log = "desp [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?desp_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 9 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { nat_parties = temp }	log = "nat [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?nat_parties^i]" } }
-	for_each_loop = { array = POL_arr_nat_LEG_parties_ideology
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 9 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 } add_to_temp_array = { nat_parties = temp }	log = "nat [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?nat_parties^i]" } }
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_ideology
 		index = i
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_ideology^i = 10 } } set_temp_variable = { temp = POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 }  add_to_temp_array = { fasc_parties = temp }	log = "fasc [?POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?fasc_parties^i]" } }
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_ideology^i = 10 } } set_temp_variable = { temp = _POL_arr_nat_LEG_parties_ideology^i } subtract_from_temp_variable = { temp = 1 }  add_to_temp_array = { fasc_parties = temp }	log = "fasc [?_POL_arr_nat_LEG_parties_ideology^i] [?temp]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^i]; [?fasc_parties^i]" } }
 
-	# Parallel iteration through POL_arr_nat_LEG_parties using [ideology]_parties' v as initial and i as (stacked) offset?
+	# Parallel iteration through _POL_arr_nat_LEG_parties using [ideology]_parties' v as initial and i as (stacked) offset?
 	set_variable = { v_offset = 0 }
 	# com_parties
 		for_each_loop = { array = com_parties
@@ -219,7 +219,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { com_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { com_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { com_popularities = 100 }
 		add_to_variable = { popularities_total = com_popularities }
 		log = "com [?com_popularities] [?popularities_total]"
@@ -232,7 +232,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { soc_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { soc_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { soc_popularities = 100 }
 		add_to_variable = { popularities_total = soc_popularities }
 		log = "soc [?soc_popularities] [?popularities_total]"
@@ -245,7 +245,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { prog_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { prog_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { prog_popularities = 100 }
 		add_to_variable = { popularities_total = prog_popularities }
 		log = "prog [?prog_popularities] [?popularities_total]"
@@ -258,7 +258,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { soclib_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { soclib_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { soclib_popularities = 100 }
 		add_to_variable = { popularities_total = soclib_popularities }
 		log = "soclib [?soclib_popularities] [?popularities_total]"
@@ -271,7 +271,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { marktlib_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { marktlib_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { marktlib_popularities = 100 }
 		add_to_variable = { popularities_total = marktlib_popularities }
 		log = "marktlib [?marktlib_popularities] [?popularities_total]"
@@ -284,7 +284,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { con_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { con_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { con_popularities = 100 }
 		add_to_variable = { popularities_total = con_popularities }
 		log = "con [?con_popularities] [?popularities_total]"
@@ -297,7 +297,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { pat_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { pat_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { pat_popularities = 100 }
 		add_to_variable = { popularities_total = pat_popularities }
 		log = "pat [?pat_popularities] [?popularities_total]"
@@ -310,7 +310,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { desp_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { desp_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { desp_popularities = 100 }
 		add_to_variable = { popularities_total = desp_popularities }
 		log = "desp [?desp_popularities] [?popularities_total]"
@@ -323,7 +323,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { nat_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { nat_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { nat_popularities = 100 }
 		add_to_variable = { popularities_total = nat_popularities }
 		log = "nat [?nat_popularities] [?popularities_total]"
@@ -336,7 +336,7 @@ _POL_se_LEG_elections_support_visualisation = {
 			set_temp_variable = { v1 = v }
 			add_to_temp_variable = { v1 = v_offset }
 
-			add_to_variable = { fasc_popularities = POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
+			add_to_variable = { fasc_popularities = _POL_arr_nat_LEG_parties_electorate_support_pct^v1 } log = "[?v]; [?i] [?v_offset]; [?v1]; [?_POL_arr_nat_LEG_parties_electorate_support_pct^v1]" }
 		multiply_variable = { fasc_popularities = 100 }
 		add_to_variable = { popularities_total = fasc_popularities }
 		log = "fasc [?fasc_popularities] [?popularities_total]"
@@ -344,10 +344,10 @@ _POL_se_LEG_elections_support_visualisation = {
 	IF = { limit = { check_variable = { popularities_total < 100 } }
 		set_variable = { missing_fraction = 100 }
 		subtract_from_variable = { missing_fraction = popularities_total }
-		for_each_loop = { array = POL_arr_nat_LEG_parties
+		for_each_loop = { array = _POL_arr_nat_LEG_parties
 			index = i
 
-			IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_electorate_support_pct^i > 0 } } add_to_variable = { parties_with_popularity = 1 } } }
+			IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_electorate_support_pct^i > 0 } } add_to_variable = { parties_with_popularity = 1 } } }
 		log = "Parties with popularity [?parties_with_popularity], original missing_fraction [?missing_fraction]"
 		divide_variable = { missing_fraction = parties_with_popularity }
 		
@@ -372,10 +372,10 @@ _POL_se_LEG_elections_support_visualisation = {
 	ELSE_IF = { limit = { check_variable = { popularities_total > 100 } } 
 		set_variable = { excess_fraction = popularities_total }
 		subtract_from_variable = { excess_fraction = 100 }
-		for_each_loop = { array = POL_arr_nat_LEG_parties
+		for_each_loop = { array = _POL_arr_nat_LEG_parties
 			index = i
 
-			IF = { limit = { check_variable = { POL_arr_nat_LEG_parties_electorate_support_pct^i > 0 } } add_to_variable = { parties_with_popularity = 1 } }
+			IF = { limit = { check_variable = { _POL_arr_nat_LEG_parties_electorate_support_pct^i > 0 } } add_to_variable = { parties_with_popularity = 1 } }
 		}
 		log = "Parties with popularity [?parties_with_popularity], original excess_fraction [?excess_fraction]"
 		divide_variable = { excess_fraction = parties_with_popularity }
@@ -419,58 +419,58 @@ _POL_se_LEG_elections_support_visualisation = {
 }
 # seat alocation
 _POL_se_LEG_elections_seat_allocation = {
-	#clear_array = POL_arr_nat_LEG_seats
-	IF = { limit = { check_variable = { POL_var_nat_LEG_electoral_threshold = 0 } } set_variable = { POL_var_nat_LEG_electoral_threshold = 0.05 } }
+	#clear_array = _POL_arr_nat_LEG_seats
+	IF = { limit = { check_variable = { _POL_var_nat_LEG_electoral_threshold = 0 } } set_variable = { _POL_var_nat_LEG_electoral_threshold = 0.05 } }
 	set_temp_variable = { total_seats_calculated = 0 }
 
-	IF = { limit = { check_variable = { POL_var_nat_LEG_seats_total = 0 } }
-		set_variable = { POL_var_nat_LEG_seats_total = 350 } }
+	IF = { limit = { check_variable = { _POL_var_nat_LEG_seats_total = 0 } }
+		set_variable = { _POL_var_nat_LEG_seats_total = 350 } }
 
 	_POL_se_LEG_elections_support_visualisation = yes
-	for_each_loop = { array = POL_arr_nat_LEG_parties 	# assign support pct to vote pct
+	for_each_loop = { array = _POL_arr_nat_LEG_parties 	# assign support pct to vote pct
 		index = i	value = v
 
-		set_variable = { POL_arr_nat_LEG_votes_pct^i = POL_arr_nat_LEG_parties_electorate_support_pct^i }
+		set_variable = { _POL_arr_nat_LEG_votes_pct^i = _POL_arr_nat_LEG_parties_electorate_support_pct^i }
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_votes_pct^i < POL_var_nat_LEG_electoral_threshold } } 
-			set_temp_variable = { distributed_votes_pct = POL_arr_nat_LEG_votes_pct^i }
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_votes_pct^i < _POL_var_nat_LEG_electoral_threshold } } 
+			set_temp_variable = { distributed_votes_pct = _POL_arr_nat_LEG_votes_pct^i }
 				set_temp_variable = { divisor = 10 }
 				subtract_from_temp_variable = { divisor = 1 }
 			divide_temp_variable = { distributed_votes_pct = divisor }
-			for_each_loop = { array = POL_arr_nat_LEG_parties
+			for_each_loop = { array = _POL_arr_nat_LEG_parties
 				index = ii
 				
 				IF = { limit = { check_variable = { ii = i } } }
-				ELSE = { add_to_variable = { POL_arr_nat_LEG_votes_pct^ii = distributed_votes_pct } } }
+				ELSE = { add_to_variable = { _POL_arr_nat_LEG_votes_pct^ii = distributed_votes_pct } } }
 		}
 	}
 
-	for_each_loop = { array = POL_arr_nat_LEG_parties	# calc seats
+	for_each_loop = { array = _POL_arr_nat_LEG_parties	# calc seats
 		index = i	value = v
 
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_votes_pct^i < POL_var_nat_LEG_electoral_threshold } }
-			set_variable = { POL_arr_nat_LEG_seats^i = 0 }  }
-		ELSE = { set_variable = { POL_arr_nat_LEG_seats^i = POL_var_nat_LEG_seats_total }
-				multiply_variable = { POL_arr_nat_LEG_seats^i = POL_arr_nat_LEG_votes_pct^i }
-				round_variable = POL_arr_nat_LEG_seats^i
-				add_to_temp_variable = { total_seats_calculated = POL_arr_nat_LEG_seats^i } } }
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_votes_pct^i < _POL_var_nat_LEG_electoral_threshold } }
+			set_variable = { _POL_arr_nat_LEG_seats^i = 0 }  }
+		ELSE = { set_variable = { _POL_arr_nat_LEG_seats^i = _POL_var_nat_LEG_seats_total }
+				multiply_variable = { _POL_arr_nat_LEG_seats^i = _POL_arr_nat_LEG_votes_pct^i }
+				round_variable = _POL_arr_nat_LEG_seats^i
+				add_to_temp_variable = { total_seats_calculated = _POL_arr_nat_LEG_seats^i } } }
 		
 	
-	IF = { limit = { check_variable = { total_seats_calculated > POL_var_nat_LEG_seats_total } }	# will require proper distribution later
-		subtract_from_temp_variable = { total_seats_calculated = POL_var_nat_LEG_seats_total }
-		for_each_loop = { array = POL_arr_nat_LEG_seats
+	IF = { limit = { check_variable = { total_seats_calculated > _POL_var_nat_LEG_seats_total } }	# will require proper distribution later
+		subtract_from_temp_variable = { total_seats_calculated = _POL_var_nat_LEG_seats_total }
+		for_each_loop = { array = _POL_arr_nat_LEG_seats
 			index = i	value = v	break = b
-			IF = { limit = { check_variable = { POL_arr_nat_LEG_seats^i > 0 } }
-				subtract_from_variable = { POL_arr_nat_LEG_seats^i = total_seats_calculated }
+			IF = { limit = { check_variable = { _POL_arr_nat_LEG_seats^i > 0 } }
+				subtract_from_variable = { _POL_arr_nat_LEG_seats^i = total_seats_calculated }
 				set_temp_variable = { b = 1 } }
 		} }
-	ELSE_IF = { limit = { check_variable = { total_seats_calculated < POL_var_nat_LEG_seats_total } }
-		subtract_from_temp_variable = { total_seats_calculated = POL_var_nat_LEG_seats_total }
+	ELSE_IF = { limit = { check_variable = { total_seats_calculated < _POL_var_nat_LEG_seats_total } }
+		subtract_from_temp_variable = { total_seats_calculated = _POL_var_nat_LEG_seats_total }
 		multiply_temp_variable = { total_seats_calculated = -1 }
-		for_each_loop = { array = POL_arr_nat_LEG_seats
+		for_each_loop = { array = _POL_arr_nat_LEG_seats
 			index = i	value = v	break = b
-			IF = { limit = { check_variable = { POL_arr_nat_LEG_seats^i > 0 } }
-				add_to_variable = { POL_arr_nat_LEG_seats^i = total_seats_calculated }
+			IF = { limit = { check_variable = { _POL_arr_nat_LEG_seats^i > 0 } }
+				add_to_variable = { _POL_arr_nat_LEG_seats^i = total_seats_calculated }
 				set_temp_variable = { b = 1 } }
 		} }
 	
@@ -479,82 +479,82 @@ _POL_se_LEG_elections_seat_allocation = {
 }
 
 _POL_se_LEG_set_up_coalitions_test = {
-	clear_array = POL_arr_nat_LEG_parties_coalition
-	clear_array = POL_arr_nat_LEG_parties_noncoalition
-	clear_array = POL_arr_nat_LEG_parties_support_pct
+	clear_array = _POL_arr_nat_LEG_parties_coalition
+	clear_array = _POL_arr_nat_LEG_parties_noncoalition
+	clear_array = _POL_arr_nat_LEG_parties_support_pct
 	
 	
-	add_to_array = { POL_arr_nat_LEG_parties_coalition = 1 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.5 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_coalition = 2 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 1 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_coalition = 3 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 1 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 4 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.2 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 5 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.1 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 6 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0.05 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 7 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 8 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 9 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
-	add_to_array = { POL_arr_nat_LEG_parties_noncoalition = 10 }
-		add_to_array = { POL_arr_nat_LEG_parties_support_pct = 0 }	# POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_coalition = 1 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.5 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_coalition = 2 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 1 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_coalition = 3 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 1 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 4 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.2 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 5 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.1 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 6 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0.05 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 7 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 8 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 9 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
+	add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 10 }
+		add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }	# _POL_arr_nat_LEG_parties_support_seats
 
 	_POL_se_LEG_set_up_coalitions = yes
 	reload_parliament_gui = yes
 }
 
-# clear POL_arr_nat_LEG_parties_coalition & POL_arr_nat_LEG_parties_noncoalition before calling this
+# clear _POL_arr_nat_LEG_parties_coalition & _POL_arr_nat_LEG_parties_noncoalition before calling this
 # cannibalise this for other codes as well
 _POL_se_LEG_set_up_coalitions = {
-	clear_variable = POL_var_nat_LEG_seats_total
-	clear_variable = POL_var_nat_LEG_seats_coalition
-		clear_variable = POL_var_nat_LEG_parties_coalition_support_seats
-	clear_variable = POL_var_nat_LEG_seats_noncoalition
-		clear_variable = POL_var_nat_LEG_parties_noncoalition_support_seats
+	clear_variable = _POL_var_nat_LEG_seats_total
+	clear_variable = _POL_var_nat_LEG_seats_coalition
+		clear_variable = _POL_var_nat_LEG_parties_coalition_support_seats
+	clear_variable = _POL_var_nat_LEG_seats_noncoalition
+		clear_variable = _POL_var_nat_LEG_parties_noncoalition_support_seats
 
-	for_each_loop = { array = POL_arr_nat_LEG_parties_coalition
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_coalition
 		index = i	value = v
 
 		# visual
 
 		# mathematics
 		set_temp_variable = { v1 = v }	subtract_from_temp_variable = { v1 = 1 }
-		add_to_variable = { POL_var_nat_LEG_seats_coalition = POL_arr_nat_LEG_seats^v1 }	# base 0
-		set_variable = { POL_arr_nat_LEG_parties_support_seats^v1 = POL_arr_nat_LEG_seats^v1 }
-			multiply_variable = { POL_arr_nat_LEG_parties_support_seats^v1 = POL_arr_nat_LEG_parties_support_pct^v1 }
-			round_variable = POL_arr_nat_LEG_parties_support_seats^v1
-			add_to_variable = { POL_var_nat_LEG_parties_coalition_support_seats = POL_arr_nat_LEG_parties_support_seats^v1 }
+		add_to_variable = { _POL_var_nat_LEG_seats_coalition = _POL_arr_nat_LEG_seats^v1 }	# base 0
+		set_variable = { _POL_arr_nat_LEG_parties_support_seats^v1 = _POL_arr_nat_LEG_seats^v1 }
+			multiply_variable = { _POL_arr_nat_LEG_parties_support_seats^v1 = _POL_arr_nat_LEG_parties_support_pct^v1 }
+			round_variable = _POL_arr_nat_LEG_parties_support_seats^v1
+			add_to_variable = { _POL_var_nat_LEG_parties_coalition_support_seats = _POL_arr_nat_LEG_parties_support_seats^v1 }
 	}
 
-	for_each_loop = { array = POL_arr_nat_LEG_parties_noncoalition
+	for_each_loop = { array = _POL_arr_nat_LEG_parties_noncoalition
 		index = i	value = v
 
 		# visual
 
 		# mathematics
 		set_temp_variable = { v1 = v }	subtract_from_temp_variable = { v1 = 1 }
-		add_to_variable = { POL_var_nat_LEG_seats_noncoalition = POL_arr_nat_LEG_seats^v1 }	# base 0
-		set_variable = { POL_arr_nat_LEG_parties_support_seats^v1 = POL_arr_nat_LEG_seats^v1 }
-			multiply_variable = { POL_arr_nat_LEG_parties_support_seats^v1 = POL_arr_nat_LEG_parties_support_pct^v1 }
-			round_variable = POL_arr_nat_LEG_parties_support_seats^v1
-			add_to_variable = { POL_var_nat_LEG_parties_noncoalition_support_seats = POL_arr_nat_LEG_parties_support_seats^v1 }
+		add_to_variable = { _POL_var_nat_LEG_seats_noncoalition = _POL_arr_nat_LEG_seats^v1 }	# base 0
+		set_variable = { _POL_arr_nat_LEG_parties_support_seats^v1 = _POL_arr_nat_LEG_seats^v1 }
+			multiply_variable = { _POL_arr_nat_LEG_parties_support_seats^v1 = _POL_arr_nat_LEG_parties_support_pct^v1 }
+			round_variable = _POL_arr_nat_LEG_parties_support_seats^v1
+			add_to_variable = { _POL_var_nat_LEG_parties_noncoalition_support_seats = _POL_arr_nat_LEG_parties_support_seats^v1 }
 	}
-	for_each_loop = { array = POL_arr_nat_LEG_parties
+	for_each_loop = { array = _POL_arr_nat_LEG_parties
 		index = i	value = v
 
 		set_temp_variable = { v1 = v }	subtract_from_temp_variable = { v1 = 1 }
-		add_to_variable = { POL_var_nat_LEG_seats_total = POL_arr_nat_LEG_seats^v1 }	# base 0
+		add_to_variable = { _POL_var_nat_LEG_seats_total = _POL_arr_nat_LEG_seats^v1 }	# base 0
 	}
 
-	set_variable = { POL_var_nat_LEG_parties_support_seats = POL_var_nat_LEG_parties_noncoalition_support_seats }	add_to_variable = { POL_var_nat_LEG_parties_support_seats = POL_var_nat_LEG_parties_coalition_support_seats }
-	set_variable = { POL_var_nat_LEG_seats_half = POL_var_nat_LEG_seats_total }	divide_variable = { POL_var_nat_LEG_seats_half = 2 }	round_variable = POL_var_nat_LEG_seats_half
-	set_variable = { POL_var_nat_LEG_seats_3qtr = POL_var_nat_LEG_seats_total }	divide_variable = { POL_var_nat_LEG_seats_3qtr = 1.5 }	round_variable = POL_var_nat_LEG_seats_3qtr
+	set_variable = { _POL_var_nat_LEG_parties_support_seats = _POL_var_nat_LEG_parties_noncoalition_support_seats }	add_to_variable = { _POL_var_nat_LEG_parties_support_seats = _POL_var_nat_LEG_parties_coalition_support_seats }
+	set_variable = { _POL_var_nat_LEG_seats_half = _POL_var_nat_LEG_seats_total }	divide_variable = { _POL_var_nat_LEG_seats_half = 2 }	round_variable = _POL_var_nat_LEG_seats_half
+	set_variable = { _POL_var_nat_LEG_seats_3qtr = _POL_var_nat_LEG_seats_total }	divide_variable = { _POL_var_nat_LEG_seats_3qtr = 1.5 }	round_variable = _POL_var_nat_LEG_seats_3qtr
 	clear_variable = v1
 }
 
@@ -562,21 +562,21 @@ _POL_se_LEG_set_up_coalitions = {
 _POL_se_LEG_vote = {
 	IF = { limit = { NOT = { has_country_flag = is_voting } } 
 	# define two things first:
-		# - bill index (POL_arr_nat_LEG_laws_index)	[do NOT bypass]
-		# - passing threshold (POL_var_nat_LEG_laws_threshold_pct) [can bypass if threshold = 0.5]
-		# - days voting (POL_var_nat_LEG_laws_days_voting) [can bypass if = 30 days]
-		set_variable = { POL_var_nat_LEG_laws_passed = 0 }
-		IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_threshold_pct = 0 } } 
-			set_variable = { POL_arr_nat_LEG_laws_threshold_pct = 0.5 } }
-		IF = { limit = { check_variable = { POL_var_nat_LEG_laws_days_voting = 0 } } 
-			set_variable = { POL_var_nat_LEG_laws_days_voting = 30 } }
+		# - bill index (_POL_arr_nat_LEG_laws_index)	[do NOT bypass]
+		# - passing threshold (_POL_var_nat_LEG_laws_threshold_pct) [can bypass if threshold = 0.5]
+		# - days voting (_POL_var_nat_LEG_laws_days_voting) [can bypass if = 30 days]
+		set_variable = { _POL_var_nat_LEG_laws_passed = 0 }
+		IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_threshold_pct = 0 } } 
+			set_variable = { _POL_arr_nat_LEG_laws_threshold_pct = 0.5 } }
+		IF = { limit = { check_variable = { _POL_var_nat_LEG_laws_days_voting = 0 } } 
+			set_variable = { _POL_var_nat_LEG_laws_days_voting = 30 } }
 
 	# leg process
 	  	# sets a country flag at the beginning of the voting process
 			set_country_flag = is_voting
 	  	# set passing var
-	  		set_variable = { POL_var_nat_LEG_seats_pass_required = POL_var_nat_LEG_seats_total }
-			multiply_variable = { POL_var_nat_LEG_seats_pass_required = POL_arr_nat_LEG_laws_threshold_pct }	round_variable = POL_var_nat_LEG_seats_pass_required
+	  		set_variable = { _POL_var_nat_LEG_seats_pass_required = _POL_var_nat_LEG_seats_total }
+			multiply_variable = { _POL_var_nat_LEG_seats_pass_required = _POL_arr_nat_LEG_laws_threshold_pct }	round_variable = _POL_var_nat_LEG_seats_pass_required
 	    	activate_mission = POL_mission_LEG_vote_timeout
 	}
 	ELSE = { log = "[?TAG] is already having a vote. Consider adding NOT = { has_country_flag = is_voting } into trigger." }
@@ -589,53 +589,53 @@ _POL_se_LEG_vote_finished = {
 	# clear the voting country flag first
 		clr_country_flag = is_voting
 	# check if current support is over required support
-		set_variable = { POL_var_nat_LEG_parties_support_seats = POL_var_nat_LEG_parties_noncoalition_support_seats }	add_to_variable = { POL_var_nat_LEG_parties_support_seats = POL_var_nat_LEG_parties_coalition_support_seats }
-		IF = { limit = { check_variable = { POL_var_nat_LEG_parties_support_seats > POL_var_nat_LEG_seats_pass_required } }
-			set_variable = { POL_var_nat_LEG_laws_passed = 1 } }
+		set_variable = { _POL_var_nat_LEG_parties_support_seats = _POL_var_nat_LEG_parties_noncoalition_support_seats }	add_to_variable = { _POL_var_nat_LEG_parties_support_seats = _POL_var_nat_LEG_parties_coalition_support_seats }
+		IF = { limit = { check_variable = { _POL_var_nat_LEG_parties_support_seats > _POL_var_nat_LEG_seats_pass_required } }
+			set_variable = { _POL_var_nat_LEG_laws_passed = 1 } }
 	# effects
-		IF = { limit = { check_variable = { POL_var_nat_LEG_laws_passed = 1 } }	# This piece of legislation has cleared the Legislature.
-			for_each_loop = { array = POL_arr_nat_LEG_laws_index
+		IF = { limit = { check_variable = { _POL_var_nat_LEG_laws_passed = 1 } }	# This piece of legislation has cleared the Legislature.
+			for_each_loop = { array = _POL_arr_nat_LEG_laws_index
 				index = i	value = v
 
-				#log = "[?i], [?v], [?POL_arr_nat_LEG_laws_index^i], [?POL_arr_nat_LEG_laws_index^v]"
+				#log = "[?i], [?v], [?_POL_arr_nat_LEG_laws_index^i], [?_POL_arr_nat_LEG_laws_index^v]"
 
 				# test law
-					IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 1 } }
+					IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 1 } }
 						THIS = { add_political_power = 100 }
 					}
 				# 
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 2 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 2 } } 
 						THIS = { POL_policies_se_set = yes }
 					}
 				# new tax plan
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 3 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 3 } } 
 						THIS = { custom_effect_tooltip = budget_passes
-							set_variable = { ECON_arr_nat_REV_tax_rates_pct^1 = ECON_arr_nat_REV_tax_rates_proposal_set_pct^1 }	# income
-							set_variable = { ECON_arr_nat_REV_tax_rates_pct^2 = ECON_arr_nat_REV_tax_rates_proposal_set_pct^2 }	# impoverished income
-							set_variable = { ECON_arr_nat_REV_tax_rates_pct^3 = ECON_arr_nat_REV_tax_rates_proposal_set_pct^3 }	# business
-							set_variable = { ECON_arr_nat_REV_tax_rates_pct^4 = ECON_arr_nat_REV_tax_rates_proposal_set_pct^4 }	# tariff
+							set_variable = { _ECON_arr_nat_REV_tax_rates_pct^1 = _ECON_arr_nat_REV_tax_rates_proposal_set_pct^1 }	# income
+							set_variable = { _ECON_arr_nat_REV_tax_rates_pct^2 = _ECON_arr_nat_REV_tax_rates_proposal_set_pct^2 }	# impoverished income
+							set_variable = { _ECON_arr_nat_REV_tax_rates_pct^3 = _ECON_arr_nat_REV_tax_rates_proposal_set_pct^3 }	# business
+							set_variable = { _ECON_arr_nat_REV_tax_rates_pct^4 = _ECON_arr_nat_REV_tax_rates_proposal_set_pct^4 }	# tariff
 						} }
 				# stimpak
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 4 } } 
 						THIS = { activate_mission = ECON_mission_GDP_stimulus
-							set_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = ECON_var_nat_GDP_stimulus_B } 
-								divide_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = ECON_arr_nat_GDP_B^1 }
-								divide_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = 250 }	log = "[?ECON_var_nat_GDP_stimulus_pct_proposal]" 
-							subtract_from_variable = { ECON_var_nat_RSV_liquid_B = ECON_var_nat_GDP_stimulus_B }
-							set_variable = { ECON_var_nat_GDP_stimulus_pct = ECON_var_nat_GDP_stimulus_pct_proposal }
-							set_variable = { ECON_var_nat_GDP_stimulus_type = ECON_var_nat_GDP_stimulus_type_proposal }
-							clear_variable = ECON_var_nat_GDP_stimulus_pct_proposal
-							clear_variable = ECON_var_nat_GDP_stimulus_type_proposal
+							set_variable = { _ECON_var_nat_GDP_stimulus_pct_proposal = _ECON_var_nat_GDP_stimulus_B } 
+								divide_variable = { _ECON_var_nat_GDP_stimulus_pct_proposal = _ECON_arr_nat_GDP_B^1 }
+								divide_variable = { _ECON_var_nat_GDP_stimulus_pct_proposal = 250 }	log = "[?_ECON_var_nat_GDP_stimulus_pct_proposal]" 
+							subtract_from_variable = { _ECON_var_nat_RSV_liquid_B = _ECON_var_nat_GDP_stimulus_B }
+							set_variable = { _ECON_var_nat_GDP_stimulus_pct = _ECON_var_nat_GDP_stimulus_pct_proposal }
+							set_variable = { _ECON_var_nat_GDP_stimulus_type = _ECON_var_nat_GDP_stimulus_type_proposal }
+							clear_variable = _ECON_var_nat_GDP_stimulus_pct_proposal
+							clear_variable = _ECON_var_nat_GDP_stimulus_type_proposal
 						} }
 				# civ sec spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 5 } }
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 5 } }
 						THIS = { set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^5 }
 							set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^6 }
 							clear_variable = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^5
 							clear_variable = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^6
 						} }
 				# civ socl spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 6 } }
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 6 } }
 						THIS = { set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^0 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^0 }
 							set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^1 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^1 }
 							set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct^2 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^2 }
@@ -646,7 +646,7 @@ _POL_se_LEG_vote_finished = {
 							clear_variable = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^3
 						} }
 				# mil ground spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 7 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 7 } } 
 						THIS = { 
 							set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^0 }
 							set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^1 }
@@ -658,7 +658,7 @@ _POL_se_LEG_vote_finished = {
 							clear_variable = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^3
 						} }
 				# mil naval spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 8 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 8 } } 
 						THIS = { 
 							set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^0 }
 							set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^1 }
@@ -670,7 +670,7 @@ _POL_se_LEG_vote_finished = {
 							clear_variable = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^3
 						} }
 				# mil air spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 9 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 9 } } 
 						THIS = { 
 							set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^0 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^0 }
 							set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct^1 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^1 }
@@ -682,7 +682,7 @@ _POL_se_LEG_vote_finished = {
 				# COUNTRY SPECIFIC LAWS
 					# +358 (Finland)
 						# Public Health Act
-							ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 3580001 } }
+							ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 3580001 } }
 								THIS = { IF = { limit = { tag = FIN } 
 									custom_effect_tooltip = PHA_passes 
 								} } }
@@ -691,49 +691,49 @@ _POL_se_LEG_vote_finished = {
 			}
 		}
 		ELSE = {	# Something happened that meant this piece hasn't
-			for_each_loop = { array = POL_arr_nat_LEG_laws_index
+			for_each_loop = { array = _POL_arr_nat_LEG_laws_index
 				index = i	value = v
 
 				# test law
-					IF = {  limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 1 } }
+					IF = {  limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 1 } }
 						THIS = { add_political_power = -100 }
 					}
 				# 
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 2 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 2 } } 
 						THIS = { custom_effect_tooltip = haha }
 					}
 				# new tax plan
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 3 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 3 } } 
 						THIS = { custom_effect_tooltip = budget_fails }
 					}
 				# stimpak
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 4 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 4 } } 
 						THIS = { custom_effect_tooltip = stimulation_package_rejected }
 					}
 				# civ sec spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 5 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 5 } } 
 						THIS = { custom_effect_tooltip = civ_sec_spending_adjustments_rejected }
 					}
 				# civ socl spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 6 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 6 } } 
 						THIS = { custom_effect_tooltip = civ_socl_spending_adjustments_rejected }
 					}
 				# mil ground spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 7 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 7 } } 
 						THIS = { custom_effect_tooltip = mil_ground_spending_rejected }
 					}
 				# mil naval spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 8 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 8 } } 
 						THIS = { custom_effect_tooltip = mil_naval_spending_rejected }
 					}
 				# mil air spending
-					ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 9 } } 
+					ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 9 } } 
 						THIS = { custom_effect_tooltip = mil_air_spending_rejected }
 					}
 				# COUNTRY SPECIFIC LAWS
 					# +358 (Finland)
 						# Public Health Act
-							ELSE_IF = { limit = { check_variable = { POL_arr_nat_LEG_laws_index^i = 3580001 } }
+							ELSE_IF = { limit = { check_variable = { _POL_arr_nat_LEG_laws_index^i = 3580001 } }
 								THIS = { IF = { limit = { tag = FIN } 
 									custom_effect_tooltip = PHA_dies_Kekko_anghry
 								} } }
@@ -741,18 +741,18 @@ _POL_se_LEG_vote_finished = {
 							# push
 			}
 		}
-	clear_array = POL_arr_nat_LEG_laws_index
-	clear_variable = POL_arr_nat_LEG_laws_threshold_pct
-	clear_variable = POL_var_nat_LEG_laws_days_voting
+	clear_array = _POL_arr_nat_LEG_laws_index
+	clear_variable = _POL_arr_nat_LEG_laws_threshold_pct
+	clear_variable = _POL_var_nat_LEG_laws_days_voting
 
 }
 _POL_se_LEG_vote_test_cursed = { 
-	clear_array = POL_arr_nat_LEG_laws_index
+	clear_array = _POL_arr_nat_LEG_laws_index
 
-	add_to_array = { POL_arr_nat_LEG_laws_index = 1 }
-	add_to_array = { POL_arr_nat_LEG_laws_index = 2 }
-	#set_variable = { POL_var_nat_LEG_laws_index = 1 } 
-	set_variable = { POL_arr_nat_LEG_laws_threshold_pct = 0.5 }
+	add_to_array = { _POL_arr_nat_LEG_laws_index = 1 }
+	add_to_array = { _POL_arr_nat_LEG_laws_index = 2 }
+	#set_variable = { _POL_var_nat_LEG_laws_index = 1 } 
+	set_variable = { _POL_arr_nat_LEG_laws_threshold_pct = 0.5 }
 	_POL_se_LEG_vote = yes }
 
 # The following scripted effect does the main job of generating the gui, by adding the seats for each party in a grid.
@@ -760,13 +760,13 @@ _POL_se_LEG_vote_test_cursed = {
 # Read the comments if you're interested in how it works
 reload_parliament_gui = {
 	# Clears what's currently on the gui, if there's anything there.
-	clear_array = POL_arr_nat_LEG_disp
+	clear_array = _POL_arr_nat_LEG_disp
 
-	# The array temp_seat is duplicated from the array POL_arr_nat_LEG_seats.
+	# The array temp_seat is duplicated from the array _POL_arr_nat_LEG_seats.
 	for_each_loop = {
-		array = POL_arr_nat_LEG_seats
+		array = _POL_arr_nat_LEG_seats
 
-		add_to_array = { temp_seat = POL_arr_nat_LEG_seats^i }
+		add_to_array = { temp_seat = _POL_arr_nat_LEG_seats^i }
 	}
 
 	# It's a suprise tool for later
@@ -790,14 +790,14 @@ reload_parliament_gui = {
 		add_to_temp_variable = { temp_index_2 = 1 }
 	}
 
-	# resize_array fills the POL_arr_nat_LEG_parties with the id of the parliament member x amount of times where x is the number of seats the member has.
+	# resize_array fills the _POL_arr_nat_LEG_parties with the id of the parliament member x amount of times where x is the number of seats the member has.
 	# so the array will look like this basically:
 	# 1,1,1,1,1,1,1,...(repeated 90 times),2,2,2,2,2,2,2(repeated 35 times),3,3,3.. etc.
 	for_loop_effect = {
 		start = 0
 		end = temp_seat^num
 
-		resize_array = { array = POL_arr_nat_LEG_disp value = POL_arr_nat_LEG_parties^v size = temp_seat^v }
+		resize_array = { array = _POL_arr_nat_LEG_disp value = _POL_arr_nat_LEG_parties^v size = temp_seat^v }
 	}
 
 	# Clear the temp_seat array used previously since it's not needed anymore.
@@ -809,14 +809,14 @@ modify_parliament_seat = {
 	subtract_from_temp_variable = { temp_member = 1 }
 
 	# check to see if result overflows
-	set_temp_variable = { temp = POL_arr_nat_LEG_seats^temp_member }
+	set_temp_variable = { temp = _POL_arr_nat_LEG_seats^temp_member }
 	add_to_temp_variable = { temp = temp_seats }
 
 	if = {
 		limit = {
-			check_variable = { temp > POL_arr_nat_LEG_disp^num }
+			check_variable = { temp > _POL_arr_nat_LEG_disp^num }
 		}
-		subtract_from_temp_variable = { temp = POL_arr_nat_LEG_disp^num }
+		subtract_from_temp_variable = { temp = _POL_arr_nat_LEG_disp^num }
 		subtract_from_temp_variable = { temp_seats = temp }
 	}
 	else_if = {
@@ -830,7 +830,7 @@ modify_parliament_seat = {
 	# adds all parties to temp_array
 	for_loop_effect = {
 		start = 0
-		end = POL_arr_nat_LEG_seats^num
+		end = _POL_arr_nat_LEG_seats^num
 
 		add_to_temp_array = { temp_array = v }
 	}
@@ -839,7 +839,7 @@ modify_parliament_seat = {
 	remove_from_temp_array = { array = temp_array value = temp_member }
 
 	# give party new seat value
-	add_to_variable = { POL_arr_nat_LEG_seats^temp_member = temp_seats }
+	add_to_variable = { _POL_arr_nat_LEG_seats^temp_member = temp_seats }
 
 	# if its add
 	if = {
@@ -859,10 +859,10 @@ modify_parliament_seat = {
 
 				if = {
 					limit = {
-						check_variable = { POL_arr_nat_LEG_seats^temp_array^v > 0 } # party must have more than 0 seats to be subtracted
+						check_variable = { _POL_arr_nat_LEG_seats^temp_array^v > 0 } # party must have more than 0 seats to be subtracted
 						check_variable = { temp_seats > 0 } # seats to be added is bigger than 0 currently
 					}
-					subtract_from_variable = { POL_arr_nat_LEG_seats^temp_array^v = 1 } # subtract from party 1 seat
+					subtract_from_variable = { _POL_arr_nat_LEG_seats^temp_array^v = 1 } # subtract from party 1 seat
 					subtract_from_temp_variable = { temp_seats = 1 } # subtract from seats to be added
 				}
 			}
@@ -886,10 +886,10 @@ modify_parliament_seat = {
 
 				if = {
 					limit = {
-						check_variable = { POL_arr_nat_LEG_seats^temp_array^v < POL_arr_nat_LEG_disp^num } # party must have less than max seats to be added
+						check_variable = { _POL_arr_nat_LEG_seats^temp_array^v < _POL_arr_nat_LEG_disp^num } # party must have less than max seats to be added
 						check_variable = { temp_seats < 0 } # seats to be subtracted is less than 0 currently
 					}
-					add_to_variable = { POL_arr_nat_LEG_seats^temp_array^v = 1 } # add to party 1 seat
+					add_to_variable = { _POL_arr_nat_LEG_seats^temp_array^v = 1 } # add to party 1 seat
 					add_to_temp_variable = { temp_seats = 1 } # add to seats to be subtracted
 				}
 			}
@@ -903,8 +903,8 @@ modify_parliament_seat = {
 
 # Clear all arrays (for debugging)
 clear_parliament_gui_arrays = {
-	clear_array = POL_arr_nat_LEG_disp
-	clear_array = POL_arr_nat_LEG_parties
-		clear_array = POL_arr_nat_LEG_parties_ideology
-	clear_array = POL_arr_nat_LEG_seats
+	clear_array = _POL_arr_nat_LEG_disp
+	clear_array = _POL_arr_nat_LEG_parties
+		clear_array = _POL_arr_nat_LEG_parties_ideology
+	clear_array = _POL_arr_nat_LEG_seats
 }

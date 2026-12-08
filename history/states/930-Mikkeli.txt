@@ -23,20 +23,20 @@ state={
 		}
 
 		# ECONS
-		set_variable = { ECON_var_state_GDP_nominal_B = 2 }
+		set_variable = { _ECON_var_state_GDP_nominal_B = 2 }
 		# POLITS
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1783 } # com/SKDL
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0389 } # soc/TPSL
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.2440 } # prog/SDP
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.2038 } # soclib/Kesk
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1309 } # marktlib/Kok
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/RKP-ÅS
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0539 } # marktlib/LKP
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.0243 } # con/KD
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0.1259 } # pat/SPP
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # desp
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # nat
-		add_to_array = { POL_arr_state_LEG_parties_electorate_support_pct = 0 } # fasc
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0.1783 } # com/SKDL
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0.0389 } # soc/TPSL
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0.2440 } # prog/SDP
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0.2038 } # soclib/Kesk
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0.1309 } # marktlib/Kok
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0 } # marktlib/RKP-ÅS
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0.0539 } # marktlib/LKP
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0.0243 } # con/KD
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0.1259 } # pat/SPP
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0 } # desp
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0 } # nat
+		add_to_array = { _POL_arr_state_LEG_parties_electorate_support_pct = 0 } # fasc
 		
 	}
 

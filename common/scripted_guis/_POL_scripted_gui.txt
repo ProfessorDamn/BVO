@@ -96,14 +96,14 @@ scripted_gui = {
 
 				dynamic_lists = {
 					parliament_main_grid = {
-						array = POL_arr_nat_LEG_disp
+						array = _POL_arr_nat_LEG_disp
 						index = parliament_main_index
 						change_scope = no
 						entry_container = parliament_main_entry
 					}
 				}
 				properties = {
-					parliament_main_icon = { frame = POL_arr_nat_LEG_parties_ideology^v }
+					parliament_main_icon = { frame = _POL_arr_nat_LEG_parties_ideology^v }
 				}
 			}
 			_POL_cWT_content_legislative_party_list = { window_name = "_POL_cWT_content_legislative_party_list"
@@ -113,7 +113,7 @@ scripted_gui = {
 				
 				dynamic_lists = {
 					parliament_member_grid = {
-						array = POL_arr_nat_LEG_parties
+						array = _POL_arr_nat_LEG_parties
 						index = parliament_member_index
 						change_scope = no
 						entry_container = parliament_member_entry
@@ -129,13 +129,13 @@ scripted_gui = {
 						modify_parliament_seat = yes
 					}
 					parliament_modify_button_shift_click = {
-						IF = { limit = { check_variable = { POL_arr_nat_LEG_seats^parliament_member_index > 4 } } 
+						IF = { limit = { check_variable = { _POL_arr_nat_LEG_seats^parliament_member_index > 4 } } 
 						set_temp_variable = { temp_member = v }
 						set_temp_variable = { temp_seats = -5 }
 						modify_parliament_seat = yes } }
 				}
 				properties = {
-					parliament_member_icon = { frame = POL_arr_nat_LEG_parties_ideology^v }
+					parliament_member_icon = { frame = _POL_arr_nat_LEG_parties_ideology^v }
 				}
 			}
 			_POL_cWT_content_legislative_coalitions = { window_name = "_POL_cWT_content_legislative_coalitions"
@@ -145,17 +145,17 @@ scripted_gui = {
 				
 				dynamic_lists = {
 					_POL_cWT_content_legislative_coalitions_gridbox_govt = {
-						array = POL_arr_nat_LEG_parties_coalition	index = parliament_member_index
+						array = _POL_arr_nat_LEG_parties_coalition	index = parliament_member_index
 						change_scope = no
 						entry_container = _POL_cWT_content_legislative_coalitions_gridbox_party_entry
 					}
 					_POL_cWT_content_legislative_coalitions_gridbox_nongovt = {
-						array = POL_arr_nat_LEG_parties_noncoalition	index = parliament_member_index
+						array = _POL_arr_nat_LEG_parties_noncoalition	index = parliament_member_index
 						change_scope = no
 						entry_container = _POL_cWT_content_legislative_coalitions_gridbox_party_entry
 					}
 					_POL_cWT_content_legislative_coalitions_law_contents = {
-						array = POL_arr_nat_LEG_laws_index	index = i
+						array = _POL_arr_nat_LEG_laws_index	index = i
 						change_scope = no
 						entry_container = _POL_cWT_content_legislative_coalitions_law_gridbox_contents_entry
 					}
@@ -168,7 +168,7 @@ scripted_gui = {
 					}
 				}
 				properties = {
-					parliament_member_icon = { frame = POL_arr_nat_LEG_parties_ideology^v }
+					parliament_member_icon = { frame = _POL_arr_nat_LEG_parties_ideology^v }
 				}
 			}
 			_POL_cWT_content_legislative_relations = { window_name = "_POL_cWT_content_legislative_relations"
@@ -178,12 +178,12 @@ scripted_gui = {
 				
 				dynamic_lists = {
 					_POL_cWT_content_legislative_relations_gridbox_govt = {
-						array = POL_arr_nat_LEG_parties_coalition	index = parliament_member_index
+						array = _POL_arr_nat_LEG_parties_coalition	index = parliament_member_index
 						change_scope = no
 						entry_container = _POL_cWT_content_legislative_relations_gridbox_party_entry
 					}
 					_POL_cWT_content_legislative_relations_gridbox_nongovt = {
-						array = POL_arr_nat_LEG_parties_noncoalition	index = parliament_member_index
+						array = _POL_arr_nat_LEG_parties_noncoalition	index = parliament_member_index
 						change_scope = no
 						entry_container = _POL_cWT_content_legislative_relations_gridbox_party_entry
 					}
@@ -199,7 +199,7 @@ scripted_gui = {
 				}
 				properties = {
 					parliament_member_icon = {
-						frame = POL_arr_nat_LEG_parties_ideology^v
+						frame = _POL_arr_nat_LEG_parties_ideology^v
 					}
 				}
 			}

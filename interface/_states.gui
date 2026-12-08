@@ -29,7 +29,7 @@ guiTypes = {
 				position = { x = 35 y = 25 }	orientation = UPPER_LEFT	maxWidth = 60	maxHeight = 15
 
 				font = "DOSVGA_15"	format = left
-				text = "[?ECON_var_state_GDP_nominal_B|^]"
+				text = "[?_ECON_var_state_GDP_nominal_B|^]"
 			}
 			# economic background of state whatever
 		}

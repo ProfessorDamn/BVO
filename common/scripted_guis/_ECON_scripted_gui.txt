@@ -34,11 +34,11 @@ scripted_gui = {
 
 			effects = {
 				ECON_cWT_sidebar_macro_gdp_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub = 0 }
-															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
+															set_variable = { _ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
 				ECON_cWT_sidebar_macro_inflation_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub = 1 }
-															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
+															set_variable = { _ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
 				ECON_cWT_sidebar_macro_budget_button_click = { set_variable = { MOD_cWT_var_ECON_macro_sub = 2 }
-															set_variable = { ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
+															set_variable = { _ECON_var_nat_GRAPH_redraw = 1 }	_ECON_se_chart = yes }
 			}
 			triggers = {
 
@@ -89,46 +89,46 @@ scripted_gui = {
 
 				effects = {
 					# Stimulus expense
-						ECON_cWT_content_macro_gdp_window_general_stimulus_expense_exec_button_click = { IF = { limit = { check_variable = { ECON_var_nat_GDP_stimulus_B_proposal > 0 }	check_variable = { ECON_var_nat_GDP_stimulus_type_proposal0 > 0 }	NOT = { has_country_flag = stimulus_bills_set } NOT = { has_country_flag = is_voting }  NOT = { has_active_mission = ECON_mission_GDP_stimulus } } 
-																											set_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = ECON_var_nat_GDP_stimulus_B } 
-																												divide_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = ECON_arr_nat_GDP_B^1 }
-																												divide_variable = { ECON_var_nat_GDP_stimulus_pct_proposal = 500 }	log = "[?ECON_var_nat_GDP_stimulus_pct_proposal]" 
-																											set_variable = { ECON_var_nat_GDP_stimulus_B = ECON_var_nat_GDP_stimulus_B_proposal }
-																												clear_variable = ECON_var_nat_GDP_stimulus_B_proposal
-																											set_variable = { ECON_var_nat_GDP_stimulus_type_proposal = ECON_var_nat_GDP_stimulus_type_proposal0 }	
-																												clear_variable = ECON_var_nat_GDP_stimulus_type_proposal0
+						ECON_cWT_content_macro_gdp_window_general_stimulus_expense_exec_button_click = { IF = { limit = { check_variable = { _ECON_var_nat_GDP_stimulus_B_proposal > 0 }	check_variable = { _ECON_var_nat_GDP_stimulus_type_proposal0 > 0 }	NOT = { has_country_flag = stimulus_bills_set } NOT = { has_country_flag = is_voting }  NOT = { has_active_mission = ECON_mission_GDP_stimulus } } 
+																											set_variable = { _ECON_var_nat_GDP_stimulus_pct_proposal = _ECON_var_nat_GDP_stimulus_B } 
+																												divide_variable = { _ECON_var_nat_GDP_stimulus_pct_proposal = _ECON_arr_nat_GDP_B^1 }
+																												divide_variable = { _ECON_var_nat_GDP_stimulus_pct_proposal = 500 }	log = "[?_ECON_var_nat_GDP_stimulus_pct_proposal]" 
+																											set_variable = { _ECON_var_nat_GDP_stimulus_B = _ECON_var_nat_GDP_stimulus_B_proposal }
+																												clear_variable = _ECON_var_nat_GDP_stimulus_B_proposal
+																											set_variable = { _ECON_var_nat_GDP_stimulus_type_proposal = _ECON_var_nat_GDP_stimulus_type_proposal0 }	
+																												clear_variable = _ECON_var_nat_GDP_stimulus_type_proposal0
 																											
-																											add_to_array = { ECON_arr_nat_LEG_laws_index = 4 }	set_country_flag = stimulus_bills_set
+																											add_to_array = { _ECON_arr_nat_LEG_laws_index = 4 }	set_country_flag = stimulus_bills_set
 																											log = "vote sent!" 
 																											set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 }	} }
 						# Type
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_subsidy_button_click = { set_variable = { ECON_var_nat_GDP_stimulus_type_proposal0 = 1 } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_subsidy_button_click = { set_variable = { _ECON_var_nat_GDP_stimulus_type_proposal0 = 1 } }
 						# Decrease
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_1B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 1 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_2B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 2 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_5B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 5 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_10B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 10 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_50B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 50 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_100B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 100 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_1B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 1 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_2B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 2 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_5B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 5 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_10B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 10 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_50B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 50 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_100B_click = { subtract_from_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 100 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_1B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 1 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_2B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 2 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_5B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 5 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_10B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 10 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_50B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 50 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_100B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 100 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_1B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 1 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_2B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 2 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_5B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 5 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_10B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 10 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_50B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 50 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_minus_100B_click = { subtract_from_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 100 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	min = 0 } } 
 						# Increase
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_1B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 1 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_2B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 2 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_5B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 5 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_10B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 10 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_50B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 50 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_100B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 100 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_1B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 1 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_2B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 2 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_5B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 5 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_10B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 10 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_50B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 50 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
-							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_100B_click = { add_to_variable = { ECON_var_nat_GDP_stimulus_B_proposal = 100 }	clamp_variable = { var = ECON_var_nat_GDP_stimulus_B_proposal	max = ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_1B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 1 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_2B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 2 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_5B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 5 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_10B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 10 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_50B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 50 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_100B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 100 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_1B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 1 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_2B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 2 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_5B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 5 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_10B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 10 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_50B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 50 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
+							ECON_cWT_content_macro_gdp_window_general_stimulus_expense_plus_100B_click = { add_to_variable = { _ECON_var_nat_GDP_stimulus_B_proposal = 100 }	clamp_variable = { var = _ECON_var_nat_GDP_stimulus_B_proposal	max = _ECON_var_nat_RSV_liquid_B } }
 				}
 			}
 			ECON_cWT_content_macro_inflation_window = { window_name = "ECON_cWT_content_macro_inflation_window" 
@@ -154,174 +154,174 @@ scripted_gui = {
 
 					effects = {
 						ECON_cWT_RSV_civ_spending_exec_button_click = { IF = { limit = { NOT = { has_country_flag = tax_bills_set } NOT = { has_country_flag = is_voting } }
-																			set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^1 = ECON_arr_nat_REV_tax_rates_proposal_pct^1 }	# income
-																			set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^2 = ECON_arr_nat_REV_tax_rates_proposal_pct^2 }	# impoverished income
-																			set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^3 = ECON_arr_nat_REV_tax_rates_proposal_pct^3 }	# business
-																			set_variable = { ECON_arr_nat_REV_tax_rates_proposal_set_pct^4 = ECON_arr_nat_REV_tax_rates_proposal_pct^4 }	# tariff
-																			add_to_array = { ECON_arr_nat_LEG_laws_index = 3 }
+																			set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_set_pct^1 = _ECON_arr_nat_REV_tax_rates_proposal_pct^1 }	# income
+																			set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_set_pct^2 = _ECON_arr_nat_REV_tax_rates_proposal_pct^2 }	# impoverished income
+																			set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_set_pct^3 = _ECON_arr_nat_REV_tax_rates_proposal_pct^3 }	# business
+																			set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_set_pct^4 = _ECON_arr_nat_REV_tax_rates_proposal_pct^4 }	# tariff
+																			add_to_array = { _ECON_arr_nat_LEG_laws_index = 3 }
 																			set_country_flag = tax_bills_set
 																			log = "vote sent!"
 																			
 																			set_variable = { MOD_cWT_var_ECON_sub_legislation = 1 } }
 																		ELSE = { log = "vote not sent!" } }
-						ECON_cWT_RSV_civ_spending_reset_button_click = { set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = ECON_arr_nat_REV_tax_rates_pct^4 } }
+						ECON_cWT_RSV_civ_spending_reset_button_click = { set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = _ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = _ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = _ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = _ECON_arr_nat_REV_tax_rates_pct^4 } }
 						
 						# Income tax
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.001	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.001	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.002	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.002	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.005	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.005	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.01	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.01	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.05	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.05	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.1	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.1	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.1 } } }
 							# Raise
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.999	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.999	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.998	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.998	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.995	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.995	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.99	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.99	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.95	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.95	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.9	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.9	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.1 } } }
 						# Impoverished income tax
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.001	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.001	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.002	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.002	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.005	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.005	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.01	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.01	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.05	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.05	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_10%_click" = { 
-									IF = { limit = { check_variable = {	var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.1	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.1 } } }
+									IF = { limit = { check_variable = {	var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.1	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.1 } } }
 							# Raise
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.999	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.999	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.998	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.998	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.995	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.995	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.99	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.99	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.95	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.95	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.9	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.9	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.1 } } }
 						# Business tax
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.001	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.001	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.002	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.002	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.005	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.005	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.01	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.01	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.05	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.05	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_10%_click" = { 
-									IF = { limit = { check_variable = {	var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.1	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.1 } } }
+									IF = { limit = { check_variable = {	var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.1	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.1 } } }
 							# Raise
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.999	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.999	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.998	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.998	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.995	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.995	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.99	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.99	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.95	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.95	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.9	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.9	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.1 } } }
 						# taeriff
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.001	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.001	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.002	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.002	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.005	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.005	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.01	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.01	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.05	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.05	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_10%_click" = { 
-									IF = { limit = { check_variable = {	var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.1	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
+									IF = { limit = { check_variable = {	var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.1	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
 							# Raise
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.999	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.999	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.998	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.998	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.995	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.995	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.99	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.99	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.95	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.95	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.9	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.9	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
 				
 					}
 				}
@@ -331,23 +331,23 @@ scripted_gui = {
 					visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 1 } }
 
 					effects = {
-						ECON_cWT_RSV_budget_civ_scrollbox_SOCL_subrates_button_click = { IF = { limit = { NOT = { check_variable = { ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 2 } } } set_variable = { ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 2 } } 
-																						ELSE = { set_variable = { ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 0 } } }
-						ECON_cWT_RSV_budget_civ_scrollbox_SEC_subrates_button_click = { IF = { limit = { NOT = { check_variable = { ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 1 } } } set_variable = { ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 1 } } 
-																						ELSE = { set_variable = { ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 0 } } }
+						ECON_cWT_RSV_budget_civ_scrollbox_SOCL_subrates_button_click = { IF = { limit = { NOT = { check_variable = { _ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 2 } } } set_variable = { _ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 2 } } 
+																						ELSE = { set_variable = { _ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 0 } } }
+						ECON_cWT_RSV_budget_civ_scrollbox_SEC_subrates_button_click = { IF = { limit = { NOT = { check_variable = { _ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 1 } } } set_variable = { _ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 1 } } 
+																						ELSE = { set_variable = { _ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 0 } } }
 						
 					}
 				}
 					ECON_cWT_RSV_budget_civ_scrollbox_SEC_subrates = { window_name = "ECON_cWT_RSV_budget_civ_scrollbox_SEC_subrates" 
 						context_type = player_context	parent_window_name = "ECON_cWT"
 
-						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 1 }	check_variable = { ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 1 } }
+						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 1 }	check_variable = { _ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 1 } }
 
 						effects = {
 							ECON_cWT_RSV_budget_civ_scrollbox_SEC_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_security_bill_set } } 
 																					set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^5 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^5 }
 																					set_variable = { POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal_vote^6 = POLICIES_arr_nat_SEC_spending_modifier_nonfixed_pct_proposal^6 }
-																					add_to_array = { ECON_arr_nat_LEG_laws_index = 5 }
+																					add_to_array = { _ECON_arr_nat_LEG_laws_index = 5 }
 																					set_country_flag = expense_security_bill_set
 																					log = "vote sent!"
 																					
@@ -389,7 +389,7 @@ scripted_gui = {
 					ECON_cWT_RSV_budget_civ_scrollbox_SOCL_subrates = { window_name = "ECON_cWT_RSV_budget_civ_scrollbox_SOCL_subrates" 
 						context_type = player_context	parent_window_name = "ECON_cWT"
 
-						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 1 }	check_variable = { ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 2 } }
+						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 1 }	check_variable = { _ECON_var_nat_RSV_budget_civ_scrollbox_subrates_sub = 2 } }
 
 						effects = {
 							ECON_cWT_RSV_budget_civ_scrollbox_SOCL_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_social_bill_set } } 
@@ -397,7 +397,7 @@ scripted_gui = {
 																					set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^1 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^1 }
 																					set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^2 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^2 }
 																					set_variable = { POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal_vote^3 = POLICIES_arr_nat_SOCL_spending_modifier_nonfixed_pct_proposal^3 }
-																					add_to_array = { ECON_arr_nat_LEG_laws_index = 6 }
+																					add_to_array = { _ECON_arr_nat_LEG_laws_index = 6 }
 																					set_country_flag = expense_social_bill_set
 																					log = "vote sent!" }
 																						
@@ -474,27 +474,27 @@ scripted_gui = {
 					visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 } }
 
 					effects = {
-						ECON_cWT_RSV_budget_mil_scrollbox_ARM_subrates_button_click  = { IF = { limit = { NOT = { check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 1 } } } set_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 1 } } 
-																						ELSE = { set_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 0 } } }
-						ECON_cWT_RSV_budget_mil_scrollbox_NAV_subrates_button_click  = { IF = { limit = { NOT = { check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 2 } } } set_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 2 } } 
-																						ELSE = { set_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 0 } } }
-						ECON_cWT_RSV_budget_mil_scrollbox_AF_subrates_button_click   = { IF = { limit = { NOT = { check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 3 } } } set_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 3 } } 
-																						ELSE = { set_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 0 } } }
-						ECON_cWT_RSV_budget_mil_scrollbox_PROC_subrates_button_click = { IF = { limit = { NOT = { check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 4 } } } set_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 4 } } 
-																						ELSE = { set_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 0 } } }
+						ECON_cWT_RSV_budget_mil_scrollbox_ARM_subrates_button_click  = { IF = { limit = { NOT = { check_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 1 } } } set_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 1 } } 
+																						ELSE = { set_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 0 } } }
+						ECON_cWT_RSV_budget_mil_scrollbox_NAV_subrates_button_click  = { IF = { limit = { NOT = { check_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 2 } } } set_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 2 } } 
+																						ELSE = { set_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 0 } } }
+						ECON_cWT_RSV_budget_mil_scrollbox_AF_subrates_button_click   = { IF = { limit = { NOT = { check_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 3 } } } set_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 3 } } 
+																						ELSE = { set_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 0 } } }
+						ECON_cWT_RSV_budget_mil_scrollbox_PROC_subrates_button_click = { IF = { limit = { NOT = { check_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 4 } } } set_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 4 } } 
+																						ELSE = { set_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 0 } } }
 					}
 				}
 					ECON_cWT_RSV_budget_mil_scrollbox_ARM_subrates = { window_name = "ECON_cWT_RSV_budget_mil_scrollbox_ARM_subrates" 
 						context_type = player_context	parent_window_name = "ECON_cWT"
 
-						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 }	check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 1 } }
+						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 }	check_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 1 } }
 						effects = {
 							ECON_cWT_RSV_budget_mil_scrollbox_ARM_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_army_ground_set } } 
 																						set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^0 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^0 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^1 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^1 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^2 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^2 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal_vote^3 = POLICIES_arr_nat_ARM_spending_unit_modifier_nonfixed_pct_proposal^3 }
-																						add_to_array = { ECON_arr_nat_LEG_laws_index = 7 }
+																						add_to_array = { _ECON_arr_nat_LEG_laws_index = 7 }
 																						set_country_flag = expense_army_ground_set
 																						log = "vote sent!"
 																						
@@ -568,14 +568,14 @@ scripted_gui = {
 					ECON_cWT_RSV_budget_mil_scrollbox_NAV_subrates = { window_name = "ECON_cWT_RSV_budget_mil_scrollbox_NAV_subrates" 
 						context_type = player_context	parent_window_name = "ECON_cWT"
 
-						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 }	check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 2 } }
+						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 }	check_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 2 } }
 						effects = {
 							ECON_cWT_RSV_budget_mil_scrollbox_NAV_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_army_nav_set } } 
 																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^0 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^0 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^1 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^1 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^2 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^2 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal_vote^3 = POLICIES_arr_nat_ARM_spending_ships_modifier_nonfixed_pct_proposal^3 }
-																						add_to_array = { ECON_arr_nat_LEG_laws_index = 8 }
+																						add_to_array = { _ECON_arr_nat_LEG_laws_index = 8 }
 																						set_country_flag = expense_army_nav_set
 																						log = "vote sent!"
 																						
@@ -649,14 +649,14 @@ scripted_gui = {
 					ECON_cWT_RSV_budget_mil_scrollbox_AIR_subrates = { window_name = "ECON_cWT_RSV_budget_mil_scrollbox_AIR_subrates" 
 						context_type = player_context	parent_window_name = "ECON_cWT"
 
-						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 }	check_variable = { ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 3 } }
+						visible = { check_variable = { MOD_cWT_var_ECON_toggle = 1 }	check_variable = { MOD_cWT_var_ECON_sub = 1 }	check_variable = { MOD_cWT_var_ECON_macro_sub = 2 }	check_variable = { MOD_cWT_var_ECON_macro_sub_budget = 2 }	check_variable = { _ECON_var_nat_RSV_budget_mil_scrollbox_subrates_sub = 3 } }
 						effects = {
 							ECON_cWT_RSV_budget_mil_scrollbox_AIR_exec_button_click = { IF = { limit = { NOT = { has_country_flag = expense_army_air_set } } 
 																						set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^0 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^0 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^1 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^1 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^2 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^2 }
 																						set_variable = { POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal_vote^3 = POLICIES_arr_nat_ARM_spending_air_modifier_nonfixed_pct_proposal^3 }
-																						add_to_array = { ECON_arr_nat_LEG_laws_index = 9 }
+																						add_to_array = { _ECON_arr_nat_LEG_laws_index = 9 }
 																						set_country_flag = expense_army_air_set
 																						log = "vote sent!"
 																						
@@ -719,104 +719,104 @@ scripted_gui = {
 
 			effects = {
 				ECON_cWT_GDP_PU_distrib_menu_civ_plus_1_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 0 } check_variable = { ECON_arr_nat_PU_assignment^0 > 0 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 1 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { ECON_arr_nat_PU_assignment^2 = 1 } add_offsite_building = { type = industrial_complex level = 1 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 0 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 0 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 1 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { _ECON_arr_nat_PU_assignment^2 = 1 } add_offsite_building = { type = industrial_complex level = 1 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_civ_plus_2_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 1 } check_variable = { ECON_arr_nat_PU_assignment^0 > 1 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 2 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { ECON_arr_nat_PU_assignment^2 = 2 } add_offsite_building = { type = industrial_complex level = 2 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 1 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 1 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 2 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { _ECON_arr_nat_PU_assignment^2 = 2 } add_offsite_building = { type = industrial_complex level = 2 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_civ_plus_5_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 4 } check_variable = { ECON_arr_nat_PU_assignment^0 > 4 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 5 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { ECON_arr_nat_PU_assignment^2 = 5 } add_offsite_building = { type = industrial_complex level = 5 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 4 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 4 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 5 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { _ECON_arr_nat_PU_assignment^2 = 5 } add_offsite_building = { type = industrial_complex level = 5 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_civ_plus_10_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 9 } check_variable = { ECON_arr_nat_PU_assignment^0 > 9 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 10 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { ECON_arr_nat_PU_assignment^2 = 10 } add_offsite_building = { type = industrial_complex level = 10 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 9 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 9 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 10 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { _ECON_arr_nat_PU_assignment^2 = 10 } add_offsite_building = { type = industrial_complex level = 10 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_civ_minus_1_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^2 > 0 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = 1 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = industrial_complex level = -1 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 1 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 0 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = 1 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = industrial_complex level = -1 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 1 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_civ_minus_2_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^2 > 1 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = 2 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = industrial_complex level = -2 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 2 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 1 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = 2 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = industrial_complex level = -2 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 2 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_civ_minus_5_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^2 > 4 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = 5 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = industrial_complex level = -5 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 5 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 4 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = 5 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = industrial_complex level = -5 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 5 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_civ_minus_10_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^2 > 9 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = 10 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = industrial_complex level = -10 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 10 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 9 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = 10 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = industrial_complex level = -10 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 10 } } } }
 
 				
 				ECON_cWT_GDP_PU_distrib_menu_mil_plus_1_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 0 } check_variable = { ECON_arr_nat_PU_assignment^0 > 0 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 1 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { ECON_arr_nat_PU_assignment^3 = 1 } add_offsite_building = { type = arms_factory level = 1 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 0 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 0 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 1 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { _ECON_arr_nat_PU_assignment^3 = 1 } add_offsite_building = { type = arms_factory level = 1 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_mil_plus_2_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 1 } check_variable = { ECON_arr_nat_PU_assignment^0 > 1 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 2 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { ECON_arr_nat_PU_assignment^3 = 2 } add_offsite_building = { type = arms_factory level = 2 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 1 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 1 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 2 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { _ECON_arr_nat_PU_assignment^3 = 2 } add_offsite_building = { type = arms_factory level = 2 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_mil_plus_5_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 4 } check_variable = { ECON_arr_nat_PU_assignment^0 > 4 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 5 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { ECON_arr_nat_PU_assignment^3 = 5 } add_offsite_building = { type = arms_factory level = 5 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 4 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 4 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 5 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { _ECON_arr_nat_PU_assignment^3 = 5 } add_offsite_building = { type = arms_factory level = 5 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_mil_plus_10_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 9 } check_variable = { ECON_arr_nat_PU_assignment^0 > 9 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 10 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { ECON_arr_nat_PU_assignment^3 = 10 } add_offsite_building = { type = arms_factory level = 10 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 9 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 9 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 10 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { _ECON_arr_nat_PU_assignment^3 = 10 } add_offsite_building = { type = arms_factory level = 10 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_mil_minus_1_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^3 > 0 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = 1 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = arms_factory level = -1 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 1 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 0 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = 1 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = arms_factory level = -1 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 1 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_mil_minus_2_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^3 > 1 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = 2 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = arms_factory level = -2 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 2 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 1 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = 2 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = arms_factory level = -2 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 2 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_mil_minus_5_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^3 > 4 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = 5 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = arms_factory level = -5 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 5 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 4 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = 5 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = arms_factory level = -5 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 5 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_mil_minus_10_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^3 > 9 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = 10 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = arms_factory level = -10 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 10 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 9 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = 10 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = arms_factory level = -10 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 10 } } } }
 				
 				ECON_cWT_GDP_PU_distrib_menu_nav_plus_1_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 0 } check_variable = { ECON_arr_nat_PU_assignment^0 > 0 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 1 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { ECON_arr_nat_PU_assignment^4 = 1 } add_offsite_building = { type = dockyard level = 1 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 0 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 0 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 1 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { _ECON_arr_nat_PU_assignment^4 = 1 } add_offsite_building = { type = dockyard level = 1 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_nav_plus_2_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 1 } check_variable = { ECON_arr_nat_PU_assignment^0 > 1 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 2 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { ECON_arr_nat_PU_assignment^4 = 2 } add_offsite_building = { type = dockyard level = 2 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 1 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 1 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 2 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { _ECON_arr_nat_PU_assignment^4 = 2 } add_offsite_building = { type = dockyard level = 2 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_nav_plus_5_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 4 } check_variable = { ECON_arr_nat_PU_assignment^0 > 4 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 5 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { ECON_arr_nat_PU_assignment^4 = 5 } add_offsite_building = { type = dockyard level = 5 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 4 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 4 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 5 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { _ECON_arr_nat_PU_assignment^4 = 5 } add_offsite_building = { type = dockyard level = 5 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_nav_plus_10_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 9 } check_variable = { ECON_arr_nat_PU_assignment^0 > 9 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 10 }
-							add_to_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { ECON_arr_nat_PU_assignment^4 = 10 } add_offsite_building = { type = dockyard level = 10 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 9 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 9 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 10 }
+							add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { _ECON_arr_nat_PU_assignment^4 = 10 } add_offsite_building = { type = dockyard level = 10 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_nav_minus_1_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^4 > 0 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = 1 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = dockyard level = -1 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 1 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 0 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = 1 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = dockyard level = -1 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 1 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_nav_minus_2_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^4 > 1 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = 2 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = dockyard level = -2 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 2 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 1 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = 2 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = dockyard level = -2 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 2 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_nav_minus_5_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^4 > 4 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = 5 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = dockyard level = -5 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 5 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 4 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = 5 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = dockyard level = -5 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 5 } } } }
 				ECON_cWT_GDP_PU_distrib_menu_nav_minus_10_click = {
-					IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^4 > 9 } } }
-							THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = 10 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = dockyard level = -10 }
-										add_to_variable = { ECON_arr_nat_PU_assignment^0 = 10 } } } }
+					IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 9 } } }
+							THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = 10 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = dockyard level = -10 }
+										add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 10 } } } }
 			}
 			triggers = {
 
@@ -829,7 +829,7 @@ scripted_gui = {
 
 			dynamic_lists = {
 				ECON_cWT_content_legislation_law_contents = {
-					array = ECON_arr_nat_LEG_laws_index	index = i
+					array = _ECON_arr_nat_LEG_laws_index	index = i
 					change_scope = no
 					entry_container = ECON_cWT_content_legislation_law_gridbox_contents_entry
 				}
@@ -841,19 +841,19 @@ scripted_gui = {
 					ELSE = { set_variable = { MOD_cWT_var_ECON_sub_legislation_sub = i } }
 				}
 				ECON_cWT_content_legislation_exec_button_click = {
-					IF = { limit = { NOT = { has_country_flag = is_voting }	OR = { NOT = { has_variable = ECON_arr_nat_LEG_laws_index } NOT = { check_variable = { ECON_arr_nat_LEG_laws_index^0 = 0 } } } } 
-						for_each_loop = { array = ECON_arr_nat_LEG_laws_index
+					IF = { limit = { NOT = { has_country_flag = is_voting }	OR = { NOT = { has_variable = _ECON_arr_nat_LEG_laws_index } NOT = { check_variable = { _ECON_arr_nat_LEG_laws_index^0 = 0 } } } } 
+						for_each_loop = { array = _ECON_arr_nat_LEG_laws_index
 							index = i
 
-							add_to_array = { array = POL_arr_nat_LEG_laws_index value = ECON_arr_nat_LEG_laws_index^i }
+							add_to_array = { array = _POL_arr_nat_LEG_laws_index value = _ECON_arr_nat_LEG_laws_index^i }
 						}
 						_POL_se_LEG_vote = yes
-						clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_army_ground_set	clr_country_flag = expense_army_nav_set	clr_country_flag = expense_army_air_set
+						clear_array = _ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_army_ground_set	clr_country_flag = expense_army_nav_set	clr_country_flag = expense_army_air_set
 						set_variable = { MOD_cWT_var_POL_toggle = 1 } set_variable = { MOD_cWT_var_POL_sub = 1 } set_variable = { MOD_cWT_var_POL_LEG_sub = 1 }
 						log = "vote sent"
 					}
 				}
-				ECON_cWT_content_legislation_obliterate_button_click = { clear_array = ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_social_bill_set	clr_country_flag = expense_army_ground_set	clr_country_flag = expense_army_nav_set	clr_country_flag = expense_army_air_set }
+				ECON_cWT_content_legislation_obliterate_button_click = { clear_array = _ECON_arr_nat_LEG_laws_index	clr_country_flag = stimulus_bills_set	clr_country_flag = tax_bills_set	clr_country_flag = expense_security_bill_set	clr_country_flag = expense_social_bill_set	clr_country_flag = expense_army_ground_set	clr_country_flag = expense_army_nav_set	clr_country_flag = expense_army_air_set }
 			}
 		}
 
@@ -924,104 +924,104 @@ scripted_gui = {
 
 				effects = {
 					ECON_cWT_GDP_PU_distrib_menu_civ_plus_1_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 0 } check_variable = { ECON_arr_nat_PU_assignment^0 > 0 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 1 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { ECON_arr_nat_PU_assignment^2 = 1 } add_offsite_building = { type = industrial_complex level = 1 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 0 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 0 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 1 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { _ECON_arr_nat_PU_assignment^2 = 1 } add_offsite_building = { type = industrial_complex level = 1 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_civ_plus_2_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 1 } check_variable = { ECON_arr_nat_PU_assignment^0 > 1 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 2 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { ECON_arr_nat_PU_assignment^2 = 2 } add_offsite_building = { type = industrial_complex level = 2 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 1 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 1 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 2 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { _ECON_arr_nat_PU_assignment^2 = 2 } add_offsite_building = { type = industrial_complex level = 2 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_civ_plus_5_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 4 } check_variable = { ECON_arr_nat_PU_assignment^0 > 4 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 5 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { ECON_arr_nat_PU_assignment^2 = 5 } add_offsite_building = { type = industrial_complex level = 5 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 4 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 4 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 5 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { _ECON_arr_nat_PU_assignment^2 = 5 } add_offsite_building = { type = industrial_complex level = 5 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_civ_plus_10_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 9 } check_variable = { ECON_arr_nat_PU_assignment^0 > 9 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 10 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { ECON_arr_nat_PU_assignment^2 = 10 } add_offsite_building = { type = industrial_complex level = 10 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 9 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 9 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 10 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { _ECON_arr_nat_PU_assignment^2 = 10 } add_offsite_building = { type = industrial_complex level = 10 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_civ_minus_1_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^2 > 0 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = 1 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = industrial_complex level = -1 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 1 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 0 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = 1 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = industrial_complex level = -1 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 1 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_civ_minus_2_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^2 > 1 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = 2 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = industrial_complex level = -2 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 2 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 1 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = 2 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = industrial_complex level = -2 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 2 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_civ_minus_5_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^2 > 4 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = 5 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = industrial_complex level = -5 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 5 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 4 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = 5 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = industrial_complex level = -5 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 5 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_civ_minus_10_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^2 > 9 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^2 = 10 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = industrial_complex level = -10 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 10 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^2 > 9 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^2 = 10 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = industrial_complex level = -10 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 10 } } } }
 
 					
 					ECON_cWT_GDP_PU_distrib_menu_mil_plus_1_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 0 } check_variable = { ECON_arr_nat_PU_assignment^0 > 0 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 1 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { ECON_arr_nat_PU_assignment^3 = 1 } add_offsite_building = { type = arms_factory level = 1 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 0 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 0 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 1 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { _ECON_arr_nat_PU_assignment^3 = 1 } add_offsite_building = { type = arms_factory level = 1 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_mil_plus_2_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 1 } check_variable = { ECON_arr_nat_PU_assignment^0 > 1 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 2 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { ECON_arr_nat_PU_assignment^3 = 2 } add_offsite_building = { type = arms_factory level = 2 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 1 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 1 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 2 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { _ECON_arr_nat_PU_assignment^3 = 2 } add_offsite_building = { type = arms_factory level = 2 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_mil_plus_5_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 4 } check_variable = { ECON_arr_nat_PU_assignment^0 > 4 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 5 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { ECON_arr_nat_PU_assignment^3 = 5 } add_offsite_building = { type = arms_factory level = 5 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 4 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 4 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 5 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { _ECON_arr_nat_PU_assignment^3 = 5 } add_offsite_building = { type = arms_factory level = 5 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_mil_plus_10_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 9 } check_variable = { ECON_arr_nat_PU_assignment^0 > 9 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 10 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { ECON_arr_nat_PU_assignment^3 = 10 } add_offsite_building = { type = arms_factory level = 10 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 9 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 9 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 10 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { _ECON_arr_nat_PU_assignment^3 = 10 } add_offsite_building = { type = arms_factory level = 10 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_mil_minus_1_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^3 > 0 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = 1 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = arms_factory level = -1 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 1 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 0 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = 1 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = arms_factory level = -1 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 1 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_mil_minus_2_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^3 > 1 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = 2 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = arms_factory level = -2 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 2 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 1 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = 2 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = arms_factory level = -2 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 2 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_mil_minus_5_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^3 > 4 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = 5 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = arms_factory level = -5 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 5 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 4 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = 5 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = arms_factory level = -5 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 5 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_mil_minus_10_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^3 > 9 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^3 = 10 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = arms_factory level = -10 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 10 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^3 > 9 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^3 = 10 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = arms_factory level = -10 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 10 } } } }
 					
 					ECON_cWT_GDP_PU_distrib_menu_nav_plus_1_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 0 } check_variable = { ECON_arr_nat_PU_assignment^0 > 0 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 1 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { ECON_arr_nat_PU_assignment^4 = 1 } add_offsite_building = { type = dockyard level = 1 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 0 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 0 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 1 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_to_variable = { _ECON_arr_nat_PU_assignment^4 = 1 } add_offsite_building = { type = dockyard level = 1 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_nav_plus_2_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 1 } check_variable = { ECON_arr_nat_PU_assignment^0 > 1 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 2 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { ECON_arr_nat_PU_assignment^4 = 2 } add_offsite_building = { type = dockyard level = 2 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 1 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 1 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 2 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_to_variable = { _ECON_arr_nat_PU_assignment^4 = 2 } add_offsite_building = { type = dockyard level = 2 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_nav_plus_5_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 4 } check_variable = { ECON_arr_nat_PU_assignment^0 > 4 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 5 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { ECON_arr_nat_PU_assignment^4 = 5 } add_offsite_building = { type = dockyard level = 5 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 4 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 4 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 5 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_to_variable = { _ECON_arr_nat_PU_assignment^4 = 5 } add_offsite_building = { type = dockyard level = 5 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_nav_plus_10_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_var_nat_PU_total > 9 } check_variable = { ECON_arr_nat_PU_assignment^0 > 9 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^0 = 10 }
-								add_to_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { ECON_arr_nat_PU_assignment^4 = 10 } add_offsite_building = { type = dockyard level = 10 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_var_nat_PU_total > 9 } check_variable = { _ECON_arr_nat_PU_assignment^0 > 9 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^0 = 10 }
+								add_to_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_to_variable = { _ECON_arr_nat_PU_assignment^4 = 10 } add_offsite_building = { type = dockyard level = 10 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_nav_minus_1_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^4 > 0 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = 1 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = dockyard level = -1 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 1 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 0 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = 1 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 1 } add_offsite_building = { type = dockyard level = -1 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 1 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_nav_minus_2_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^4 > 1 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = 2 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = dockyard level = -2 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 2 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 1 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = 2 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 2 } add_offsite_building = { type = dockyard level = -2 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 2 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_nav_minus_5_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^4 > 4 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = 5 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = dockyard level = -5 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 5 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 4 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = 5 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 5 } add_offsite_building = { type = dockyard level = -5 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 5 } } } }
 					ECON_cWT_GDP_PU_distrib_menu_nav_minus_10_click = {
-						IF = { limit = { THIS = { check_variable = { ECON_arr_nat_PU_assignment^4 > 9 } } }
-								THIS = { subtract_from_variable = { ECON_arr_nat_PU_assignment^4 = 10 } subtract_from_variable = { ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = dockyard level = -10 }
-										 add_to_variable = { ECON_arr_nat_PU_assignment^0 = 10 } } } }
+						IF = { limit = { THIS = { check_variable = { _ECON_arr_nat_PU_assignment^4 > 9 } } }
+								THIS = { subtract_from_variable = { _ECON_arr_nat_PU_assignment^4 = 10 } subtract_from_variable = { _ECON_arr_nat_PU_assignment^1 = 10 } add_offsite_building = { type = dockyard level = -10 }
+										 add_to_variable = { _ECON_arr_nat_PU_assignment^0 = 10 } } } }
 				}
 
 				triggers = {
@@ -1072,163 +1072,163 @@ scripted_gui = {
 					visible = { check_variable = { MOD_cWT_var_ECON_alt_menu_cur = 2 } check_variable = { MOD_cWT_var_ECON_fiscal_policy_menu_alt = 2 } check_variable = { MOD_cWT_var_ECON_alt_menu_visible = 1 } check_variable = { MOD_cWT_var_ECON_menu_type = 1 } }
 					
 					effects = {
-						ECON_cWT_RSV_civ_spending_reset_button_click = { set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = ECON_arr_nat_REV_tax_rates_pct^4 } }
+						ECON_cWT_RSV_civ_spending_reset_button_click = { set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = _ECON_arr_nat_REV_tax_rates_pct^1 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = _ECON_arr_nat_REV_tax_rates_pct^2 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = _ECON_arr_nat_REV_tax_rates_pct^3 }	set_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = _ECON_arr_nat_REV_tax_rates_pct^4 } }
 						# Income tax
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.001	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.001	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.002	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.002	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.005	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.005	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.01	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.01	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.05	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.05	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_minus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.1	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.1	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.1 } } }
 							# Raise
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.999	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.999	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.998	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.998	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.995	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.995	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.99	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.99	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.95	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.95	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_rate_plan_plus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.9	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^1	value = 0.9	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^1 = 0.1 } } }
 						# Impoverished income tax
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.001	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.001	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.002	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.002	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.005	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.005	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.01	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.01	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.05	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.05	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_minus_10%_click" = { 
-									IF = { limit = { check_variable = {	var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.1	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.1 } } }
+									IF = { limit = { check_variable = {	var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.1	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.1 } } }
 							# Raise
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.999	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.999	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.998	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.998	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.995	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.995	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.99	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.99	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.95	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.95	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_plus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.9	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^2	value = 0.9	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^2 = 0.1 } } }
 						# Business tax
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.001	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.001	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.002	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.002	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.005	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.005	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.01	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.01	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.05	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.05	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_minus_10%_click" = { 
-									IF = { limit = { check_variable = {	var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.1	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.1 } } }
+									IF = { limit = { check_variable = {	var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.1	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.1 } } }
 							# Raise
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.999	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.999	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.998	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.998	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.995	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.995	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.99	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.99	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.95	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.95	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_plus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.9	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^3	value = 0.9	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^3 = 0.1 } } }
 						# taeriff
 							# Cut
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.001	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.001	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.002	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.002	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.005	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.005	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.01	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.01	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.05	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.05	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_minus_10%_click" = { 
-									IF = { limit = { check_variable = {	var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.1	compare = greater_than_or_equals } } 
-										subtract_from_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
+									IF = { limit = { check_variable = {	var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.1	compare = greater_than_or_equals } } 
+										subtract_from_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
 							# Raise
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_.1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.999	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.001 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.999	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.001 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_.2%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.998	compare = less_than_or_equals } } 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.002 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.998	compare = less_than_or_equals } } 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.002 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_.5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.995	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.005 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.995	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.005 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_1%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.99	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.01 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.99	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.01 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_5%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.95	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.05 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.95	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.05 } } }
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_10%_click" = { 
-									IF = { limit = { check_variable = { var = ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.9	compare = less_than_or_equals }	} 
-										add_to_variable = { ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
+									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.9	compare = less_than_or_equals }	} 
+										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
 					}
 
 					triggers = {

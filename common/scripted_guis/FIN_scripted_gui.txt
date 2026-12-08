@@ -4,7 +4,7 @@ scripted_gui = {
 		
 		dynamic_lists = {
 			parliament_member_grid = {
-				array = POL_arr_nat_LEG_parties
+				array = _POL_arr_nat_LEG_parties
 				index = parliament_member_index
 				change_scope = no
 				entry_container = parliament_member_entry_icon
@@ -13,11 +13,13 @@ scripted_gui = {
 		effects = {
 			parliament_member_icon_click = {
 				set_variable = { FIN_decat_Kekkoslovakia_party_disp = v }
+					set_variable = { FIN_decat_Kekkoslovakia_party_disp_i = FIN_decat_Kekkoslovakia_party_disp }	# for ext. arrays (e.g. _POL_arr_nat_LEG_seats) that work on a base-0 basis.
+					subtract_from_variable = { FIN_decat_Kekkoslovakia_party_disp_i = 1 }
 				log = "[?i], [?v], [?FIN_decat_Kekkoslovakia_party_disp]"
 			}
 		}
 		properties = {
-			parliament_member_icon = { frame = POL_arr_nat_LEG_parties_ideology^v }
+			parliament_member_icon = { frame = _POL_arr_nat_LEG_parties_ideology^v }
 		}
 	}
 }
