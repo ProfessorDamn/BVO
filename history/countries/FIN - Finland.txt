@@ -466,6 +466,43 @@ FIN = {
 # POL STUFF
 	set_variable = { MOD_cWT_var_POL_parliament_disp_type = 1 }	# allows westminster block style parliament by default
 	set_variable = { _POL_var_nat_LEG_electoral_threshold = 0.04 }
+# ECON STUFF
+	set_variable = { _ECON_arr_nat_GDP_growth_pct^3 = 0.0747 }
+	#set_variable = { _ECON_arr_nat_inflation_pct_monthly^0 = 0.00585 }
+	set_variable = { _ECON_arr_nat_inflation_pct_yearly^0 = 0.0274 }
+
+	set_variable = { _ECON_var_nat_PU_threshold_B = 1 }
+	
+	set_variable = { _ECON_var_nat_MISC_unemployment_pct = 0.03 }
+	set_variable = { _ECON_var_nat_MISC_poverty_rate_pct = 0.083 }
+		set_variable = { _ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0.5 }	# <50% GDPC
+	set_variable = { _ECON_var_nat_MISC_pensioners_pct = 0.15 }	# much depends on national pension reg
+
+	
+	
+	# Policies
+		# Basic
+		add_ideas = civilian_economy	set_variable = { _ECON_var_nat_PU_consumer_goods_pct = 0.35 }
+		# Fiscal (in separate custom GUI)
+			# Taxes (percentage)
+				set_variable = { _ECON_arr_nat_REV_tax_rates_pct^1 = 0.25 }	# income
+					set_variable = { _ECON_arr_nat_REV_tax_weight_pct^1 = 1 }
+				set_variable = { _ECON_arr_nat_REV_tax_rates_pct^2 = 0.1 }	# poor people income
+					set_variable = { _ECON_arr_nat_REV_tax_weight_pct^2 = 1 }
+				set_variable = { _ECON_arr_nat_REV_tax_rates_pct^3 = 0.43 }	# business
+				set_variable = { _ECON_arr_nat_REV_tax_rates_pct^4 = 0 }	# tariff
+		# Security [^5 [policing], ^6 [prison]]
+			set_variable = { POLICIES_arr_nat_SEC_progress_level^5 = 2 }	# [0 - 5]
+			set_variable = { POLICIES_arr_nat_SEC_progress_level^6 = 1 }	# [0 - 4]
+		# Social [^0 [education], ^1 [healthcare], ^2 [welfare], ^3 [(unemployment) benefits]]
+			set_variable = { POLICIES_arr_nat_SOCL_progress_level^0 = 6 }	# [0 - 6]
+			set_variable = { POLICIES_arr_nat_SOCL_progress_level^1 = 5 }	# [0 - 5]
+			set_variable = { POLICIES_arr_nat_SOCL_progress_level^2 = 5 }	# [0 - 5]
+			set_variable = { POLICIES_arr_nat_SOCL_progress_level^3 = 5 }	# [0 - 5]
+		# Armed forces [^0 [maintenance], ^1 [training], ^2 [supervision]]
+			set_variable = { POLICIES_arr_nat_ARM_progress_level^0 = 3 } 	# [0 - 4]
+			set_variable = { POLICIES_arr_nat_ARM_progress_level^1 = 2 }	# [0 - 4]
+			set_variable = { POLICIES_arr_nat_ARM_progress_level^2 = 4 }	# [0 - 5]
 }
 
 set_politics = {

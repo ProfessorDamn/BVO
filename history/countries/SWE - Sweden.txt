@@ -144,6 +144,8 @@ SWE = {
 	
 	
 	# Policies
+		# Basic
+		add_ideas = civilian_economy	set_variable = { _ECON_var_nat_PU_consumer_goods_pct = 0.35 }
 		# Fiscal (in separate custom GUI)
 			# Taxes (percentage)
 				set_variable = { _ECON_arr_nat_REV_tax_rates_pct^1 = 0.21 }	# income

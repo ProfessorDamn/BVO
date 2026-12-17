@@ -322,7 +322,18 @@ scripted_gui = {
 								"ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_plus_10%_click" = { 
 									IF = { limit = { check_variable = { var = _ECON_arr_nat_REV_tax_rates_proposal_pct^4	value = 0.9	compare = less_than_or_equals }	} 
 										add_to_variable = { _ECON_arr_nat_REV_tax_rates_proposal_pct^4 = 0.1 } } }
-				
+					}
+
+					triggers = {
+						ECON_cWT_RSV_civ_spending_taxation_income_poverty_click_enabled = { always = no }
+							ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_click_enabled = { always = no }
+							ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_plan_click_enabled = { always = no }
+						ECON_cWT_RSV_civ_spending_taxation_business_click_enabled = { always = no }
+							ECON_cWT_RSV_civ_spending_taxation_business_rate_click_enabled = { always = no }
+							ECON_cWT_RSV_civ_spending_taxation_business_rate_plan_click_enabled = { always = no }
+						ECON_cWT_RSV_civ_spending_taxation_tariff_click_enabled = { always = no }
+							ECON_cWT_RSV_civ_spending_taxation_tariff_rate_click_enabled = { always = no }
+							ECON_cWT_RSV_civ_spending_taxation_tariff_rate_plan_click_enabled = { always = no }
 					}
 				}
 				ECON_cWT_RSV_budget_civ_scrollbox = { window_name = "ECON_cWT_RSV_budget_civ_scrollbox" 

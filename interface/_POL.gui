@@ -259,7 +259,7 @@ guiTypes = {
 						}
 						containerWindowType = { name = "_POL_cWT_content_legislative_coalitions_gridbox_nongovt_scroll"
 							position = { x = 405 y = 25 } size = { width = 225 height = 100%% } 
-							verticalScrollbar = "right_vertical_slider"	autohide_scrollbars = yes	
+							verticalScrollbar = "left_vertical_slider"	autohide_scrollbars = yes	
 							background = { name = "_POL_cWT_content_legislature_coal_nongovt_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
 
 							gridBoxType = { name = "_POL_cWT_content_legislative_coalitions_gridbox_nongovt"
@@ -375,9 +375,9 @@ guiTypes = {
 							font = "DOSVGA_20"	format = left
 							text = "[?_POL_var_nat_LEG_seats_noncoalition]"	# change later
 						}
-						containerWindowType = { name = "_POL_cWT_content_legislative_coalitions_gridbox_govt_scroll"
+						containerWindowType = { name = "_POL_cWT_content_legislative_coalitions_gridbox_nongovt_scroll"
 							position = { x = 405 y = 25 } size = { width = 225 height = 100%% } 
-							verticalScrollbar = "right_vertical_slider"	autohide_scrollbars = yes
+							verticalScrollbar = "left_vertical_slider"	autohide_scrollbars = yes
 							background = { name = "_POL_cWT_content_legislature_coal_nongovt_bg"	quadTextureSprite = "GFX_MOD_cWT_DOS_bgr" }
 
 							gridBoxType = { name = "_POL_cWT_content_legislative_relations_gridbox_nongovt"

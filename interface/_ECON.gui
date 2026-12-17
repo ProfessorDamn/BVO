@@ -2644,6 +2644,7 @@ guiTypes = {
 							quadTextureSprite = "GFX_MOD_cWT_DOS_btn_txt"	orientation = UPPER_LEFT
 
 							buttonFont = DOSVGA_16	buttonText = "[?_ECON_arr_nat_REV_sources_B^2|+^] B"
+							pdx_tooltip_delayed = "ECON_tt_RSV_civ_spending_taxation_income_poverty_delayed"
 						}
 						instantTextBoxType = { name = "ECON_cWT_RSV_civ_spending_taxation_income_poverty_rate_text"
 							position = { x = 195 y = 72 }	maxWidth = 40

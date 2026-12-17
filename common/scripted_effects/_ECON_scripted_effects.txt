@@ -1,8 +1,13 @@
+# TODO:
+	# _ECON_arr_nat_REV_tax_weight_pct - _ECON_var_nat_MISC_ & assoc GUI;
+	# living standards represented by levels of economic advancement (e.g. TNO system), higher standards = bonuses + immigration
+	# industrialisation & deindustrialisation/ primary, secondary, tertiary, quaternary stage system
+
 # Please base all _pcts on actual mathematical percentages (100% != 100)!
 # _B means bln. USD (or any other standard accounting unit) at starting year. I AM NOT DOING ANY MORE MATHS, PERIOD.
 
 # ECON VARS & SYSTEM OUTLINE - TNO-ish I know hadn't taken A/AS econ classes yet calm down
-# _ECON_arr_nat_GDP_B [^1 = [GDP (real)]
+# _ECON_arr_nat_GDP_B [^1 = [GDP (real)]	C + I + G + (X - M)
 	# _ECON_arr_nat_GDP_growth_pct [^0 [monthly (nominal)], ^1 [monthly (real)], ^2 [yearly (real)], ^3 [yearly (input)], ^5 [monthly (base)]]
 	# _ECON_var_nat_GDP_capita_K [GDP/capita, based on _ECON_arr_nat_GDP_B^1]
 # _ECON_arr_nat_inflation_pct_yearly [^0 [set], ^1 [final (displayed)]
@@ -24,6 +29,7 @@
 # _ECON_var_nat_REV_B [Gov't. Income]
 	# _ECON_arr_nat_REV_sources_B [^0 [_ECON_var_nat_REV_B], ^1 [income tax], ^2 [impoverished effective income], ^3 [business], ^4 [tariff], ^5 [misc]]
 		# _ECON_arr_nat_REV_tax_rates_pct [^0 [= 0 buffer], ^1 [income], ^2 [impoverished effective income], ^3 [business], ^4 [tariff]]
+			# _ECON_arr_nat_REV_tax_weight_pct
 			# _ECON_arr_nat_REV_tax_rates_proposal_pct [used in ECON.gui]
 			# _ECON_arr_nat_REV_tax_rates_modifier_pct [^0 [general], ^1 [income], ^2 [impoverished effective income]]
 			# _ECON_arr_nat_REV_tax_GDP_malus_pct [^1 [income], ^3 [business]]
@@ -111,6 +117,8 @@ _ECON_se_init = {
 	IF = { limit = { check_variable = { _ECON_arr_nat_inflation_pct_yearly^0 = 0 } } set_variable = { _ECON_arr_nat_inflation_pct_yearly^0 = 0.05 } }
 	IF = { limit = { check_variable = { _ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0 } }	set_variable = { _ECON_var_nat_MISC_poverty_income_as_pct_of_GDPC = 0.2 } }
 	IF = { limit = { check_variable = { _ECON_var_nat_EXP_interest_pct = 0 } } set_variable = { _ECON_var_nat_EXP_interest_pct = 0.005 } }	# REPLACE WITH SET CREDIT RATING LATER
+	IF = { limit = { check_variable = { _ECON_arr_nat_REV_tax_weight_pct^1 = 0 } } set_variable = { _ECON_arr_nat_REV_tax_weight_pct^1 = 1 } }
+	IF = { limit = { check_variable = { _ECON_arr_nat_REV_tax_weight_pct^2 = 0 } } set_variable = { _ECON_arr_nat_REV_tax_weight_pct^2 = 1 } }
 	# ARMED FORCES MAINTENANCE
 		# GROUND FORCES
 			# COMBAT BNS
@@ -492,6 +500,7 @@ _ECON_se_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 				multiply_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_arr_nat_REV_tax_rates_pct^1 }
 				multiply_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_arr_nat_REV_tax_rates_modifier_pct^0 }	# General modifier
 				multiply_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_arr_nat_REV_tax_rates_modifier_pct^1 }	# Specific modifier
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^1 = _ECON_arr_nat_REV_tax_weight_pct^1 }	# Weight - to be used in taxation equality and such?
 				divide_variable = { _ECON_arr_nat_REV_sources_B^1 = 1000 }
 				set_variable = { _ECON_arr_nat_REV_sources_B^0 = _ECON_arr_nat_REV_sources_B^1 }
 			set_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_var_nat_MISC_poverty_K }	# Income tax - below poverty
@@ -500,6 +509,7 @@ _ECON_se_accounting = { # RESERVE, REVENUE, EXPENDITURE _ Greece, 2011
 				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_arr_nat_REV_tax_rates_pct^2 }
 				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_arr_nat_REV_tax_rates_modifier_pct^0 }	# General modifier
 				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_arr_nat_REV_tax_rates_modifier_pct^2 }	# Specific modifier
+				multiply_variable = { _ECON_arr_nat_REV_sources_B^2 = _ECON_arr_nat_REV_tax_weight_pct^2 }	# Weight - to be used in taxation equality and such?
 				divide_variable = { _ECON_arr_nat_REV_sources_B^2 = 1000 }
 				add_to_variable = { _ECON_arr_nat_REV_sources_B^0 = _ECON_arr_nat_REV_sources_B^2 }
 			set_variable = { _ECON_arr_nat_REV_sources_B^3 = _ECON_arr_nat_PU_assignment^5 }	# Business tax - on consumer goods production
@@ -856,6 +866,11 @@ _ECON_se_final_GDP_mods = { # GROSS DOMESTIC PRODUCT #2 _ things that can only b
 		divide_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^3 = _ECON_arr_nat_GDP_B^1 }
 		divide_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^3 = 100 }
 		multiply_variable = { _ECON_arr_nat_REV_tax_GDP_malus_pct^3 = _ECON_arr_nat_REV_tax_GDP_malus_modifier_pct^3 }
+	# Poverty
+	set_variable = { _ECON_var_nat_MISC_poverty_change_pct = _ECON_arr_nat_GDP_growth_pct^1 }
+	divide_variable = { _ECON_var_nat_MISC_poverty_change_pct = 500 }
+	subtract_from_variable = { _ECON_var_nat_MISC_poverty_rate_pct = _ECON_var_nat_MISC_poverty_change_pct }
+	clamp_variable = { var = _ECON_var_nat_MISC_poverty_rate_pct	max = 1 } 
 }
 
 _ECON_se_GDP_rate = {
@@ -934,7 +949,7 @@ _ECON_se_PUs = { # PRODUCTION UNITS _ usual overcomplicating oversimplification
 	divide_variable = { _ECON_var_nat_PU_total = _ECON_var_nat_PU_threshold_B }
 	round_variable = _ECON_var_nat_PU_total
 	
-	set_variable = { _ECON_arr_nat_PU_consumer_goods_pct^0 = modifier@consumer_goods_expected_value }
+	set_variable = { _ECON_arr_nat_PU_consumer_goods_pct^0 = _ECON_var_nat_PU_consumer_goods_pct }
 		set_variable = { _ECON_arr_nat_PU_consumer_goods_pct^1 = 1 }
 		add_to_variable = { _ECON_arr_nat_PU_consumer_goods_pct^1 = modifier@consumer_goods_factor }
 	multiply_variable = { _ECON_arr_nat_PU_consumer_goods_pct^0 = _ECON_arr_nat_PU_consumer_goods_pct^1 }

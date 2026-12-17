@@ -1,5 +1,4 @@
 ideas = {
-	political_advisor = { }	# no fucking idea how this worked in preventing ideas fuckup but okay
 	# POLICIES_cat_SEC
 		POLICIES_cat_SEC_police = { law = yes	use_list_view = yes
 			POLICIES_cat_SEC_police_neighbourhood_watch = { default = yes
@@ -52,7 +51,7 @@ ideas = {
 					custom_modifier_tooltip = tt_ECON_law_capita_cost_100USD
 				}
 			}
-		}
+		} } ideas = {	# I hate this fix.
 
 		POLICIES_cat_SEC_prison = { law = yes	use_list_view = yes 
 			POLICIES_cat_SEC_prison_frontier_justice = { default = yes

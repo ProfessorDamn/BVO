@@ -22,7 +22,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				#bypass = {}	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
@@ -42,7 +42,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				#bypass = {}	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
@@ -62,7 +62,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				#bypass = {}	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
@@ -82,7 +82,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				#bypass = {}	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
@@ -102,7 +102,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				#bypass = {}	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
@@ -122,7 +122,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				#bypass = {}	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
@@ -143,7 +143,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				#bypass = {}	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
@@ -178,6 +178,8 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
 						add_to_array = { _POL_arr_nat_LEG_parties_noncoalition = 12 }
 							add_to_array = { _POL_arr_nat_LEG_parties_support_pct = 0 }
+						
+						_POL_se_LEG_elections_seat_allocation = yes	# temp
 						_POL_se_LEG_set_up_coalitions = yes
 						set_country_flag = FIN_cf_coalition_formation
 					#}	
@@ -193,14 +195,14 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				bypass = { has_country_flag = FIN_cf_coalition_formed }	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
 				#historical_ai = {}
 
 				completion_reward = {
-					
+					custom_effect_tooltip = temp_shores_up_SDP_receptiveness
 				}
 			}
 			focus = { id = FIN_focus_70Kek_the_Presidents_Party
@@ -213,14 +215,14 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				bypass = { has_country_flag = FIN_cf_coalition_formed }	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
 				#historical_ai = {}
 
 				completion_reward = {
-					
+					custom_effect_tooltip = temp_shores_up_Kesk_receptiveness
 				}
 			}
 			focus = { id = FIN_focus_70Kek_reassure_Soviets
@@ -233,14 +235,14 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				bypass = { has_country_flag = FIN_cf_coalition_formed }	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
 				#historical_ai = {}
 
 				completion_reward = {
-					
+					custom_effect_tooltip = temp_shores_up_SKDL_receptiveness
 				}
 			}
 			focus = { id = FIN_focus_70Kek_our_Old_Friends
@@ -253,14 +255,14 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				bypass = { has_country_flag = FIN_cf_coalition_formed }	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
 				#historical_ai = {}
 
 				completion_reward = {
-					
+					custom_effect_tooltip = temp_Kok_decisions
 				}
 			}
 			focus = { id = FIN_focus_70Kek_a_New_Force
@@ -273,14 +275,14 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 				#mutually_exclusive = { focus =  }
 				available = { always = yes }
 					#select_effect = {}
-				#bypass = {}
+				bypass = { has_country_flag = FIN_cf_coalition_formed }	enable_automatic_bypass = yes
 					#bypass_effect = {}
 				#cancel = {}
 				cancel_if_invalid = no	continue_if_invalid = yes
 				#historical_ai = {}
 
 				completion_reward = {
-					
+					custom_effect_tooltip = temp_SPP_decisions
 				}
 			}
 		# NEXT COALITION LED BY 
@@ -293,9 +295,9 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 
 					prerequisite = { focus = FIN_focus_70Kek_the_Rose_Beckons }	prerequisite = { focus = FIN_focus_70Kek_the_Presidents_Party }	prerequisite = { focus = FIN_focus_70Kek_reassure_Soviets }	prerequisite = { focus = FIN_focus_70Kek_our_Old_Friends }	prerequisite = { focus = FIN_focus_70Kek_a_New_Force }	relative_position_id = FIN_focus_70Kek_reassure_Soviets
 					#mutually_exclusive = { focus =  }
-					allow_branch = { has_country_flag = cf_temp_SDP_tree }
+					allow_branch = { has_country_flag = FIN_cf_coalition_formed check_variable = { FIN_var_Kekkoslovakia_coalition_formation_designated_lead = 3 } }
 						#select_effect = {}
-					#bypass = {}
+					bypass = { has_country_flag = FIN_cf_coalition_formed check_variable = { FIN_var_Kekkoslovakia_coalition_formation_designated_lead = 3 } }	enable_automatic_bypass = yes
 						#bypass_effect = {}
 					#cancel = {}
 					cancel_if_invalid = no	continue_if_invalid = yes
@@ -316,7 +318,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 						prerequisite = { focus = FIN_focus_70Kek_SDP_treading_water }	relative_position_id = FIN_focus_70Kek_SDP_treading_water
 						#mutually_exclusive = { focus =  }
 							#select_effect = {}
-						#bypass = {}
+						#bypass = {}	enable_automatic_bypass = yes
 							#bypass_effect = {}
 						#cancel = {}
 						cancel_if_invalid = no	continue_if_invalid = yes
@@ -359,7 +361,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 						prerequisite = { focus = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen }	relative_position_id = FIN_focus_70Kek_SDP_to_the_tune_of_Kekkonen
 						#mutually_exclusive = { focus =  }
 							#select_effect = {}
-						#bypass = {}
+						#bypass = {}	enable_automatic_bypass = yes
 							#bypass_effect = {}
 						#cancel = {}
 						cancel_if_invalid = no	continue_if_invalid = yes
@@ -406,7 +408,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 						prerequisite = { focus = FIN_focus_70Kek_SDP_a_different_shade_of_red }	prerequisite = { focus = FIN_focus_70Kek_SDP_our_own_legitimacy }	relative_position_id = FIN_focus_70Kek_SDP_our_own_legitimacy
 						#mutually_exclusive = { focus =  }
 							#select_effect = {}
-						#bypass = {}
+						#bypass = {}	enable_automatic_bypass = yes
 							#bypass_effect = {}
 						#cancel = {}
 						cancel_if_invalid = no	continue_if_invalid = yes
@@ -425,7 +427,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 						prerequisite = { focus = FIN_focus_70Kek_SDP_our_own_legitimacy }	prerequisite = { focus = FIN_focus_70Kek_SDP_deal_with_Centre }	relative_position_id = FIN_focus_70Kek_SDP_our_own_legitimacy
 						#mutually_exclusive = { focus =  }
 							#select_effect = {}
-						#bypass = {}
+						#bypass = {}	enable_automatic_bypass = yes
 							#bypass_effect = {}
 						#cancel = {}
 						cancel_if_invalid = no	continue_if_invalid = yes
@@ -445,7 +447,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_ideological_compatibility }	prerequisite = { focus = FIN_focus_70Kek_SDP_the_Presidents_regards }	relative_position_id = FIN_focus_70Kek_SDP_ideological_compatibility
 							#mutually_exclusive = { focus =  }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -466,7 +468,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								available = { check_variable = { _POL_arr_nat_LEG_seats^1 > 0 }  }
 								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_it_Tolls_for_Thee }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -486,7 +488,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								available = { OR = { check_variable = { _POL_arr_nat_LEG_seats^1 = 0 }	check_variable = { _POL_arr_nat_LEG_seats^1 < 0 } } }
 								mutually_exclusive = { focus = FIN_focus_70Kek_SDP_no_Mans_an_Island }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -505,7 +507,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_no_Mans_an_Island }	relative_position_id = FIN_focus_70Kek_SDP_no_Mans_an_Island
 							mutually_exclusive = { focus = FIN_focus_70Kek_SDP_Centre_attract_the_Likeminded }	mutually_exclusive = { focus = FIN_focus_70Kek_SDP_Pacman_the_One_Socialist_Party }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -524,7 +526,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_trace_back_our_roots } relative_position_id = FIN_focus_70Kek_SDP_Palkane_trace_back_our_roots
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -543,7 +545,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_the_People_United }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_the_People_United
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -562,7 +564,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_can_Never_be_Defeated }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_can_Never_be_Defeated
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -581,7 +583,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_the_Bois }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_the_Bois
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -600,7 +602,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_amplify_the_Left }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_amplify_the_Left
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -620,7 +622,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palcen_pluralise_SAK } prerequisite = { focus = FIN_focus_70Kek_SDP_Palcen_entrench_Negotiations }	relative_position_id = FIN_focus_70Kek_SDP_Palcen_pluralise_SAK
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -639,7 +641,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_ensure_Ideological_Purity } prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_get_Unionists_In }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_get_Unionists_In
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -658,7 +660,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_no_Mans_an_Island focus = FIN_focus_70Kek_SDP_it_Tolls_for_Thee }	relative_position_id = FIN_focus_70Kek_SDP_it_Tolls_for_Thee
 							mutually_exclusive = { focus = FIN_focus_70Kek_SDP_Palkane_trace_back_our_roots }	mutually_exclusive = { focus = FIN_focus_70Kek_SDP_Pacman_the_One_Socialist_Party }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -677,7 +679,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_attract_the_Likeminded }	relative_position_id = FIN_focus_70Kek_SDP_Centre_attract_the_Likeminded
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -696,7 +698,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_attract_the_Likeminded }	relative_position_id = FIN_focus_70Kek_SDP_Centre_attract_the_Likeminded
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -715,7 +717,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_our_Part_for_Finland }	prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_our_Part_in_Democracy }	relative_position_id = FIN_focus_70Kek_SDP_Centre_attract_the_Likeminded
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -734,7 +736,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_a_Peoples_Party }	relative_position_id = FIN_focus_70Kek_SDP_Centre_a_Peoples_Party
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -753,7 +755,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_a_Peoples_Party }	relative_position_id = FIN_focus_70Kek_SDP_Centre_a_Peoples_Party
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -772,7 +774,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_economically_socialist } prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_socially_progressive }	relative_position_id = FIN_focus_70Kek_SDP_Centre_economically_socialist
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -791,7 +793,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_a_Man_Knows_No_Gender } prerequisite = { focus = FIN_focus_70Kek_SDP_Palcen_entrench_Negotiations }	relative_position_id = FIN_focus_70Kek_SDP_Centre_a_Man_Knows_No_Gender
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -810,7 +812,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_nor_does_he_know_Class }	relative_position_id = FIN_focus_70Kek_SDP_Centre_nor_does_he_know_Class
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -829,7 +831,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_a_Man_Knows_No_Gender } prerequisite = { focus = FIN_focus_70Kek_SDP_Cenpac_expand_SD_Press }	relative_position_id = FIN_focus_70Kek_SDP_Centre_a_Man_Knows_No_Gender
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -848,7 +850,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_nor_Colour }	relative_position_id = FIN_focus_70Kek_SDP_Centre_nor_Colour
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -867,7 +869,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_it_Tolls_for_Thee }	relative_position_id = FIN_focus_70Kek_SDP_it_Tolls_for_Thee
 							mutually_exclusive = { focus = FIN_focus_70Kek_SDP_Palkane_trace_back_our_roots }	mutually_exclusive = { focus = FIN_focus_70Kek_SDP_Centre_attract_the_Likeminded }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -886,7 +888,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_the_One_Socialist_Party }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_the_One_Socialist_Party
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -905,7 +907,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_achieve_Left_Unity }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_achieve_Left_Unity
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -924,7 +926,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_by_Fire_or_Force }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_by_Fire_or_Force
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -943,7 +945,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_leverage_our_Position }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_leverage_our_Position
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -962,7 +964,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_no_Party_to_our_Left }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_no_Party_to_our_Left
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -982,7 +984,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_leverage_our_Position } prerequisite = { focus = FIN_focus_70Kek_SDP_Cenpac_eat_them_Up }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_leverage_our_Position
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1001,7 +1003,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_subsume_SAK } prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_no_Party_to_our_Left }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_by_Fire_or_Force
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1020,7 +1022,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_utilise_Labour_Bureaucracy } prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_the_Bears_Stooges }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_utilise_Labour_Bureaucracy
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1041,7 +1043,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 												focus = FIN_focus_70Kek_SDP_Centre_a_Peoples_Party }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_can_Never_be_Defeated
 							#mutually_exclusive = { focus = FIN_focus_70Kek_SDP_Cenpac_eat_them_Up }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -1061,7 +1063,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palcen_spirit_of_Cooperation }	relative_position_id = FIN_focus_70Kek_SDP_Palcen_spirit_of_Cooperation
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1080,7 +1082,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Palcen_spirit_of_Cooperation }	relative_position_id = FIN_focus_70Kek_SDP_Palcen_spirit_of_Cooperation
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1100,7 +1102,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_a_Peoples_Party focus = FIN_focus_70Kek_SDP_Pacman_by_Fire_or_Force }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_by_Fire_or_Force
 							#mutually_exclusive = { focus = FIN_focus_70Kek_SDP_Palcen_spirit_of_Cooperation }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -1119,7 +1121,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_Cenpac_eat_them_Up focus = FIN_focus_70Kek_SDP_Centre_socially_progressive }	relative_position_id = FIN_focus_70Kek_SDP_Cenpac_eat_them_Up
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1138,7 +1140,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_coup }	relative_position_id = FIN_focus_70Kek_SDP_Palkane_coup
 							mutually_exclusive = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_entrench_Welfare_State }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -1157,7 +1159,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_Centre_socdems_need_Not_be_Poor focus = FIN_focus_70Kek_SDP_Pacman_live_Together }	relative_position_id = FIN_focus_70Kek_SDP_Centre_socdems_need_Not_be_Poor
 							mutually_exclusive = { focus = FIN_focus_70Kek_SDP_econ_Palkane_workers_Ownership }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -1176,7 +1178,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Palkane_workers_Ownership focus = FIN_focus_70Kek_SDP_econ_Cenpac_entrench_Welfare_State }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_entrench_Welfare_State
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1195,7 +1197,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_plan_Factory_Complexes }	relative_position_id = FIN_focus_70Kek_SDP_econ_plan_Factory_Complexes
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1214,7 +1216,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_plan_Factory_Complexes }	relative_position_id = FIN_focus_70Kek_SDP_econ_plan_Factory_Complexes
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1233,7 +1235,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_next_to_a_Giant } prerequisite = { focus = FIN_focus_70Kek_SDP_econ_progress_and_Blessings }	relative_position_id = FIN_focus_70Kek_SDP_econ_next_to_a_Giant
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1252,7 +1254,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_progress_and_Blessings }	relative_position_id = FIN_focus_70Kek_SDP_econ_progress_and_Blessings
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1271,7 +1273,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_next_to_a_Giant }	relative_position_id = FIN_focus_70Kek_SDP_econ_next_to_a_Giant
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1290,7 +1292,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_the_TT_Committee } prerequisite = { focus = FIN_focus_70Kek_SDP_econ_complete_the_Transition }	relative_position_id = FIN_focus_70Kek_SDP_econ_the_TT_Committee
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1309,7 +1311,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_the_TT_Committee focus = FIN_focus_70Kek_SDP_econ_make_What_They_Want }	relative_position_id = FIN_focus_70Kek_SDP_econ_the_TT_Committee
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1328,7 +1330,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_complete_the_Transition focus = FIN_focus_70Kek_SDP_econ_finnish_Atom }	relative_position_id = FIN_focus_70Kek_SDP_econ_complete_the_Transition
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1347,7 +1349,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_make_What_They_Want focus = FIN_focus_70Kek_SDP_econ_export_Privileges }	relative_position_id = FIN_focus_70Kek_SDP_econ_make_What_They_Want
 									#mutually_exclusive = { focus =  }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1366,7 +1368,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_entrench_Welfare_State }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_entrench_Welfare_State
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1385,7 +1387,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_PHA
 									mutually_exclusive = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_push }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1404,7 +1406,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 										prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_compromise }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_compromise
 										#mutually_exclusive = { focus =  }
 											#select_effect = {}
-										#bypass = {}
+										#bypass = {}	enable_automatic_bypass = yes
 											#bypass_effect = {}
 										#cancel = {}
 										cancel_if_invalid = no	continue_if_invalid = yes
@@ -1423,7 +1425,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 										prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_compromise }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_compromise
 										#mutually_exclusive = { focus =  }
 											#select_effect = {}
-										#bypass = {}
+										#bypass = {}	enable_automatic_bypass = yes
 											#bypass_effect = {}
 										#cancel = {}
 										cancel_if_invalid = no	continue_if_invalid = yes
@@ -1442,7 +1444,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 									prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_PHA
 									mutually_exclusive = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_compromise }
 										#select_effect = {}
-									#bypass = {}
+									#bypass = {}	enable_automatic_bypass = yes
 										#bypass_effect = {}
 									#cancel = {}
 									cancel_if_invalid = no	continue_if_invalid = yes
@@ -1461,7 +1463,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 										prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_push }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_push
 										#mutually_exclusive = { focus =  }
 											#select_effect = {}
-										#bypass = {}
+										#bypass = {}	enable_automatic_bypass = yes
 											#bypass_effect = {}
 										#cancel = {}
 										cancel_if_invalid = no	continue_if_invalid = yes
@@ -1480,7 +1482,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 										prerequisite = { focus = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_push }	relative_position_id = FIN_focus_70Kek_SDP_econ_Cenpac_PHA_push
 										#mutually_exclusive = { focus =  }
 											#select_effect = {}
-										#bypass = {}
+										#bypass = {}	enable_automatic_bypass = yes
 											#bypass_effect = {}
 										#cancel = {}
 										cancel_if_invalid = no	continue_if_invalid = yes
@@ -1505,7 +1507,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 											# prepare compromise and push law conditions, push into arrays, and condition execution appropriately
 										_POL_se_LEG_vote = yes
 									}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes
@@ -1523,7 +1525,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_Palkane_coup focus = FIN_focus_70Kek_SDP_Centre_nothing_but_Peace_and_Unity }	relative_position_id = FIN_focus_70Kek_SDP_Centre_nothing_but_Peace_and_Unity
 							mutually_exclusive = { focus = FIN_focus_70Kek_SDP_socpol_Pacman_POYEKHALI }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -1542,7 +1544,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_Pacman_live_Together }	relative_position_id = FIN_focus_70Kek_SDP_Pacman_live_Together
 							mutually_exclusive = { focus = FIN_focus_70Kek_SDP_socpol_Palcen_no_Shame_in_our_Pace }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -1562,7 +1564,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 							prerequisite = { focus = FIN_focus_70Kek_SDP_ideological_compatibility }	prerequisite = { focus = FIN_focus_70Kek_SDP_the_Presidents_regards }	relative_position_id = FIN_focus_70Kek_SDP_the_Presidents_regards
 							#mutually_exclusive = { focus =  }
 								#select_effect = {}
-							#bypass = {}
+							#bypass = {}	enable_automatic_bypass = yes
 								#bypass_effect = {}
 							#cancel = {}
 							cancel_if_invalid = no	continue_if_invalid = yes
@@ -1582,7 +1584,7 @@ focus_tree = { id = "FIN_focustree_70s_Kekkonen_init"	# 70Kek
 								prerequisite = { focus = FIN_focus_70Kek_SDP_entrench_welfare_state }	relative_position_id = FIN_focus_70Kek_SDP_entrench_welfare_state
 								#mutually_exclusive = { focus =  }
 									#select_effect = {}
-								#bypass = {}
+								#bypass = {}	enable_automatic_bypass = yes
 									#bypass_effect = {}
 								#cancel = {}
 								cancel_if_invalid = no	continue_if_invalid = yes

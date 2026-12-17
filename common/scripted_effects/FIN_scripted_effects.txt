@@ -1,7 +1,7 @@
-# FIN_arr_nat_KEK_parties_pwr [pct]
-# FIN_arr_nat_KEK_parties_loyalty [pct]
-# FIN_arr_nat_KEK_parties_trust [pct]
-# FIN_arr_nat_KEK_pwr [pct]
+# FIN_arr_nat_KEK_parties_pwr
+# FIN_arr_nat_KEK_parties_loyalty
+# FIN_arr_nat_KEK_parties_trust
+# FIN_arr_nat_KEK_pwr
 
 FIN_se_init = {
 	clear_array = FIN_arr_nat_KEK_parties_pwr
@@ -9,34 +9,34 @@ FIN_se_init = {
 	clear_array = FIN_arr_nat_KEK_parties_trust
 	clear_variable = FIN_var_nat_KEK_pwr
 
-    set_variable = { FIN_var_nat_KEK_pwr = 0.5 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.4 }    # com/SKDL
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.6 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.4 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.1 }    # soc/TPSL
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.6 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.4 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.6 }    # prog/SDP
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.4 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.4 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.5 }    # soclib/Kesk
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.8 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.9 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.7 }    # marktlib/Kok
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.2 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.2 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.3 }    # marktlib/RKP-AS
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.5 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.5 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.3 }    # marktlib/LKP
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.4 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.4 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.2 }    # con/KD
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.5 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.5 }
-    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0.5 }    # pat/SPP
-        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0.2 }
-        add_to_array = { FIN_arr_nat_KEK_parties_trust = 0.2 }
+    set_variable = { FIN_var_nat_KEK_pwr = 5 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 4 }    # com/SKDL
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 6 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 4 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 1 }    # soc/TPSL
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 6 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 4 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 6 }    # prog/SDP
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 4 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 4 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 5 }    # soclib/Kesk
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 8 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 9 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 7 }    # marktlib/Kok
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 2 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 2 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 3 }    # marktlib/RKP-AS
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 5 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 5 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 3 }    # marktlib/LKP
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 4 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 4 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 2 }    # con/KD
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 5 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 5 }
+    add_to_array = { FIN_arr_nat_KEK_parties_pwr = 5 }    # pat/SPP
+        add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 2 }
+        add_to_array = { FIN_arr_nat_KEK_parties_trust = 2 }
     add_to_array = { FIN_arr_nat_KEK_parties_pwr = 0 }    # desp
         add_to_array = { FIN_arr_nat_KEK_parties_loyalty = 0 }
         add_to_array = { FIN_arr_nat_KEK_parties_trust = 0 }
@@ -48,4 +48,5 @@ FIN_se_init = {
         add_to_array = { FIN_arr_nat_KEK_parties_trust = 0 }
 
     set_variable = { FIN_decat_Kekkoslovakia_party_disp = 3 }
+        set_variable = { FIN_decat_Kekkoslovakia_party_disp_i = 2 }
 }

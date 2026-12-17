@@ -1,2 +1,4 @@
 ﻿l_english:
-  FIN_decat_Kekkoslovakia_desc:0 ""
+  FIN_decat_Kekkoslovakia_desc:0 "[FIN_decat_Kekkoslovakia_desc_sl]"
+   FIN_decat_Kekkoslovakia_desc_sl_fallback:0 "LOREDUMP e.g. KEKKO GREAT LEADER"
+   FIN_decat_Kekkoslovakia_desc_sl_70cf:0 "DEBUG LOCALISATION - Negotiations led by [?FIN_var_Kekkoslovakia_coalition_formation_designated_lead], currently negotiating with [?FIN_var_Kekkoslovakia_coalition_formation_negotiating_with], concession level [?FIN_arr_Kekkoslovakia_coalition_formation_parties_promises^FIN_decat_Kekkoslovakia_party_disp] -> secured seats [?FIN_arr_Kekkoslovakia_coalition_formation_parties_secured_seats_pct^FIN_decat_Kekkoslovakia_party_disp_i]/1(00%) - [?FIN_arr_Kekkoslovakia_coalition_formation_parties_secured_seats^FIN_decat_Kekkoslovakia_party_disp_i] seats. Success [?FIN_arr_Kekkoslovakia_coalition_formation_parties_secured^FIN_decat_Kekkoslovakia_party_disp]. Total seats rallied [?FIN_arr_Kekkoslovakia_coalition_formation_parties_secured_seats^99]"
