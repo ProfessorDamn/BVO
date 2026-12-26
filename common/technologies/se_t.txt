@@ -1,0 +1,102 @@
+technologies = {
+	se_tech_t1_1940s = {
+		show_equipment_icon = yes
+		enable_equipments = {
+			armour_chassis_MBT_0
+			armour_chassis_IFV_0
+			armour_chassis_APC_0
+		}
+		enable_equipment_modules = {
+			armour_module_turret_MBT_casemate
+			armour_module_turret_MBT_2crew
+			armour_module_turret_MBT_3crew
+			armour_module_turret_MBT_4crew
+			armour_module_turret_IFV_casemate
+			armour_module_turret_IFV_2crew
+			armour_module_turret_IFV_3crew
+			armour_module_turret_APC_0crew
+			armour_module_turret_APC_1crew
+			armour_module_turret_APC_2crew
+			armour_module_FCS_stabiliser_0
+			armour_module_FCS_rangefinder_eyeballs
+			armour_module_FCS_rangefinder_mechanical
+			armour_module_FCS_rudimentary_ballistic_calculator
+			armour_module_gun_MBT_cn0
+			armour_module_gun_IFV_cpen0
+			armour_module_gun_APC_infspt0
+			armour_module_gun_APC_cpen0
+			armour_module_ammunition_explosives_HE
+			armour_module_ammunition_explosives_HEAT
+			armour_module_ammunition_explosives_HESH
+			armour_module_ammunition_penetrators_AP
+			armour_module_ammunition_penetrators_APCBC
+			armour_module_ammunition_penetrators_APCR
+			tank_hull_armour_thickness_70mm
+			tank_hull_armour_design_sloped
+			tank_hull_armour_distribution_frontal_focus
+			tank_hull_engine_drivetrain_clutch_braking_front
+			tank_hull_engine_gearbox_manual_1
+		}
+	}
+	se_tech_t1_1950s = {
+		show_equipment_icon = yes
+		enable_equipments = {
+			armour_chassis_MBT_1
+			armour_chassis_IFV_1
+			armour_chassis_APC_1
+		}
+		enable_equipment_modules = {
+			armour_module_FCS_stabiliser_1
+			armour_module_FCS_rangefinder_electronic
+			armour_module_FCS_ballistic_calculator_1
+			armour_module_gun_MBT_cn1
+			armour_module_gun_IFV_cpen1
+			armour_module_gun_APC_infspt1
+			armour_module_gun_APC_cpen1
+			armour_module_ammunition_explosives_HEATFS
+			armour_module_ammunition_penetrators_APDS
+			armour_module_ammunition_penetrators_APFSDS
+		}
+	}
+	se_tech_t1_1960s = {
+		show_equipment_icon = yes
+		enable_equipments = {
+			armour_chassis_MBT_2
+			armour_chassis_IFV_2
+			armour_chassis_APC_2
+		}
+		enable_equipment_modules = {
+			armour_module_FCS_stabiliser_2
+			armour_module_FCS_ballistic_calculator_2
+			armour_module_gun_MBT_cn2
+			armour_module_gun_IFV_cpen2
+			armour_module_gun_APC_infspt2
+			armour_module_gun_APC_cpen2
+		}
+	}
+	se_tech_t1_1970s = {
+		show_equipment_icon = yes
+		enable_equipments = {
+			armour_chassis_MBT_3
+			armour_chassis_IFV_3
+			armour_chassis_APC_3
+		}
+		enable_equipment_modules = {
+			armour_module_FCS_stabiliser_3
+			armour_module_FCS_rangefinder_laser
+			armour_module_FCS_ballistic_calculator_3
+			armour_module_gun_MBT_cn3
+			armour_module_gun_IFV_cpen3
+			armour_module_gun_APC_infspt3
+			armour_module_gun_APC_cpen3
+			armour_module_ammunition_special_ATGM_HEAT
+		}
+	}
+	se_tech_t1_1980s = {
+		show_equipment_icon = yes
+		enable_equipment_modules = {
+			armour_module_ammunition_penetrators_APFSDS_DU
+			armour_module_ammunition_special_ATGM_HEAT_tandem
+		}
+	}
+}

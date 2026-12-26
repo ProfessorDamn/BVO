@@ -1,0 +1,128 @@
+spriteTypes = {
+	# EQUIPMENT size 150x50
+		spriteType = {
+			name = "GFX_archetype_armour_chassis_MBT_medium"
+			textureFile = "gfx/interface/archetypes/archetype_MBT_equipment.dds"
+		}
+		spriteType = {
+			name = "GFX_archetype_armour_chassis_IFV_medium"
+			textureFile = "gfx/interface/archetypes/archetype_IFV_equipment.dds"
+		}
+		spriteType = {
+			name = "GFX_archetype_armour_chassis_APC_medium"
+			textureFile = "gfx/interface/archetypes/archetype_APC_equipment.dds"
+		}
+		spriteType = {
+			name = "GFX_armour_chassis_MBT_medium"
+			textureFile = "gfx/technologies/GFX_armour_chassis_MBT_medium.dds"	# T-34, BUT the actual T-34 has only 5 roadwheels so fix that. Background: https://commons.wikimedia.org/wiki/File:Centurion_cfb_borden_1.JPG [CC BY-SA 3.0]
+		}
+			spriteType = {
+				name = "GFX_armour_chassis_MBT0_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_MBT_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_MBT1_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_MBT_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_MBT2_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_MBT_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_MBT3_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_MBT_medium.dds"
+			}
+		spriteType = {
+			name = "GFX_armour_chassis_IFV_medium"
+			textureFile = "gfx/technologies/GFX_armour_chassis_IFV_medium.dds"	# https://commons.wikimedia.org/wiki/File:BMP1graphic1.gif [public domain]
+		}
+			spriteType = {
+				name = "GFX_armour_chassis_IFV0_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_IFV_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_IFV1_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_IFV_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_IFV2_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_IFV_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_IFV3_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_IFV_medium.dds"
+			}
+		spriteType = {
+			name = "GFX_armour_chassis_APC_medium"
+			textureFile = "gfx/technologies/GFX_armour_chassis_APC_medium.dds"	# https://commons.wikimedia.org/wiki/File:BTR-60PB_front_left.JPEG [public domain]
+		}
+			spriteType = {
+				name = "GFX_armour_chassis_APC0_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_APC_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_APC1_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_APC_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_APC2_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_APC_medium.dds"
+			}
+			spriteType = {
+				name = "GFX_armour_chassis_APC3_medium"
+				textureFile = "gfx/technologies/GFX_armour_chassis_APC_medium.dds"
+			}
+	# Module size 70x45
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_explosives_HE"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_explosives_HE.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_explosives_HEAT"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_explosives_HEAT.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_explosives_HEATFS"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_explosives_HEATFS.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_explosives_HESH"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_explosives_HESH.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_penetrators_AP"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_penetrators_AP.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_penetrators_APHE"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_penetrators_APHE.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_penetrators_APCBC"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_penetrators_APCBC.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_penetrators_APCR"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_penetrators_APCR.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_penetrators_APDS"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_penetrators_APDS.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_penetrators_APFSDS"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_penetrators_APFSDS.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_penetrators_APFSDS_DU"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_penetrators_APFSDS_DU.dds"
+	}
+	spriteType = {
+		name = "GFX_EMI_armour_module_ammunition_special_ATGM_HEAT"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_special_ATGM_HEAT.dds"
+	}
+	spriteType = {
+		name = "GFX_se_tech_t1_1940s_medium"
+		textureFile = "gfx/interface/equipmentdesigner/tanks/modules/armour_module_ammunition_explosives_HE.dds"
+	}
+}

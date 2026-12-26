@@ -462,6 +462,21 @@ if = {
 
 set_convoys = 5
 
+# GDP 11.36B
+# per Lund University:
+	# 28% Uusima
+	# 15% Turku & Pori
+	# 14% Hame
+	# 8% Kymi
+	# 8% Vaasa
+	# 7% Oulu
+	# 5% Kuopio
+	# 5% Central Finland
+	# 4% Mikkeli
+	# 4% Lapland
+	# 3% Northern Karelia
+	# <0.5% Aland
+
 FIN = {
 # POL STUFF
 	set_variable = { MOD_cWT_var_POL_parliament_disp_type = 1 }	# allows westminster block style parliament by default

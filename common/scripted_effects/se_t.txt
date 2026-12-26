@@ -110,6 +110,254 @@ se_t4 = {
 	
 	}
 }
+
+se_tech_t1 = {
+	THIS = {
+		set_technology = { se_tech_t1_1940s = 1 }
+		set_technology = { se_tech_t1_1950s = 1 }
+		set_technology = { se_tech_t1_1960s = 1 }
+		set_technology = { se_tech_t1_1970s = 1 }
+		set_technology = { se_tech_t1_1980s = 1 }
+
+		create_equipment_variant = {
+			name = "Char de Tabarnak mle. I"
+			type = armour_chassis_MBT_0
+			parent_version = 0	obsolete = yes
+			modules = {
+				fixed_armour_turret_type_slot = armour_module_turret_MBT_4crew
+				fixed_armour_main_armament_slot = armour_module_gun_MBT_cn0
+				armour_hull_suspension_type_slot = tank_christie_suspension
+				armour_hull_construction_type_slot = tank_welded_armor
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = wet_ammo_storage
+			}
+			upgrades = {
+				tank_nsb_engine_upgrade = 2
+				tank_nsb_armor_upgrade = 4
+			}
+			model = SOV_medium_armor_entity
+		}
+		create_equipment_variant = {
+			name = "Char de Tabarnak mle. II"
+			type = armour_chassis_MBT_1
+			parent_version = 1
+			modules = {
+				fixed_armour_turret_type_slot = armour_module_turret_MBT_3crew
+				fixed_armour_main_armament_slot = armour_module_gun_MBT_cn1
+				armour_ammunition_assortment_explosives_slot = armour_module_ammunition_explosives_HEAT
+				armour_ammunition_assortment_penetrators_slot = armour_module_ammunition_penetrators_APDS
+				armour_hull_suspension_type_slot = tank_christie_suspension
+				armour_hull_construction_type_slot = tank_welded_armor
+				special_type_slot_1 = tank_radio_2
+				special_type_slot_2 = wet_ammo_storage
+			}
+			upgrades = {
+				tank_nsb_armor_upgrade = 2
+			}
+			model = SOV_medium_armor_entity
+		}
+		create_equipment_variant = {
+			name = "Char de Tabarnak Leger mle. I"
+			type = armour_chassis_IFV_0
+			parent_version = 0	obsolete = yes
+			modules = {
+				fixed_armour_turret_type_slot = armour_module_turret_IFV_2crew
+				fixed_armour_main_armament_slot = armour_module_gun_IFV_cpen0
+				armour_hull_suspension_type_slot = tank_christie_suspension
+				armour_hull_construction_type_slot = tank_welded_armor
+				special_type_slot_1 = tank_radio_1
+			}
+			upgrades = {
+				
+			}
+			model = SOV_light_armor_entity
+		}
+		create_equipment_variant = {
+			name = "Char de Tabarnak Leger mle. II"
+			type = armour_chassis_IFV_1
+			parent_version = 1
+			modules = {
+				fixed_armour_turret_type_slot = armour_module_turret_IFV_3crew
+				fixed_armour_main_armament_slot = armour_module_gun_IFV_cpen1
+				armour_ammunition_assortment_explosives_slot = armour_module_ammunition_explosives_HEAT
+				armour_ammunition_assortment_penetrators_slot = armour_module_ammunition_penetrators_APCR
+				armour_hull_suspension_type_slot = tank_christie_suspension
+				armour_hull_construction_type_slot = tank_welded_armor
+				special_type_slot_1 = tank_radio_1
+			}
+			upgrades = {
+				
+			}
+			model = SOV_light_armor_entity
+		}
+		create_equipment_variant = {
+			name = "Véhicule de Tabarnak de Infanterie mle. I"
+			type = armour_chassis_APC_0
+			parent_version = 0 obsolete = yes
+			modules = {
+				fixed_armour_turret_type_slot = armour_module_turret_APC_1crew
+				fixed_armour_main_armament_slot = armour_module_gun_APC_infspt0
+				armour_ammunition_assortment_explosives_slot = armour_module_ammunition_explosives_HE
+				armour_ammunition_assortment_penetrators_slot = armour_module_ammunition_penetrators_AP
+				armour_hull_suspension_type_slot = tank_christie_suspension
+				special_type_slot_1 = tank_radio_1
+			}
+		}
+		create_equipment_variant = {
+			name = "Véhicule de Tabarnak de Infanterie mle. II"
+			type = armour_chassis_APC_1
+			parent_version = 1
+			modules = {
+				fixed_armour_turret_type_slot = armour_module_turret_APC_2crew
+				fixed_armour_main_armament_slot = armour_module_gun_APC_infspt0
+				armour_ammunition_assortment_explosives_slot = armour_module_ammunition_explosives_HE
+				armour_ammunition_assortment_penetrators_slot = armour_module_ammunition_penetrators_APHE
+				armour_hull_suspension_type_slot = tank_christie_suspension
+				special_type_slot_1 = tank_radio_1
+			}
+		}
+		add_equipment_to_stockpile = {
+			type = armour_chassis_IFV_0	variant_name = "Char de Tabarnak Leger mle. I"
+			amount = 500 producer = FIN }
+		add_equipment_to_stockpile = { 
+			type = armour_chassis_MBT_0	variant_name = "Char de Tabarnak mle. I"
+			amount = 300 producer = FIN }
+		add_equipment_to_stockpile = { 
+			type = armour_chassis_MBT_1	variant_name = "Char de Tabarnak mle. II"
+			amount = 200 producer = FIN }
+		add_equipment_to_stockpile = { 
+			type = btn_armour_APC_equipment_0
+			amount = 1500 }
+		add_equipment_to_stockpile = { 
+			type = infantry_equipment_0
+			amount = 3000 }
+		
+		division_template = { name = "Division de Chars de Combat, tabarnak"
+			regiments = { 
+				# 1 LT Rgt
+					btn_armour_IFV = { x = 0 y = 0 }
+					btn_armour_IFV = { x = 0 y = 1 }
+					btn_armour_IFV = { x = 0 y = 2 }
+				# 2 LT Rgt
+					btn_armour_IFV = { x = 1 y = 0 }
+					btn_armour_IFV = { x = 1 y = 1 }
+					btn_armour_IFV = { x = 1 y = 2 }
+				# 1 Mot Rgt
+					btn_armour_APC = { x = 2 y = 0 }
+					btn_armour_APC = { x = 2 y = 1 }
+					btn_armour_APC = { x = 2 y = 2 }
+				# 2 Mot Rgt
+					btn_armour_APC = { x = 3 y = 0 }
+					btn_armour_APC = { x = 3 y = 1 }
+					btn_armour_APC = { x = 3 y = 2 }
+				# 3 Mot Rgt
+					btn_armour_APC = { x = 4 y = 0 }
+					btn_armour_APC = { x = 4 y = 1 }
+					btn_armour_APC = { x = 4 y = 2 }
+			}
+			support = {
+				mot_recon = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+			} }
+		
+		division_template = { name = "Division de Blindee, tabarnak"
+			regiments = {
+				# 1 MBT Rgt
+					btn_armour_MBT = { x = 0 y = 0 }
+					btn_armour_MBT = { x = 0 y = 1 }
+					btn_armour_MBT = { x = 0 y = 2 }
+				# 2 MBT Rgt
+					btn_armour_MBT = { x = 1 y = 0 }
+					btn_armour_MBT = { x = 1 y = 1 }
+					btn_armour_MBT = { x = 1 y = 2 }
+				# 3 MBT Rgt
+					btn_armour_MBT = { x = 2 y = 0 }
+					btn_armour_MBT = { x = 2 y = 1 }
+					btn_armour_MBT = { x = 2 y = 2 }
+				# 1 Mot Rgt
+					btn_armour_APC = { x = 3 y = 0 }
+					btn_armour_APC = { x = 3 y = 1 }
+					btn_armour_APC = { x = 3 y = 2 }
+					btn_armour_APC = { x = 3 y = 3 }
+				# 2 Mot Rgt
+					btn_armour_APC = { x = 4 y = 0 }
+					btn_armour_APC = { x = 4 y = 1 }
+					btn_armour_APC = { x = 4 y = 2 }
+					btn_armour_APC = { x = 4 y = 3 }
+			}
+			support = {
+				mot_recon = { x = 0 y = 0 }
+				engineer = { x = 0 y = 1 }
+				maintenance_company = { x = 0 y = 2 }
+				logistics_company = { x = 0 y = 3 }
+			}
+		}
+		random_owned_controlled_state = {	
+			create_unit = {# add force eq variant
+				division = "name = \"1er Division de Chars de Combat de Tabarnak 'Batarnak'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"2eme Division de Chars de Combat de Tabarnak 'Caliboire'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"3eme Division de Chars de Combat de Tabarnak 'Cinq six boîtes de Tomates Vartes'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"4eme Division de Chars de Combat de Tabarnak 'Bapteme de Cul'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"5eme Division de Chars de Combat de Tabarnak 'Saint-Simonaque'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"6eme Division de Chars de Combat de Tabarnak 'J'm'en calice'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 1 start_equipment_factor = 0.6 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"7eme Division de Chars de Combat de Tabarnak 'Maudit de Tabouère'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"8eme Division de Chars de Combat de Tabarnak 'Toton de Bâtard de Torrieu'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"9eme Division de Chars de Combat de Tabarnak 'la Gendarme Monteé'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.75 start_equipment_factor = 0.9 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"10eme Division de Chars de Combat de Tabarnak 'Occidentale'\" division_template = \"Division de Chars de Combat, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_IFV_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak Leger mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"1er Division de Blindee de Tabarnak 'Vive le Quebec Libre'\" division_template = \"Division de Blindee, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_MBT_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"2eme Division de Blindee de Tabarnak 'Ostie de Calice'\" division_template = \"Division de Blindee, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_MBT_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"3eme Division de Blindee de Tabarnak 'David Bouchard'\" division_template = \"Division de Blindee, tabarnak\" start_experience_factor = 0.9 start_equipment_factor = 0.8 force_equipment_variant = { armour_chassis_MBT_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"4eme Division de Blindee de Tabarnak 'SPVM'\" division_template = \"Division de Blindee, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_MBT_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+			create_unit = {
+				division = "name = \"5eme Division de Blindee de Tabarnak 'Club de Hockey Canadiens'\" division_template = \"Division de Blindee, tabarnak\" start_experience_factor = 0.45 start_equipment_factor = 1 force_equipment_variant = { armour_chassis_MBT_1 = { owner = \"PREV\" version_name = \"Char de Tabarnak mle. II\" } armour_chassis_APC_1 = { owner = \"PREV\" version_name = \"Véhicule de Tabarnak de Infanterie mle. II\" } }"
+				owner = PREV.THIS	count = 1	prioritize_location = 11105
+			}
+		}
+	}
+}
+
 se_FIN_t1 = {
 	FIN = { set_country_flag = cf_temp_SDP_tree
 			mark_focus_tree_layout_dirty = yes }
