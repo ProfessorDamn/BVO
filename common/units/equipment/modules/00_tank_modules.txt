@@ -1117,28 +1117,282 @@ equipment_modules = {
 				}
 	# hull
 		# armour
-			tank_hull_armour_thickness_70mm = {
-				abbreviation = "armour_thick_70"
-				category = tank_hull_armour_thickness
-			}
-			tank_hull_armour_design_sloped = {
-				abbreviation = "armour_design_sloped"
-				category = tank_hull_armour_design
-			}
-			tank_hull_armour_distribution_frontal_focus = {
-				abbreviation = "armour_distrib_ff"
-				category = tank_hull_armour_distribution
-			}
-			# spaced armour etc should be in features?
+			# thickness
+				tank_hull_armour_thickness_70mm = {
+					abbreviation = "armour_thick_70"
+					category = tank_hull_armour_thickness
+				}
+			# design
+				tank_hull_armour_design_nonsloped = {
+					abbreviation = "armour_design_nonsloped"
+					category = tank_hull_armour_design
+				}
+				tank_hull_armour_design_sloped = {
+					abbreviation = "armour_design_sloped"
+					category = tank_hull_armour_design
+				}
+			# distribution
+				tank_hull_armour_distribution_frontal_focus = {
+					abbreviation = "armour_distrib_ff"
+					category = tank_hull_armour_distribution
+				}
+			# spaced armour etc should be in 2ndary?
 		# engine
-			tank_hull_engine_drivetrain_clutch_braking_front = {
-				abbreviation = "engine_drivetrain_cb_front"
-				category = tank_hull_engine_drivetrain
-			}
-			tank_hull_engine_gearbox_manual_1 = {
-				abbreviation = "engine_gearbox_manual_1"
-				category = tank_hull_engine_gearbox
-			}
+			# type
+				# petrol
+					tank_hull_engine_petrol_I4 = {
+						abbreviation = "engine_bp_I4"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.05 }
+						add_stats = {
+							fuel_consumption = 1.5
+							maximum_speed = 0.2
+							reliability = 0.05
+
+							build_cost_ic = 0.6 }	dismantle_cost_ic = 0.3
+						xp_cost = 1
+					}
+					tank_hull_engine_petrol_I6 = {
+						abbreviation = "engine_bp_I6"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.125 }
+						add_stats = {
+							fuel_consumption = 1.85
+							maximum_speed = 0.4
+							reliability = 0.05
+						
+							build_cost_ic = 0.8 }	dismantle_cost_ic = 0.4
+						xp_cost = 1
+					}
+					tank_hull_engine_petrol_I8 = {
+						abbreviation = "engine_bp_I8"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.15 }
+						add_stats = {
+							fuel_consumption = 2
+							maximum_speed = 0.5
+							reliability = 0.05
+
+							build_cost_ic = 1 }	dismantle_cost_ic = 0.5
+						xp_cost = 1
+					}	
+					tank_hull_engine_petrol_V8 = {
+						abbreviation = "engine_bp_V8"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.2 }
+						add_stats = {	
+							fuel_consumption = 2.15
+							maximum_speed = 0.6
+						
+							build_cost_ic = 1.2 }	dismantle_cost_ic = 0.6
+						xp_cost = 1
+					}
+					tank_hull_engine_petrol_V10 = {	# Leopard 1 ffs
+						abbreviation = "engine_bp_V10"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.225 }
+						add_stats = {
+							fuel_consumption = 2.25
+							maximum_speed = 0.65
+						
+							build_cost_ic = 1.4 }	dismantle_cost_ic = 0.7
+						xp_cost = 1
+					}
+					tank_hull_engine_petrol_I12 = {	# surely nobody's insane enough to put this long John on a tank...
+						abbreviation = "engine_bp_I12"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.2 }
+						add_stats = {
+							fuel_consumption = 2.2
+							maximum_speed = 0.65
+							reliability = 0.05
+						
+							build_cost_ic = 1.45 }	dismantle_cost_ic = 0.725
+						xp_cost = 1
+					}	
+					tank_hull_engine_petrol_V12 = {	# V12 Rolls-Royce Meteor, in GBR service until '64 (e.g. Centurion). Also ridiculously popular in the CW elsewhere.
+						abbreviation = "engine_bp_V12"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.25 }
+						add_stats = {
+							fuel_consumption = 2.5
+							maximum_speed = 0.75
+						
+							build_cost_ic = 1.6 }	dismantle_cost_ic = 0.8
+						xp_cost = 1
+					}
+				# diesel
+					tank_hull_engine_diesel_I4 = {
+						abbreviation = "engine_diesel_I4"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = -0.1 }
+						add_stats = {
+							fuel_consumption = 2
+							reliability = 0.25
+							maximum_speed = -0.5
+						
+							build_cost_ic = 0.4 }	dismantle_cost_ic = 0.2
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_I6 = {
+						abbreviation = "engine_diesel_I6"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = -0.05 }
+						add_stats = {
+							fuel_consumption = 1.5
+							reliability = 0.25
+							maximum_speed = -0.2
+						
+							build_cost_ic = 0.6 }	dismantle_cost_ic = 0.3
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_I8 = {
+						abbreviation = "engine_diesel_I8"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						add_stats = {
+							fuel_consumption = 1.85
+							reliability = 0.25
+						
+							build_cost_ic = 0.8 }	dismantle_cost_ic = 0.5
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_V8 = {
+						abbreviation = "engine_diesel_V8"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.05 }
+						add_stats = {
+							fuel_consumption = 2.15
+							reliability = 0.15
+							maximum_speed = 0.2
+						
+							build_cost_ic = 1 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_V10 = {
+						abbreviation = "engine_diesel_V10"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.1 }
+						add_stats = {
+							fuel_consumption = 2.25
+							reliability = 0.15
+							maximum_speed = 0.35
+						
+							build_cost_ic = 1.4 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_I12 = {
+						abbreviation = "engine_diesel_I12"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.05 }
+						add_stats = {
+							fuel_consumption = 1.2
+							reliability = 0.25
+							maximum_speed = 0.2
+						
+							build_cost_ic = 1.45 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_V12 = {
+						abbreviation = "engine_diesel_V12"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.15 }
+						add_stats = {
+							fuel_consumption = 2.5
+							reliability = 0.15
+							maximum_speed = 0.5
+						
+							build_cost_ic = 1.6 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+
+				tank_hull_engine_petrol_electric = {
+					abbreviation = "engine_pe"
+					category = tank_hull_engine_others
+					sfx = sfx_ui_sd_module_engine
+
+					multiply_stats = {
+						breakthrough = 0.15
+						defense = 0.15
+						build_cost_ic = 0.15
+					}
+					add_stats = {
+						fuel_consumption = 2
+						reliability = -0.5
+						breakthrough = 2
+						defense = 2
+					
+						build_cost_ic = 2 }	dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+
+				tank_hull_engine_gas_turbine = {
+					abbreviation = "engine_landjet"
+					category = tank_hull_engine_gas_turbine
+					sfx = sfx_ui_sd_module_engine
+
+					multiply_stats = { maximum_speed = 0.25 }
+					add_stats = {
+						fuel_consumption = 4
+						reliability = -0.1
+						maximum_speed = 0.5
+					
+						build_cost_ic = 3 }	dismantle_cost_ic = 1.5
+					xp_cost = 1
+				}
+			# drivetrain
+				tank_hull_engine_drivetrain_clutch_braking_front = {
+					abbreviation = "engine_drivetrain_cb_front"
+					category = tank_hull_engine_drivetrain
+					
+					multiply_stats = {
+						soft_attack = -0.02
+						hard_attack = -0.02
+						breakthrough = -0.05
+					}
+
+					add_stats = { build_cost_ic = 1 }	dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+				tank_hull_engine_drivetrain_clutch_braking_rear = {
+					abbreviation = "engine_drivetrain_cb_rear"
+					category = tank_hull_engine_drivetrain
+
+					add_stats = { build_cost_ic = 1.5 }	dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+			# gearbox
+				tank_hull_engine_gearbox_manual_1 = {
+					abbreviation = "engine_gearbox_manual_1"
+					category = tank_hull_engine_gearbox
+				}
 }
 
 equipment_modules = {

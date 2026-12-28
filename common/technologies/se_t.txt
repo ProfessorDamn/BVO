@@ -34,7 +34,24 @@ technologies = {
 			tank_hull_armour_thickness_70mm
 			tank_hull_armour_design_sloped
 			tank_hull_armour_distribution_frontal_focus
+			tank_hull_engine_petrol_I4
+			tank_hull_engine_petrol_I6
+			tank_hull_engine_petrol_I8
+			tank_hull_engine_petrol_V8
+			tank_hull_engine_petrol_V10
+			tank_hull_engine_petrol_I12
+			tank_hull_engine_petrol_V12
+			tank_hull_engine_diesel_I4
+			tank_hull_engine_diesel_I6
+			tank_hull_engine_diesel_I8
+			tank_hull_engine_diesel_V8
+			tank_hull_engine_diesel_V10
+			tank_hull_engine_diesel_I12
+			tank_hull_engine_diesel_V12
+			tank_hull_engine_petrol_electric
+			tank_hull_engine_gas_turbine
 			tank_hull_engine_drivetrain_clutch_braking_front
+			tank_hull_engine_drivetrain_clutch_braking_rear
 			tank_hull_engine_gearbox_manual_1
 		}
 	}

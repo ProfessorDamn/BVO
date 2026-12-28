@@ -191,29 +191,6 @@ guiTypes = {
 
 			}
 
-			containerWindowType = {
-				name = "armour_secondary_armament_slot"
-				position = { x=0 y=0 }
-				size = { width=100% height=100% }
-
-				containerWindowType = {
-					name = "armour_secondary_armament_slot"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
-				}
-
-				containerWindowType = {
-					name = "armour_secondary_armament_slot@highlight"
-					position = { x=0 y=0 }
-					size = { width=100% height=100% }
-
-					iconType = {
-						name = "blueprint"
-						spriteType = "GFX_TM_heavy_tank_chassis_main_armament_slot"
-						position = { x=0 y=0 }
-					}
-				}
-			}
 			################# MODULE SLOT: armour_ammunition Assortment #################
 			containerWindowType = {
 				name = "armour_ammunition_assortment_explosives_slot"
@@ -251,6 +228,29 @@ guiTypes = {
 
 				containerWindowType = {
 					name = "armour_ammunition_assortment_penetrators_slot@highlight"
+					position = { x=0 y=0 }
+					size = { width=100% height=100% }
+
+					iconType = {
+						name = "blueprint"
+						spriteType = "GFX_TM_heavy_tank_chassis_main_armament_slot"
+						position = { x=0 y=0 }
+					}
+				}
+			}
+			containerWindowType = {
+				name = "armour_ammunition_assortment_special_slot"
+				position = { x=0 y=0 }
+				size = { width=100% height=100% }
+
+				containerWindowType = {
+					name = "armour_ammunition_assortment_special_slot"
+					position = { x=0 y=0 }
+					size = { width=100% height=100% }
+				}
+
+				containerWindowType = {
+					name = "armour_ammunition_assortment_special_slot@highlight"
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 
@@ -435,7 +435,27 @@ guiTypes = {
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 				}
-
+					containerWindowType = {
+						name = "tank_hull_engine_petrol"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
+					containerWindowType = {
+						name = "tank_hull_engine_diesel"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
+					containerWindowType = {
+						name = "tank_hull_engine_gas_turbine"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
+					containerWindowType = {
+						name = "tank_hull_engine_others"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
+				
 				containerWindowType = {
 					name = "armour_hull_engine_type_slot@highlight"
 					position = { x=0 y=0 }
