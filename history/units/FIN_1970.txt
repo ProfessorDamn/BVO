@@ -1,0 +1,345 @@
+﻿##### Division Templates #####
+division_template = {
+	name = "Jääkäriprikaati"	# [X] Jgr
+	division_names_group = FIN_INF_03
+
+	regiments = { 
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 0 y = 3 }
+		artillery = { x = 1 y = 1 }
+		artillery = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }
+	}
+}
+division_template = {
+	name = "Reservijääkäriprikaati"	# [X] Jgr (Rsv)
+	division_names_group = FIN_INF_03_1	priority = 0
+
+	regiments = { 
+		mountaineers = { x = 0 y = 0 }
+		mountaineers = { x = 0 y = 1 }
+		mountaineers = { x = 0 y = 2 }
+		mountaineers = { x = 0 y = 3 }
+		artillery = { x = 1 y = 1 }
+		artillery = { x = 1 y = 2 }
+	}
+	#support = {
+	#	engineer = { x = 0 y = 0 }
+	#}
+}
+division_template = {
+	name = "Reservijalkaväkiprikaati"		# [X] Inf (Rsv)
+	division_names_group = FIN_INF_02_1	priority = 0
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 0 y = 3 }
+		artillery = { x = 1 y = 1 }
+		artillery = { x = 1 y = 2 }
+	}
+	support = {
+		engineer = { x = 0 y = 0 }  
+	}
+}
+division_template = {
+	name = "Panssariprikaati"	# [X] Armoured
+	division_names_group = FIN_ARM_02	priority = 2
+	regiments = {
+		# 1 reg
+			btn_armour_MBT = { x = 0 y = 0 }
+		# 2 reg
+			btn_armour_APC = { x = 1 y = 0 }
+			btn_armour_APC = { x = 1 y = 1 }
+			btn_armour_APC = { x = 1 y = 2 }
+	}
+	support = {
+		signal_company = { x = 0 y = 0 }
+		logistics_company = { x = 0 y = 1 }
+		military_police = { x = 0 y = 2 }
+	}
+}
+
+##### OOB #####
+# https://www.reddit.com/r/WarCollege/s/6dWFUvquAP #
+units = {
+	##### LAND UNITS #####
+		# [XXX] NORTH
+			division = {
+				division_name = {	# [X] Jgr Lapland
+					is_name_ordered = yes
+					name_order = 1
+				}
+				location = 6087	# Rovaniemi
+				division_template = "Jääkäriprikaati"
+				start_experience_factor = 0.75
+				start_equipment_factor = 0.95
+			}
+			division = {
+				division_name = {	# [X] Jgr Northern
+					is_name_ordered = yes
+					name_order = 2
+				}
+				location = 3073	# Suomussalmi (?)
+				division_template = "Jääkäriprikaati"
+				start_experience_factor = 0.75
+				start_equipment_factor = 0.95
+			}
+			division = {
+				division_name = {	# [X] Jgr Kajanaland
+					is_name_ordered = yes
+					name_order = 3
+				}
+				location = 3125	# Kajaani (?)
+				division_template = "Jääkäriprikaati"
+				start_experience_factor = 0.75
+				start_equipment_factor = 0.95
+			}
+		# [XXX] SOUTHWEST
+			division = {
+				division_name = {	# [X] Jgr Pori
+					is_name_ordered = yes
+					name_order = 4
+				}
+				location = 3117	# Pori (?)
+				division_template = "Jääkäriprikaati"
+				start_experience_factor = 0.75
+				start_equipment_factor = 0.95
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 31
+					is_name_ordered = yes
+					name_order = 31
+				}
+				location = 3122	# Vaasa (?)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+		# [XXX] SOUTHEAST
+			division = {
+				division_name = {	# [X] Jgr Karjala
+					is_name_ordered = yes
+					name_order = 5
+				}
+				location = 136	# Varkaus (?, might as well be any other Finnish Karelian town)
+				division_template = "Jääkäriprikaati"
+				start_experience_factor = 0.75
+				start_equipment_factor = 0.95
+			}
+			division = {
+				division_name = {	# [X] Jgr Savo
+					is_name_ordered = yes
+					name_order = 6
+				}
+				location = 37	# Savonlinna (?)
+				division_template = "Jääkäriprikaati"
+				start_experience_factor = 0.75
+				start_equipment_factor = 0.95
+			}
+			division = {
+				division_name = {	# [X] Jgr Kymi
+					is_name_ordered = yes
+					name_order = 7
+				}
+				location = 3061	# Kotka (?)
+				division_template = "Jääkäriprikaati"
+				start_experience_factor = 0.75
+				start_equipment_factor = 0.95
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 17
+					is_name_ordered = yes
+					name_order = 17
+				}
+				location = 6082	# Lappeenranta (?)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 19
+					is_name_ordered = yes
+					name_order = 19
+				}
+				location = 165	# Mikkeli (?)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+		# [XXX] SOUTH
+			division = {
+				division_name = {	# [X] Armour
+					is_name_ordered = yes
+					name_order = 1
+				}
+				location = 11105	# Helsingfors (?)
+				division_template = "Panssariprikaati"
+				start_experience_factor = 0.8
+				start_equipment_factor = 0.75
+
+				#force_equipment_variants = { armour_chassis_MBT_1 = { owner = FIN version_name = "T-55A" }
+				#							 armour_chassis_APC_2 = { owner = FIN version_name = "BTR-60R-145BM" } }
+			}
+			division = {
+				division_name = {	# [X] Jgr Coastal
+					is_name_ordered = yes
+					name_order = 8
+				}
+				location = 3083	# Turku (?)
+				division_template = "Jääkäriprikaati"
+				start_experience_factor = 0.75
+				start_equipment_factor = 0.95
+			}
+			division = {
+				division_name = {	# [X] Jgr (Rsv) Hameenmann
+					is_name_ordered = yes
+					name_order = 1
+				}
+				location = 9167	# Hameenlinna (?)
+				division_template = "Reservijääkäriprikaati"
+				start_experience_factor = 0.6
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Jgr (Rsv) Uudenmann/Nyland [Uusimaa]
+					is_name_ordered = yes
+					name_order = 2
+				}
+				location = 11211	# Hanko (?)
+				division_template = "Reservijääkäriprikaati"
+				start_experience_factor = 0.6
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 25
+					is_name_ordered = yes
+					name_order = 25
+				}
+				location = 9183	# Kouvola (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 26
+					is_name_ordered = yes
+					name_order = 26
+				}
+				location = 11172	# forest (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 28
+					is_name_ordered = yes
+					name_order = 28
+				}
+				location = 169	# Rauma (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 29
+					is_name_ordered = yes
+					name_order = 29
+				}
+				location = 67	# Lahti (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 34
+					is_name_ordered = yes
+					name_order = 34
+				}
+				location = 3137	# Tampere (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 42
+					is_name_ordered = yes
+					name_order = 42
+				}
+				location = 6009	# Porvoo (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+		# [XXX] SAVO-KARELIA
+			division = {
+				division_name = {	# [X] Jgr (Rsv) North Karelia
+					is_name_ordered = yes
+					name_order = 2
+				}
+				location = 9061	# Joensuu (?)
+				division_template = "Reservijääkäriprikaati"
+				start_experience_factor = 0.6
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 27
+					is_name_ordered = yes
+					name_order = 27
+				}
+				location = 11141	# Kuopio (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+			division = {
+				division_name = {	# [X] Inf (Rsv) 43
+					is_name_ordered = yes
+					name_order = 43
+				}
+				location = 3125	# Kajaani (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+		# [XXX] CENTRAL FINLAND
+			division = {
+				division_name = {	# [X] Inf (Rsv) 36
+					is_name_ordered = yes
+					name_order = 36
+				}
+				location = 6141	# Jyvaskyla (?, any other would do)
+				division_template = "Reservijalkaväkiprikaati"
+				start_experience_factor = 0.3
+				start_equipment_factor = 0.8
+			}
+
+}
+
+### Starting Production ###
+instant_effect = {
+	add_equipment_production = {
+		equipment = {
+			type = infantry_equipment_1
+			creator = "FIN"
+		}
+		requested_factories = 1
+		progress = 0.756
+		efficiency = 100
+		industrial_manufacturer = mio:FIN_valtion_kivaaritehdas_organization
+	}
+	add_equipment_production = {
+		equipment = {
+			type = support_equipment_1
+			creator = "FIN"
+		}
+		requested_factories = 1
+		progress = 0.35
+		efficiency = 100
+	}
+}

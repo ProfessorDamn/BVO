@@ -1,6 +1,6 @@
 ﻿capital = 111
 
-set_oob = "FIN_1936"
+set_oob = "FIN_1970"
 
 ### VARS ###
 
@@ -137,9 +137,9 @@ set_variable = { FIN_prioritize_light_industry_dec_cost = 50 } #Will be duplicat
 set_variable = { FIN_prioritize_heavy_industry_dec_cost = 50 } #Will be duplicated if the opposite NS is active
 
 
-145 = {
-	set_demilitarized_zone = yes
-}
+#145 = {
+#	set_demilitarized_zone = yes
+#}
 
 # 1936 BoP (1939 BoP set up below)
 if = {
@@ -547,23 +547,53 @@ add_stability = -0.1
 #Event for Svinhufvud's Term Ending
 country_event = { id = AAT_finland_political.02 days = 426 }
 
-
-1939.1.1 = {
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1937.3.1" #Represents Presidential elections (Country leader is President of the Republic, not Prime Minister)
-		election_frequency = 72
-		elections_allowed = yes
+### VARIANTS ###
+# 1970 Start #
+IF = { limit = { has_dlc = "No Step Back" } 
+	create_equipment_variant = {	# should probably be replaced by straight-up nicking Soviet equipment in div def later
+		name = "T-55A"
+		type = armour_chassis_MBT_1
+		parent_version = 1
+		modules = {
+			fixed_armour_turret_type_slot = armour_module_turret_APC_2crew
+			fixed_armour_main_armament_slot = armour_module_gun_MBT_cn1
+			armour_ammunition_assortment_explosives_slot = armour_module_ammunition_explosives_HEAT
+			armour_ammunition_assortment_penetrators_slot = armour_module_ammunition_penetrators_APHE
+			armour_hull_construction_type_slot = tank_riveted_armor
+			armour_hull_thickness_type_slot = tank_hull_armour_thickness_70mm	# yet meaningless
+			armour_hull_design_type_slot = tank_hull_armour_design_sloped	# yet kind of meaningless
+			armour_hull_distribution_type_slot = tank_hull_armour_distribution_frontal_focus	# suppose so?
+			armour_hull_engine_type_slot = tank_hull_engine_diesel_V12
+			armour_hull_drivetrain_type_slot = tank_hull_engine_drivetrain_twin_transmission_rear	# planetary or whatever
+			armour_hull_gearbox_type_slot = tank_hull_engine_gearbox_manual_2
+			armour_hull_suspension_type_slot = tank_torsion_bar_suspension
+			special_type_slot_1 = tank_radio_2
+			special_type_slot_2 = tank_heavy_machine_gun
+		}
+		allow_without_tech = yes
 	}
-	set_popularities = {
-		democratic = 4
-		fascism = 15
-		communism = 1
-		neutrality = 80
+	create_equipment_variant = {	# should probably be replaced by straight-up nicking Soviet equipment in div def later
+		name = "BTR-60R-145BM"
+		type = armour_chassis_APC_2
+		parent_version = 1
+		modules = {
+			fixed_armour_turret_type_slot = armour_module_turret_APC_0crew	# turretLESS
+			fixed_armour_main_armament_slot = armour_module_gun_APC_infspt0
+			armour_ammunition_assortment_explosives_slot = armour_module_ammunition_explosives_HE
+			armour_ammunition_assortment_penetrators_slot = armour_module_ammunition_penetrators_APHE	# AP-I
+			armour_hull_construction_type_slot = tank_welded_armor
+			armour_hull_thickness_type_slot = tank_hull_armour_thickness_70mm	# yet meaningless
+			armour_hull_design_type_slot = tank_hull_armour_design_sloped	# yet kind of meaningless
+			armour_hull_distribution_type_slot = tank_hull_armour_distribution_balanced	# too light to count
+			armour_hull_engine_type_slot = tank_hull_engine_petrol_I12	# 2x I6
+			armour_hull_drivetrain_type_slot = tank_hull_engine_drivetrain_controlled_differential_front	# ?
+			armour_hull_gearbox_type_slot = tank_hull_engine_gearbox_manual_3	# ?
+			armour_hull_suspension_type_slot = tank_torsion_bar_suspension
+			special_type_slot_1 = tank_radio_2
+		}
+		allow_without_tech = yes
 	}
 }
-
-### VARIANTS ###
 # 1936 Start #
 if = {
 	limit = { NOT = { has_dlc = "Man the Guns" } }

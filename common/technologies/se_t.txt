@@ -5,6 +5,7 @@ technologies = {
 			armour_chassis_MBT_0
 			armour_chassis_IFV_0
 			armour_chassis_APC_0
+			#infantry_equipment_modular_0
 		}
 		enable_equipment_modules = {
 			armour_module_turret_MBT_casemate
@@ -33,7 +34,9 @@ technologies = {
 			armour_module_ammunition_penetrators_APCR
 			tank_hull_armour_thickness_70mm
 			tank_hull_armour_design_sloped
+			tank_hull_armour_design_nonsloped
 			tank_hull_armour_distribution_frontal_focus
+			tank_hull_armour_distribution_balanced
 			tank_hull_engine_petrol_I4
 			tank_hull_engine_petrol_I6
 			tank_hull_engine_petrol_I8
@@ -49,10 +52,17 @@ technologies = {
 			tank_hull_engine_diesel_I12
 			tank_hull_engine_diesel_V12
 			tank_hull_engine_petrol_electric
-			tank_hull_engine_gas_turbine
 			tank_hull_engine_drivetrain_clutch_braking_front
 			tank_hull_engine_drivetrain_clutch_braking_rear
+			tank_hull_engine_drivetrain_controlled_differential_front
+			tank_hull_engine_drivetrain_controlled_differential_rear
+			tank_hull_engine_drivetrain_double_differential_front
+			tank_hull_engine_drivetrain_double_differential_rear
+			tank_hull_engine_drivetrain_twin_transmission_front
+			tank_hull_engine_drivetrain_twin_transmission_rear
 			tank_hull_engine_gearbox_manual_1
+			tank_hull_engine_gearbox_manual_2
+			tank_hull_engine_gearbox_automatic_1
 		}
 	}
 	se_tech_t1_1950s = {
@@ -73,6 +83,10 @@ technologies = {
 			armour_module_ammunition_explosives_HEATFS
 			armour_module_ammunition_penetrators_APDS
 			armour_module_ammunition_penetrators_APFSDS
+			tank_hull_engine_gas_turbine_single	# special project?
+			tank_hull_engine_gas_turbine_double	# special project?
+			tank_hull_engine_gearbox_manual_3
+			tank_hull_engine_gearbox_automatic_2
 		}
 	}
 	se_tech_t1_1960s = {
@@ -89,6 +103,8 @@ technologies = {
 			armour_module_gun_IFV_cpen2
 			armour_module_gun_APC_infspt2
 			armour_module_gun_APC_cpen2
+			tank_hull_engine_gearbox_manual_4
+			tank_hull_engine_gearbox_automatic_3
 		}
 	}
 	se_tech_t1_1970s = {
@@ -107,13 +123,16 @@ technologies = {
 			armour_module_gun_APC_infspt3
 			armour_module_gun_APC_cpen3
 			armour_module_ammunition_special_ATGM_HEAT
+			tank_hull_engine_gearbox_manual_5
+			tank_hull_engine_gearbox_automatic_4
 		}
 	}
 	se_tech_t1_1980s = {
 		show_equipment_icon = yes
 		enable_equipment_modules = {
-			armour_module_ammunition_penetrators_APFSDS_DU
+			armour_module_ammunition_penetrators_APFSDS_DU	# special project?
 			armour_module_ammunition_special_ATGM_HEAT_tandem
+			tank_hull_engine_gearbox_automatic_5
 		}
 	}
 }

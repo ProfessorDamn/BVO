@@ -122,7 +122,7 @@ guiTypes = {
 			@fixed_btn_mod_col_special_row_1 = 1
 			@fixed_btn_mod_col_special_row_2 = 45
 			@fixed_btn_mod_col_special_row_3 = 89
-			@fixed_btn_mod_col_special_row_3 = 135
+			@fixed_btn_mod_col_special_row_4 = 135
 			@fixed_btn_mod_row_1 = 300
 			@fixed_btn_mod_row_lwr_1 = 255
 

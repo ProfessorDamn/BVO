@@ -484,6 +484,30 @@ guiTypes = {
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 				}
+					
+					containerWindowType = {
+						name = "tank_hull_engine_drivetrain_clutch_braking"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
+
+					containerWindowType = {
+						name = "tank_hull_engine_drivetrain_controlled_differential"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
+
+					containerWindowType = {
+						name = "tank_hull_engine_drivetrain_double_differential"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
+
+					containerWindowType = {
+						name = "tank_hull_engine_drivetrain_twin_transmission"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
 
 				containerWindowType = {
 					name = "armour_hull_drivetrain_type_slot@highlight"
@@ -513,6 +537,18 @@ guiTypes = {
 					position = { x=0 y=0 }
 					size = { width=100% height=100% }
 				}
+
+					containerWindowType = {
+						name = "tank_hull_engine_gearbox_manual"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
+
+					containerWindowType = {
+						name = "tank_hull_engine_gearbox_automatic"
+						position = { x=0 y=0 }
+						size = { width=100% height=100% }
+					}
 
 				containerWindowType = {
 					name = "armour_hull_gearbox_type_slot@highlight"

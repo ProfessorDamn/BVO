@@ -374,17 +374,17 @@ _ECON_se_count = { # STAGE SETTING _ relevant variables that are not in any way 
 				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^3 = num_battalions_with_type@mot_artillery_brigade }
 				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^3 = num_battalions_with_type@mot_anti_tank_brigade }
 				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^3 = num_battalions_with_type@mot_anti_air_brigade }
-			set_variable = { POLICIES_arr_nat_ARM_sorted_units^4 = num_battalions_with_type@mechanized }	# APC
-				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^4 = num_battalions_with_type@amphibious_mechanized }
-			set_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@light_armor }	# IFV
-				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@light_sp_anti_air_brigade }
-				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@light_sp_artillery_brigade }
-				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@light_tank_destroyer_brigade }
-				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@amphibious_armor }
-			set_variable = { POLICIES_arr_nat_ARM_sorted_units^6 = num_battalions_with_type@modern_armor }	# MBT
-				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^6 = num_battalions_with_type@modern_sp_anti_air_brigade }
-				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^6 = num_battalions_with_type@modern_sp_artillery_brigade }
-				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^6 = num_battalions_with_type@modern_tank_destroyer_brigade }
+			set_variable = { POLICIES_arr_nat_ARM_sorted_units^4 = num_battalions_with_type@btn_armour_APC }	# APC
+				#add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^4 = num_battalions_with_type@amphibious_mechanized }
+			set_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@btn_armour_IFV }	# IFV
+				#add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@light_sp_anti_air_brigade }
+				#add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@light_sp_artillery_brigade }
+				#add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@light_tank_destroyer_brigade }
+				#add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^5 = num_battalions_with_type@amphibious_armor }
+			set_variable = { POLICIES_arr_nat_ARM_sorted_units^6 = num_battalions_with_type@btn_armour_MBT }	# MBT	
+				#add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^6 = num_battalions_with_type@modern_sp_anti_air_brigade }
+				#add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^6 = num_battalions_with_type@modern_sp_artillery_brigade }
+				#add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^6 = num_battalions_with_type@modern_tank_destroyer_brigade }
 
 			set_variable = { POLICIES_arr_nat_ARM_sorted_units^7 = num_battalions_with_type@helicopter_brigade }	# heli SF
 				add_to_variable = { POLICIES_arr_nat_ARM_sorted_units^7 = num_battalions_with_type@helicopter_field_hospital }
