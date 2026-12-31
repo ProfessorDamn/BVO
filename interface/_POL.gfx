@@ -30,16 +30,64 @@ spriteTypes = {
         tilingCenter = yes
     }
 	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_20x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_20x20.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_30x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_30x20.dds"
+	}
+	spriteType = {
 		name = "GFX_MOD_cWT_DOS_btn_25x25"
 		textureFile = "gfx/interface/MOD_cWT_DOS_btn_25x25.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_40x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_40x20.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_50x15"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_50x15.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_50x25"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_50x25.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_60x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_60x20.dds"
 	}
 	spriteType = {
 		name = "GFX_MOD_cWT_DOS_btn_65x22"
 		textureFile = "gfx/interface/MOD_cWT_DOS_btn_65x22.dds"
 	}
 	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_70x25"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_70x25.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_80x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_80x20.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_90x25"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_90x25.dds"
+	}
+	spriteType = {
 		name = "GFX_MOD_cWT_DOS_btn_100x25"
 		textureFile = "gfx/interface/MOD_cWT_DOS_btn_100x25.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_100x30"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_100x30.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_150x50"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_150x50.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_225x50"
+		textureFile = "gfx/interface/MOD_cWT_DOS_btn_225x50.dds"
 	}
     corneredTileSpriteType = {
         name = "GFX_MOD_cWT_DOS_btn_txt"
@@ -56,6 +104,22 @@ spriteTypes = {
         allwaystransparent = no
         tilingCenter = yes
     }
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_txt_40x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_txt_40x20.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_txt_50x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_txt_50x20.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_txt_70x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_txt_70x20.dds"
+	}
+	spriteType = {
+		name = "GFX_MOD_cWT_DOS_btn_txt_90x20"
+		textureFile = "gfx/interface/MOD_cWT_DOS_txt_90x20.dds"
+	}
     corneredTileSpriteType = {
         name = "GFX_MOD_cWT_DOS_bgr"
         texturefile = "gfx/interface/MOD_cWT_DOS_bgr.dds"

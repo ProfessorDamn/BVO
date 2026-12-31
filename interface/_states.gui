@@ -69,8 +69,8 @@ guiTypes = {
 			containerWindowType = { name = "PROV_cWT_POL_gridbox_entry"
 				position = { x = 0 y = 0 }	size = { width = 70 height = 25 }
 				buttonType = { name = "del"	
-					position = { x = 0 y = 0 }	size = { width = 70 height = 25 }
-					quadTextureSprite = "GFX_MOD_cWT_DOS_bgr"	orientation = UPPER_LEFT
+					position = { x = 0 y = 0 }	#size = { width = 70 height = 25 }
+					quadTextureSprite = "GFX_MOD_cWT_DOS_bgr_70x25"	orientation = UPPER_LEFT
 					pdx_tooltip = "[GetParliamentPartyName]" }
 				
 				iconType = { name = "parliament_member_icon"

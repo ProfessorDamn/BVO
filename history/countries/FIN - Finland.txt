@@ -553,7 +553,8 @@ IF = { limit = { has_dlc = "No Step Back" }
 	create_equipment_variant = {	# should probably be replaced by straight-up nicking Soviet equipment in div def later
 		name = "T-55A"
 		type = armour_chassis_MBT_1
-		parent_version = 1
+		model = FIN_medium_armor_entity
+		parent_version = 0
 		modules = {
 			fixed_armour_turret_type_slot = armour_module_turret_APC_2crew
 			fixed_armour_main_armament_slot = armour_module_gun_MBT_cn1
@@ -575,7 +576,8 @@ IF = { limit = { has_dlc = "No Step Back" }
 	create_equipment_variant = {	# should probably be replaced by straight-up nicking Soviet equipment in div def later
 		name = "BTR-60R-145BM"
 		type = armour_chassis_APC_2
-		parent_version = 1
+		model = FIN_light_armor_entity
+		parent_version = 0
 		modules = {
 			fixed_armour_turret_type_slot = armour_module_turret_APC_0crew	# turretLESS
 			fixed_armour_main_armament_slot = armour_module_gun_APC_infspt0

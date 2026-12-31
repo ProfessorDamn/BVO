@@ -55,7 +55,7 @@ guiTypes = {
 		buttonType = {
 			name = "parliament_member_icon"
 			spriteType = "GFX_POL_parliament_icon_parties"
-			position = { x = 0 y = 0 }	size = { width = 25 height = 25 }
+			position = { x = 0 y = 0 }	#size = { width = 25 height = 25 }
 		}
 	}
 }
