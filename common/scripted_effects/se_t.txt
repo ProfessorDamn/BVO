@@ -256,16 +256,16 @@ se_tech_t1 = {
 		}
 		add_equipment_to_stockpile = {
 			type = armour_chassis_IFV_0	variant_name = "Char de Tabarnak Leger mle. I"
-			amount = 500 producer = FIN }
+			amount = 500 producer = THIS }
 		add_equipment_to_stockpile = { 
 			type = armour_chassis_MBT_0	variant_name = "Char de Tabarnak mle. I"
-			amount = 300 producer = FIN }
+			amount = 300 producer = THIS }
 		add_equipment_to_stockpile = { 
 			type = armour_chassis_MBT_1	variant_name = "Char de Tabarnak mle. II"
-			amount = 200 producer = FIN }
-		add_equipment_to_stockpile = { 
-			type = btn_armour_APC_equipment_0
-			amount = 1500 }
+			amount = 200 producer = THIS }
+		add_equipment_to_stockpile = { variant_name = "Véhicule de Tabarnak de Infanterie mle. I"
+			type = armour_chassis_APC_0
+			amount = 1500 producer = THIS }
 		add_equipment_to_stockpile = { 
 			type = infantry_equipment_0
 			amount = 3000 }
