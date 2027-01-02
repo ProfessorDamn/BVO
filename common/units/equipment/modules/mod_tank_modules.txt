@@ -1,0 +1,1680 @@
+#USE THESE ONLY AS A GUIDE, NOT A HARD RULE. REAL WORLD CAPABILITY IS NOT JUST FROM WEAPON CALIBER, BUT A COMBINATION OF THAT, RANGE, FIRE CONTROL, AMMUNITION QUALITY, ETC. DO NOT GIVE COUNTRIES MODULES THEY DON'T HAVE TECH FOR!
+# remember: stats should be tfr-inflated.
+# WEAPONS
+	# armour_module_gun_MBT
+		# _cn - Cannons
+			# armour_module_gun_MBT_cn0 = WWII designs, e.g. 85mm ZiS-S-53
+			# armour_module_gun_MBT_cn1 = 1950s - explosive improvements, e.g. 100mm D-10 / 105mm L7
+			# armour_module_gun_MBT_cn2 = 1960s - smoothbore & APFSDS prolif., e.g. 125mm 2A46 / 120mm L11
+			# armour_module_gun_MBT_cn3 = 1970s
+			# armour_module_gun_MBT_cn4 = 1980s - ATGM integration
+			# armour_module_gun_MBT_cn5 = 1990s
+		# _art - Artillery
+		# _at - Anti-tank (incl. ATGM)
+	# armour_module_gun_IFV
+		# _cpen - Cannons, Penetration [regular]
+			# armour_module_gun_IFV_cpen0 = WWII designs
+		# _caut - Cannons, Auto
+	# armour_module_gun_specials
+		# armour_module_gun_specials_flammen
+	# armour_module_secondary
+		# armour_module_secondary_external_lmg = lowest stats, lowest costs
+		# armour_module_secondary_external_hmg = mid stats, mid costs
+		# armour_module_secondary_internal_hmg = higher stats, higher costs
+		# armour_module_secondary_internal_mortar = soft attack
+# ENGINES
+	# types
+		# petrol = fast
+		# diesel = reliable
+		# petrol-electric = low reliability, low speed, high cost, high breakthrough - not worth it
+		# gas-turbine = petrol on steroids
+# SUSPENSIONS
+	# mech
+		# wheeled = cheap, low breakthrough
+		# half-track = bit less cheap, bit lower breakthrough
+	# tank & mech
+		# torsion bar = reliable
+		# Christie = fast
+		# bogie = cheap
+		# interleaved = expensive, high breakthrough
+		# hydraulic = near-astronomically expensive, lower reliability (hydraulic fluid can explode), high speed & breakthrough
+# ARMOUR
+	# types
+		# riveted = cheap
+		# weld = mid, resource expensive
+		# cast = stronk, industrially expensive
+	# upgrade range
+		# 0-5 = 1940s
+		# 5-10 = 1950s
+		# so on
+
+# mod
+equipment_modules = {
+	# ammunition
+		# HE
+			armour_module_ammunition_explosives_HE = {
+				abbreviation = "ammo_HE"
+				category = tank_ammunition_assortment_explosives
+				sfx = sfx_ui_sd_module_turret
+				
+				can_convert_from = {
+					convert_cost_ic = 0.25
+					module_category = tank_ammunition_assortment_explosives
+				}
+
+				multiply_stats = {
+					soft_attack = 0.2
+					hard_attack = -0.1
+					ap_attack = -0.2
+					breakthrough = -0.05
+				}
+				add_stats = { build_cost_ic = 0.75 }
+				xp_cost = 1
+				dismantle_cost_ic = 0.5
+			}
+			armour_module_ammunition_explosives_HEAT = {
+				abbreviation = "ammo_HEAT"
+				category = tank_ammunition_assortment_explosives
+				sfx = sfx_ui_sd_module_turret
+				
+				can_convert_from = {
+					convert_cost_ic = 0.5
+					module_category = tank_ammunition_assortment_explosives
+				}
+
+				multiply_stats = {
+					soft_attack = 0.05
+					hard_attack = 0.075
+					ap_attack = 0.1
+					breakthrough = 0
+				}
+				add_stats = { build_cost_ic = 1 }
+				xp_cost = 1
+				dismantle_cost_ic = 0.75
+			}
+			armour_module_ammunition_explosives_HEATFS = {
+				abbreviation = "ammo_HEATFS"
+				category = tank_ammunition_assortment_explosives
+				sfx = sfx_ui_sd_module_turret
+				
+				can_convert_from = {
+					convert_cost_ic = 0.75
+					module_category = tank_ammunition_assortment_explosives
+				}
+
+				multiply_stats = {
+					soft_attack = 0.075
+					hard_attack = 0.15
+					ap_attack = 0.175
+					breakthrough = 0.05
+				}
+				add_stats = { build_cost_ic = 1.25 }
+				xp_cost = 1
+				dismantle_cost_ic = 1
+			}
+			armour_module_ammunition_explosives_HESH = {
+				abbreviation = "ammo_HESH"
+				category = tank_ammunition_assortment_explosives
+				sfx = sfx_ui_sd_module_turret
+				
+				can_convert_from = {
+					convert_cost_ic = 0.75
+					module_category = tank_ammunition_assortment_explosives
+				}
+
+				multiply_stats = {
+					soft_attack = 0.125
+					hard_attack = 0.2
+					ap_attack = 0.125
+					breakthrough = 0.05
+				}
+				add_stats = { build_cost_ic = 1.25 }
+				xp_cost = 1
+				dismantle_cost_ic = 1
+			}
+		# AP
+			armour_module_ammunition_penetrators_AP = {
+				abbreviation = "ammo_AP"
+				category = tank_ammunition_assortment_penetrators
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 0.75
+					module_category = tank_ammunition_assortment_penetrators
+				}
+
+				multiply_stats = {
+					soft_attack = -0.1
+					hard_attack = 0.15
+					ap_attack = 0.25
+					breakthrough = 0.05
+				}
+				add_stats = { build_cost_ic = 1.25 }
+				xp_cost = 1
+				dismantle_cost_ic = 1
+			}
+			armour_module_ammunition_penetrators_APCBC = {
+				abbreviation = "ammo_APCBC"
+				category = tank_ammunition_assortment_penetrators
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 1
+					module_category = tank_ammunition_assortment_penetrators
+				}
+
+				multiply_stats = {
+					soft_attack = -0.1
+					hard_attack = 0.15
+					ap_attack = 0.275
+					breakthrough = 0.075
+				}
+				add_stats = { build_cost_ic = 1.5 }	dismantle_cost_ic = 1.25
+				xp_cost = 1
+			}
+			armour_module_ammunition_penetrators_APHE = {
+				abbreviation = "ammo_APHE"
+				category = tank_ammunition_assortment_penetrators
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 0.75
+					module_category = tank_ammunition_assortment_penetrators
+				}
+
+				multiply_stats = {
+					soft_attack = 0.05
+					hard_attack = 0.125
+					ap_attack = 0.25
+					breakthrough = 0.05
+				}
+				add_stats = { build_cost_ic = 1.5 }	dismantle_cost_ic = 1.25
+				xp_cost = 1
+			}
+			armour_module_ammunition_penetrators_APHECBC = {
+				abbreviation = "ammo_APHECBC"
+				category = tank_ammunition_assortment_penetrators
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 1.75
+					module_category = tank_ammunition_assortment_penetrators
+				}
+
+				multiply_stats = {
+					soft_attack = 0.05
+					hard_attack = 0.175
+					ap_attack = 0.275
+					breakthrough = 0.1
+				}
+				build_cost_resources = { steel = 1 }
+				add_stats = { build_cost_ic = 2 }	dismantle_cost_ic = 1.5
+				xp_cost = 1
+			}
+			armour_module_ammunition_penetrators_APCR = {
+				abbreviation = "ammo_APCR"
+				category = tank_ammunition_assortment_penetrators
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 1.25
+					module_category = tank_ammunition_assortment_penetrators
+				}
+
+				multiply_stats = {
+					soft_attack = -0.1
+					hard_attack = 0.15
+					ap_attack = 0.3
+					breakthrough = 0.1
+				}
+				build_cost_resources = { tungsten = 1 }
+				add_stats = { build_cost_ic = 1.75 }	dismantle_cost_ic = 1.5
+				xp_cost = 1
+			}
+			armour_module_ammunition_penetrators_APDS = {
+				abbreviation = "ammo_APDS"
+				category = tank_ammunition_assortment_penetrators
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 1.5
+					module_category = tank_ammunition_assortment_penetrators
+				}
+
+				multiply_stats = {
+					soft_attack = -0.05
+					hard_attack = 0.175
+					ap_attack = 0.35
+					breakthrough = 0.1
+				}
+				build_cost_resources = { tungsten = 1 }
+				add_stats = { build_cost_ic = 2 }	dismantle_cost_ic = 1.75
+				xp_cost = 1
+			}
+			armour_module_ammunition_penetrators_APFSDS = {
+				abbreviation = "ammo_APFSDS"
+				category = tank_ammunition_assortment_penetrators
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 2.5
+					module_category = tank_ammunition_assortment_penetrators
+				}
+
+				multiply_stats = {
+					soft_attack = 0
+					hard_attack = 0.25
+					ap_attack = 0.45
+					breakthrough = 0.15
+				}
+				build_cost_resources = {
+					tungsten = 2
+					chromium = 1
+				}
+				add_stats = { build_cost_ic = 3 }	dismantle_cost_ic = 2.75
+				xp_cost = 1
+			}
+			armour_module_ammunition_penetrators_APFSDS_DU = {
+				abbreviation = "ammo_APFSDS_DU"
+				category = tank_ammunition_assortment_penetrators
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 3.5
+					module_category = tank_ammunition_assortment_penetrators
+				}
+
+				multiply_stats = {
+					soft_attack = 0.05
+					hard_attack = 0.3
+					ap_attack = 0.6
+					breakthrough = 0.175
+				}
+				build_cost_resources = {
+					tungsten = 3
+					chromium = 2
+					#uranium or some shit
+				}
+				add_stats = { build_cost_ic = 4 }	dismantle_cost_ic = 3.75
+				xp_cost = 1
+			}
+		# weird wacky shit
+			armour_module_ammunition_special_ATGM_HEAT = {
+				abbreviation = "ammo_ATGM_HEAT"
+				category = tank_ammunition_assortment_special
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 1.5
+					module_category = tank_ammunition_assortment_special
+				}
+
+				multiply_stats = {
+					soft_attack = 0.025
+					hard_attack = 0.075
+					ap_attack = 0.15
+					breakthrough = 0.2
+				}
+				add_stats = { build_cost_ic = 2 }
+				xp_cost = 1	dismantle_cost_ic = 1.75
+			}
+			armour_module_ammunition_special_ATGM_HEAT_tandem = {
+				abbreviation = "ammo_ATGM_HEAT_tandem"
+				category = tank_ammunition_assortment_special
+				sfx = sfx_ui_sd_module_turret
+
+				can_convert_from = {
+					convert_cost_ic = 2
+					module_category = tank_ammunition_assortment_special
+				}
+
+				multiply_stats = {
+					soft_attack = 0.025
+					hard_attack = 0.1
+					ap_attack = 0.2
+					breakthrough = 0.225
+				}
+				add_stats = { build_cost_ic = 2.5 }
+				xp_cost = 1	dismantle_cost_ic = 2.25
+			}
+	# armour_module_gun_MBT
+		# _cn - Cannons
+			armour_module_gun_MBT_cn0 = {
+				abbreviation = "MBT_cn0"
+				category = tank_mbt_main_armament
+				sfx = sfx_ui_sd_module_turret
+
+				allow_equipment_type = anti_tank
+				#parent = 
+				can_convert_from = {
+					convert_cost_ic = 2
+					module_category = tank_mbt_main_armament
+				}
+				
+				add_stats = {
+					soft_attack = 30
+					hard_attack = 20
+					ap_attack = 75
+					build_cost_ic = 4
+					maximum_speed = -0.15
+					reliability = -0.3
+					breakthrough = 5
+				}
+
+				xp_cost = 1
+				dismantle_cost_ic = 1
+				build_cost_resources = {
+					steel = 2
+				}
+			}
+			armour_module_gun_MBT_cn1 = {
+				abbreviation = "MBT_cn1"
+				category = tank_mbt_main_armament
+				sfx = sfx_ui_sd_module_turret
+
+				allow_equipment_type = anti_tank
+				parent = armour_module_gun_MBT_cn0
+				can_convert_from = {
+					convert_cost_ic = 3
+					module_category = tank_mbt_main_armament
+				}
+				
+				add_stats = {
+					soft_attack = 40
+					hard_attack = 25
+					ap_attack = 100
+					build_cost_ic = 6
+					maximum_speed = -0.3
+					reliability = -0.25
+					breakthrough = 9
+				}
+
+				xp_cost = 1
+				dismantle_cost_ic = 3
+				build_cost_resources = {
+					steel = 2
+				}
+			}
+			armour_module_gun_MBT_cn2 = {
+				abbreviation = "MBT_cn2"
+				category = tank_mbt_main_armament
+				sfx = sfx_ui_sd_module_turret
+
+				allow_equipment_type = anti_tank
+				parent = armour_module_gun_MBT_cn1
+				can_convert_from = {
+					convert_cost_ic = 3
+					module_category = tank_mbt_main_armament
+				}
+				
+				add_stats = {
+					soft_attack = 50
+					hard_attack = 40
+					ap_attack = 120
+					build_cost_ic = 8
+					maximum_speed = -0.4
+					reliability = -0.35
+					breakthrough = 14
+				}
+
+				xp_cost = 1
+				dismantle_cost_ic = 4
+				build_cost_resources = {
+					steel = 3
+				}
+			}
+			armour_module_gun_MBT_cn3 = {
+				abbreviation = "MBT_cn3"
+				category = tank_mbt_main_armament
+				sfx = sfx_ui_sd_module_turret
+
+				allow_equipment_type = anti_tank
+				parent = armour_module_gun_MBT_cn2
+				can_convert_from = {
+					convert_cost_ic = 3
+					module_category = tank_mbt_main_armament
+				}
+				
+				add_stats = {
+					soft_attack = 65
+					hard_attack = 55
+					ap_attack = 150
+					build_cost_ic = 12
+					maximum_speed = -0.6
+					reliability = -0.4
+					breakthrough = 20
+				}
+
+				xp_cost = 1
+				dismantle_cost_ic = 6
+				build_cost_resources = {
+					steel = 3
+					chromium = 1
+				}
+		}
+	# armour_module_gun_IFV
+		# _cpen - non-autocancers
+			armour_module_gun_IFV_cpen0 = {
+				abbreviation = "IFV_cpen0"
+				category = tank_ifv_main_armament
+				sfx = sfx_ui_sd_module_turret
+
+				allow_equipment_type = anti_tank
+				#parent = 
+				can_convert_from = {
+					convert_cost_ic = 1.5
+					module_category = tank_ifv_main_armament
+				}
+				
+				add_stats = {
+					soft_attack = 25
+					hard_attack = 15
+					ap_attack = 55
+					build_cost_ic = 3
+					maximum_speed = -0.15
+					reliability = -0.2
+					breakthrough = 3
+				}
+
+				xp_cost = 1
+				dismantle_cost_ic = 0.75
+				build_cost_resources = {
+					steel = 1
+				}
+			}
+			armour_module_gun_IFV_cpen1 = {
+				abbreviation = "IFV_cpen1"
+				category = tank_ifv_main_armament
+				sfx = sfx_ui_sd_module_turret
+
+				allow_equipment_type = anti_tank
+				parent = armour_module_gun_IFV_cpen0
+				can_convert_from = {
+					convert_cost_ic = 2.25
+					module_category = tank_ifv_main_armament
+				}
+				
+				add_stats = {
+					soft_attack = 35
+					hard_attack = 20
+					ap_attack = 70
+					build_cost_ic = 4.5
+					maximum_speed = -0.175
+					reliability = -0.225
+					breakthrough = 6
+				}
+
+				xp_cost = 1
+				dismantle_cost_ic = 1
+				build_cost_resources = {
+					steel = 1
+				}
+			}
+			armour_module_gun_IFV_cpen2 = {
+				abbreviation = "IFV_cpen2"
+				category = tank_ifv_main_armament
+				sfx = sfx_ui_sd_module_turret
+
+				allow_equipment_type = anti_tank
+				parent = armour_module_gun_IFV_cpen1
+				can_convert_from = {
+					convert_cost_ic = 3
+					module_category = tank_ifv_main_armament
+				}
+				
+				add_stats = {
+					soft_attack = 45
+					hard_attack = 25
+					ap_attack = 85
+					build_cost_ic = 6
+					maximum_speed = -0.2
+					reliability = -0.25
+					breakthrough = 10
+				}
+
+				xp_cost = 1
+				dismantle_cost_ic = 1
+				build_cost_resources = {
+					steel = 2
+				}
+			}
+			armour_module_gun_IFV_cpen3 = {
+				abbreviation = "IFV_cpen3"
+				category = tank_ifv_main_armament
+				sfx = sfx_ui_sd_module_turret
+
+				allow_equipment_type = anti_tank
+				parent = armour_module_gun_IFV_cpen2
+				can_convert_from = {
+					convert_cost_ic = 4.5
+					module_category = tank_ifv_main_armament
+				}
+				
+				add_stats = {
+					soft_attack = 55
+					hard_attack = 30
+					ap_attack = 100
+					build_cost_ic = 9
+					maximum_speed = -0.225
+					reliability = -0.275
+					breakthrough = 15
+				}
+
+				xp_cost = 1
+				dismantle_cost_ic = 1
+				build_cost_resources = {
+					steel = 2
+				}
+			}
+	# armour_module_gun_apc
+		armour_module_gun_APC_infspt0 = {
+			abbreviation = "APC_cinf0"
+			category = tank_apc_main_armament_infspt
+			sfx = sfx_ui_sd_module_turret
+			allow_equipment_type = artillery
+
+			add_stats = {
+				soft_attack = 30
+				hard_attack = 10
+				ap_attack = 5
+				breakthrough = 2
+				build_cost_ic = 1
+			}
+
+			xp_cost = 1
+			dismantle_cost_ic = 0.5
+		}
+		armour_module_gun_APC_infspt1 = {
+			abbreviation = "APC_cinf1"
+			category = tank_apc_main_armament_infspt
+			sfx = sfx_ui_sd_module_turret
+			allow_equipment_type = artillery
+			parent = armour_module_gun_APC_infspt0
+
+			add_stats = {
+				soft_attack = 40
+				hard_attack = 15
+				ap_attack = 7.5
+				breakthrough = 3
+				build_cost_ic = 2
+			}
+
+			xp_cost = 1
+			dismantle_cost_ic = 1
+		}
+		armour_module_gun_APC_infspt2 = {
+			abbreviation = "APC_cinf2"
+			category = tank_apc_main_armament_infspt
+			sfx = sfx_ui_sd_module_turret
+			allow_equipment_type = artillery
+			parent = armour_module_gun_APC_infspt1
+
+			add_stats = {
+				soft_attack = 50
+				hard_attack = 20
+				ap_attack = 10
+				breakthrough = 5
+				build_cost_ic = 4
+			}
+
+			xp_cost = 1
+			dismantle_cost_ic = 1
+		}
+		armour_module_gun_APC_infspt3 = {
+			abbreviation = "APC_cinf3"
+			category = tank_apc_main_armament_infspt
+			sfx = sfx_ui_sd_module_turret
+			allow_equipment_type = artillery
+			parent = armour_module_gun_APC_infspt2
+
+			add_stats = {
+				soft_attack = 60
+				hard_attack = 25
+				ap_attack = 15
+				breakthrough = 8
+				build_cost_ic = 6
+			}
+
+			xp_cost = 1
+			dismantle_cost_ic = 1
+		}
+		armour_module_gun_APC_cpen0 = {
+			abbreviation = "APC_cpen0"
+			category = tank_apc_main_armament_cpen
+			sfx = sfx_ui_sd_module_turret
+			allow_equipment_type = anti_tank
+
+			add_stats = {
+				soft_attack = 15
+				hard_attack = 20
+				ap_attack = 25
+				breakthrough = 1
+				build_cost_ic = 1
+			}
+
+			xp_cost = 1
+			dismantle_cost_ic = 0.5
+		}
+		armour_module_gun_APC_cpen1 = {
+			abbreviation = "APC_cpen1"
+			category = tank_apc_main_armament_cpen
+			sfx = sfx_ui_sd_module_turret
+			allow_equipment_type = anti_tank
+			parent = armour_module_gun_APC_cpen0
+
+			add_stats = {
+				soft_attack = 20
+				hard_attack = 25
+				ap_attack = 35
+				breakthrough = 2
+				build_cost_ic = 2
+			}
+
+			xp_cost = 1
+			dismantle_cost_ic = 1
+		}
+		armour_module_gun_APC_cpen2 = {
+			abbreviation = "APC_cpen2"
+			category = tank_apc_main_armament_cpen
+			sfx = sfx_ui_sd_module_turret
+			allow_equipment_type = anti_tank
+			parent = armour_module_gun_APC_cpen1
+
+			add_stats = {
+				soft_attack = 25
+				hard_attack = 30
+				ap_attack = 45
+				breakthrough = 4
+				build_cost_ic = 4
+			}
+
+			xp_cost = 1
+			dismantle_cost_ic = 0.5
+		}
+		armour_module_gun_APC_cpen3 = {
+			abbreviation = "APC_cpen3"
+			category = tank_apc_main_armament_cpen
+			sfx = sfx_ui_sd_module_turret
+			allow_equipment_type = anti_tank
+			parent = armour_module_gun_APC_cpen2
+
+			add_stats = {
+				soft_attack = 30
+				hard_attack = 35
+				ap_attack = 55
+				breakthrough = 6
+				build_cost_ic = 6
+			}
+
+			xp_cost = 1
+			dismantle_cost_ic = 0.5
+		}
+	# turrets
+		# armour_module_turret_MBT
+			armour_module_turret_MBT_casemate = {
+				abbreviation = "MBT_trc"
+				category = tank_mbt_turret_type
+				sfx = sfx_ui_sd_module_turret
+				forbid_equipment_type = anti_air
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_mbt_main_armament
+					}
+				}
+				add_stats = {
+					build_cost_ic = 4
+					breakthrough = 12
+					defense = 4
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 3
+				
+				multiply_stats = {
+					breakthrough = -0.25
+				}
+			}
+			armour_module_turret_MBT_2crew = {
+				abbreviation = "MBT_tr2"
+				category = tank_mbt_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_mbt_main_armament
+					}
+				}
+				add_stats = {
+					build_cost_ic = 8
+					breakthrough = 24
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 2
+				
+				multiply_stats = {
+				}
+			}
+			armour_module_turret_MBT_3crew = {
+				abbreviation = "MBT_tr3"
+				category = tank_mbt_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_mbt_main_armament
+					}
+				}
+				add_stats = {
+					build_cost_ic = 12
+					breakthrough = 30
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 3
+				
+				multiply_stats = {
+				}
+			}
+			armour_module_turret_MBT_4crew = {
+				abbreviation = "MBT_tr4"
+				category = tank_mbt_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_mbt_main_armament
+					}
+				}
+				add_stats = {
+					build_cost_ic = 16
+					breakthrough = 36
+					reliability = -0.05
+					maximum_speed = -0.2
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 4
+				
+				multiply_stats = {
+				}
+			}
+		# armour_module_turret_IFV
+			armour_module_turret_IFV_casemate = {
+				abbreviation = "IFV_trc"
+				category = tank_ifv_turret_type
+				sfx = sfx_ui_sd_module_turret
+				forbid_equipment_type = anti_air
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_ifv_main_armament
+					}
+				}
+				add_stats = {
+					build_cost_ic = 4
+					breakthrough = 8
+					defense = 6
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 3
+				
+				multiply_stats = {
+					breakthrough = -0.25
+				}
+			}
+			armour_module_turret_IFV_2crew = {
+				abbreviation = "IFV_tr2"
+				category = tank_ifv_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_ifv_main_armament
+					}
+				}
+				add_stats = {
+					build_cost_ic = 6
+					breakthrough = 20
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 2
+				
+				multiply_stats = {
+				}
+			}
+			armour_module_turret_IFV_3crew = {
+				abbreviation = "IFV_tr3"
+				category = tank_ifv_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_ifv_main_armament
+					}
+				}
+				add_stats = {
+					build_cost_ic = 9
+					breakthrough = 25
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 3
+				
+				multiply_stats = {
+				}
+			}
+		# armour_module_turret_APC
+			armour_module_turret_APC_0crew = {	# similar to casemate
+				abbreviation = "APC_tr0"
+				category = tank_apc_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_apc_main_armament_cpen
+						tank_apc_main_armament_infspt
+					}
+				}
+				add_stats = {
+					build_cost_ic = 0
+					breakthrough = 4
+					defense = 6
+				}
+				dismantle_cost_ic = 0
+				xp_cost = 2
+				manpower = 0
+				
+				multiply_stats = {
+					breakthrough = -0.3
+				}
+			}
+			armour_module_turret_APC_1crew = {
+				abbreviation = "APC_tr1"
+				category = tank_apc_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_apc_main_armament_cpen
+						tank_apc_main_armament_infspt
+					}
+				}
+				add_stats = {
+					build_cost_ic = 3
+					breakthrough = 10
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 1
+			}
+			armour_module_turret_APC_2crew = {
+				abbreviation = "APC_tr2"
+				category = tank_apc_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_apc_main_armament_cpen
+						tank_apc_main_armament_infspt
+					}
+				}
+				add_stats = {
+					build_cost_ic = 5
+					breakthrough = 15
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 2
+				
+				multiply_stats = {
+					breakthrough = 0.05
+				}
+			}
+			armour_module_turret_APC_3crew = {
+				abbreviation = "APC_tr3"
+				category = tank_apc_turret_type
+				sfx = sfx_ui_sd_module_turret
+
+				allowed_module_categories = {
+					fixed_armour_main_armament_slot = {
+						tank_apc_main_armament_cpen
+						tank_apc_main_armament_infspt
+					}
+				}
+				add_stats = {
+					build_cost_ic = 8
+					breakthrough = 20
+				}
+				dismantle_cost_ic = 1
+				xp_cost = 2
+				manpower = 2
+				
+				multiply_stats = {
+					breakthrough = 0.1
+				}
+			}
+		# FCS
+			# stabs
+				armour_module_FCS_stabiliser_0 = {
+					abbreviation = "FCS_stab0"
+					category = tank_fire_support_equipment_stabilisers
+
+					multiply_stats = { breakthrough = 0.15 }
+					add_stats = { breakthrough = 4
+
+						build_cost_ic = 1.5 }
+					dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+				armour_module_FCS_stabiliser_1 = {
+					abbreviation = "FCS_stab1"
+					category = tank_fire_support_equipment_stabilisers
+					parent = armour_module_FCS_stabiliser_0
+
+					multiply_stats = { breakthrough = 0.3 }
+					add_stats = { breakthrough = 6
+
+						build_cost_ic = 3 }
+					dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+				armour_module_FCS_stabiliser_2 = {
+					abbreviation = "FCS_stab2"
+					category = tank_fire_support_equipment_stabilisers
+					parent = armour_module_FCS_stabiliser_1
+
+					multiply_stats = { breakthrough = 0.45 }
+					add_stats = { breakthrough = 8
+
+						build_cost_ic = 5 }
+					dismantle_cost_ic = 2
+					xp_cost = 1
+				}
+				armour_module_FCS_stabiliser_3 = {
+					abbreviation = "FCS_stab3"
+					category = tank_fire_support_equipment_stabilisers
+					parent = armour_module_FCS_stabiliser_2
+
+					multiply_stats = { breakthrough = 0.6 }
+					add_stats = { breakthrough = 10
+
+						build_cost_ic = 8 }
+					dismantle_cost_ic = 4
+					xp_cost = 1
+				}
+			# rangefinders
+				armour_module_FCS_rangefinder_eyeballs = {
+					abbreviation = "FCS_rf0"
+					category = tank_fire_support_equipment_rangefinders
+					multiply_stats = {
+						soft_attack = 0.025
+						breakthrough = 0.0125
+					}
+					add_stats = {
+						hard_attack = -1
+						ap_attack = -0.5
+					}
+					xp_cost = 0
+				}
+				armour_module_FCS_rangefinder_mechanical = {
+					abbreviation = "FCS_rf1"
+					category = tank_fire_support_equipment_rangefinders
+					parent = armour_module_FCS_rangefinder_eyeballs
+					multiply_stats = {
+						soft_attack = 0.05
+						breakthrough = 0.1
+					}
+
+					add_stats = { build_cost_ic = 0.75 }
+					dismantle_cost_ic = 0.375
+					xp_cost = 1
+				}
+				armour_module_FCS_rangefinder_electronic = {
+					abbreviation = "FCS_rf2"
+					category = tank_fire_support_equipment_rangefinders
+					parent = armour_module_FCS_rangefinder_mechanical
+					multiply_stats = {
+						soft_attack = 0.1
+						breakthrough = 0.2
+					}
+
+					add_stats = { build_cost_ic = 1.5 }
+					dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+				armour_module_FCS_rangefinder_laser = {
+					abbreviation = "FCS_rf3"
+					category = tank_fire_support_equipment_rangefinders
+					parent = armour_module_FCS_rangefinder_electronic
+					multiply_stats = {
+						soft_attack = 0.2
+						breakthrough = 0.3
+					}
+
+					add_stats = { build_cost_ic = 2 }
+					dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+			# elecs
+				armour_module_FCS_rudimentary_ballistic_calculator = {
+					abbreviation = "FCS_elec_calc0"
+					category = tank_fire_support_equipment_electronics
+
+					multiply_stats = { 
+						ap_attack = 0.05
+						breakthrough = 0.1 }
+					
+					add_stats = { build_cost_ic = 2 }
+					dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+				armour_module_FCS_ballistic_calculator_1 = {
+					abbreviation = "FCS_elec_calc1"
+					category = tank_fire_support_equipment_electronics
+					parent = armour_module_FCS_rudimentary_ballistic_calculator
+
+					multiply_stats = { 
+						ap_attack = 0.075
+						breakthrough = 0.15 }
+					
+					add_stats = { build_cost_ic = 2.5 }
+					dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+				armour_module_FCS_ballistic_calculator_2 = {
+					abbreviation = "FCS_elec_calc2"
+					category = tank_fire_support_equipment_electronics
+					parent = armour_module_FCS_ballistic_calculator_1
+
+					multiply_stats = { 
+						soft_attack = 0.025
+						hard_attack = 0.05
+						ap_attack = 0.125
+						breakthrough = 0.25 }
+					
+					add_stats = { build_cost_ic = 4 }
+					dismantle_cost_ic = 2
+					xp_cost = 1
+				}
+				armour_module_FCS_ballistic_calculator_3 = {
+					abbreviation = "FCS_elec_calc3"
+					category = tank_fire_support_equipment_electronics
+					parent = armour_module_FCS_ballistic_calculator_2
+
+					multiply_stats = { 
+						soft_attack = 0.05
+						hard_attack = 0.1
+						ap_attack = 0.25
+						breakthrough = 0.4 }
+					
+					add_stats = { build_cost_ic = 6 }
+					dismantle_cost_ic = 3
+					xp_cost = 1
+				}
+	# hull
+		# armour
+			# thickness
+				tank_hull_armour_thickness_70mm = {
+					abbreviation = "armour_thick_70"
+					category = tank_hull_armour_thickness
+				}
+			# design
+				tank_hull_armour_design_nonsloped = {
+					abbreviation = "armour_design_nonsloped"
+					category = tank_hull_armour_design
+
+					multiply_stats = {
+						armor_value = -0.05
+						build_cost_ic = -0.05 }
+
+					xp_cost = 1
+				}
+				tank_hull_armour_design_sloped = {
+					abbreviation = "armour_design_sloped"
+					category = tank_hull_armour_design
+
+					multiply_stats = {
+						armor_value = 0.1
+						build_cost_ic = 0.1 }
+
+					xp_cost = 1
+				}
+			# distribution
+				tank_hull_armour_distribution_frontal_focus = {
+					abbreviation = "armour_distrib_ff"
+					category = tank_hull_armour_distribution
+
+					multiply_stats = {
+						armor_value = -0.1
+						maximum_speed = 0.05
+						build_cost_ic = -0.05
+					}
+					
+					xp_cost = 1
+				}
+				tank_hull_armour_distribution_balanced = {
+					abbreviation = "armour_distrib_bl"
+					category = tank_hull_armour_distribution
+
+					multiply_stats = {
+						armor_value = 0.05
+						maximum_speed = -0.1
+						build_cost_ic = 0.1
+					}
+					
+					xp_cost = 1
+				}
+			# spaced armour etc should be in 2ndary?
+		# engine
+			# type
+				# petrol
+					tank_hull_engine_petrol_I4 = {
+						abbreviation = "engine_bp_I4"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.05 }
+						add_stats = {
+							fuel_consumption = 1.5
+							maximum_speed = 0.2
+							reliability = 0.05
+
+							build_cost_ic = 0.6 }	dismantle_cost_ic = 0.3
+						xp_cost = 1
+					}
+					tank_hull_engine_petrol_I6 = {
+						abbreviation = "engine_bp_I6"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.125 }
+						add_stats = {
+							fuel_consumption = 1.85
+							maximum_speed = 0.4
+							reliability = 0.05
+						
+							build_cost_ic = 0.8 }	dismantle_cost_ic = 0.4
+						xp_cost = 1
+					}
+					tank_hull_engine_petrol_I8 = {
+						abbreviation = "engine_bp_I8"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.15 }
+						add_stats = {
+							fuel_consumption = 2
+							maximum_speed = 0.5
+							reliability = 0.05
+
+							build_cost_ic = 1 }	dismantle_cost_ic = 0.5
+						xp_cost = 1
+					}	
+					tank_hull_engine_petrol_V8 = {
+						abbreviation = "engine_bp_V8"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.2 }
+						add_stats = {	
+							fuel_consumption = 2.15
+							maximum_speed = 0.6
+						
+							build_cost_ic = 1.2 }	dismantle_cost_ic = 0.6
+						xp_cost = 1
+					}
+					tank_hull_engine_petrol_V10 = {	# Leopard 1 ffs
+						abbreviation = "engine_bp_V10"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.225 }
+						add_stats = {
+							fuel_consumption = 2.25
+							maximum_speed = 0.65
+						
+							build_cost_ic = 1.4 }	dismantle_cost_ic = 0.7
+						xp_cost = 1
+					}
+					tank_hull_engine_petrol_I12 = {	# surely nobody's insane enough to put this long John on a tank...
+						abbreviation = "engine_bp_I12"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.2 }
+						add_stats = {
+							fuel_consumption = 2.2
+							maximum_speed = 0.65
+							reliability = 0.05
+						
+							build_cost_ic = 1.45 }	dismantle_cost_ic = 0.725
+						xp_cost = 1
+					}	
+					tank_hull_engine_petrol_V12 = {	# V12 Rolls-Royce Meteor, in GBR service until '64 (e.g. Centurion). Also ridiculously popular in the CW elsewhere.
+						abbreviation = "engine_bp_V12"
+						category = tank_hull_engine_petrol
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.25 }
+						add_stats = {
+							fuel_consumption = 2.5
+							maximum_speed = 0.75
+						
+							build_cost_ic = 1.8 }	dismantle_cost_ic = 0.8
+						xp_cost = 1
+					}
+				# diesel
+					tank_hull_engine_diesel_I4 = {
+						abbreviation = "engine_diesel_I4"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = -0.1 }
+						add_stats = {
+							fuel_consumption = 2
+							reliability = 0.25
+							maximum_speed = -0.5
+						
+							build_cost_ic = 0.4 }	dismantle_cost_ic = 0.2
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_I6 = {
+						abbreviation = "engine_diesel_I6"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = -0.05 }
+						add_stats = {
+							fuel_consumption = 1.5
+							reliability = 0.25
+							maximum_speed = -0.2
+						
+							build_cost_ic = 0.6 }	dismantle_cost_ic = 0.3
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_I8 = {
+						abbreviation = "engine_diesel_I8"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						add_stats = {
+							fuel_consumption = 1.85
+							reliability = 0.25
+						
+							build_cost_ic = 0.8 }	dismantle_cost_ic = 0.5
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_V8 = {
+						abbreviation = "engine_diesel_V8"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.05 }
+						add_stats = {
+							fuel_consumption = 2.15
+							reliability = 0.15
+							maximum_speed = 0.2
+						
+							build_cost_ic = 1 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_V10 = {
+						abbreviation = "engine_diesel_V10"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.1 }
+						add_stats = {
+							fuel_consumption = 2.25
+							reliability = 0.15
+							maximum_speed = 0.35
+						
+							build_cost_ic = 1.4 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_I12 = {
+						abbreviation = "engine_diesel_I12"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.05 }
+						add_stats = {
+							fuel_consumption = 1.2
+							reliability = 0.25
+							maximum_speed = 0.2
+						
+							build_cost_ic = 1.45 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+					tank_hull_engine_diesel_V12 = {
+						abbreviation = "engine_diesel_V12"
+						category = tank_hull_engine_diesel
+						sfx = sfx_ui_sd_module_engine
+
+						multiply_stats = { maximum_speed = 0.15 }
+						add_stats = {
+							fuel_consumption = 2.5
+							reliability = 0.15
+							maximum_speed = 0.5
+						
+							build_cost_ic = 1.8 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+
+				tank_hull_engine_petrol_electric = {
+					abbreviation = "engine_pe"
+					category = tank_hull_engine_others
+					sfx = sfx_ui_sd_module_engine
+
+					multiply_stats = {
+						breakthrough = 0.15
+						defense = 0.15
+						build_cost_ic = 0.15
+					}
+					add_stats = {
+						fuel_consumption = 2
+						reliability = -0.5
+						breakthrough = 2
+						defense = 2
+					
+						build_cost_ic = 2 }	dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+
+				tank_hull_engine_gas_turbine_single = {
+					abbreviation = "engine_landjet_1"
+					category = tank_hull_engine_gas_turbine
+					sfx = sfx_ui_sd_module_engine
+
+					multiply_stats = { maximum_speed = 0.25 }
+					add_stats = {
+						fuel_consumption = 4
+						reliability = -0.1
+						maximum_speed = 0.5
+					
+						build_cost_ic = 2 }	dismantle_cost_ic = 1.25
+					xp_cost = 1
+				}
+				tank_hull_engine_gas_turbine_double = {
+					abbreviation = "engine_landjet_2"
+					category = tank_hull_engine_gas_turbine
+					sfx = sfx_ui_sd_module_engine
+
+					multiply_stats = { maximum_speed = 0.5 }
+					add_stats = {
+						fuel_consumption = 6
+						reliability = -0.15
+						maximum_speed = 1
+					
+						build_cost_ic = 4 }	dismantle_cost_ic = 2
+					xp_cost = 1
+				}
+			# drivetrain
+				tank_hull_engine_drivetrain_clutch_braking_front = {
+					abbreviation = "engine_drivetrain_cb_front"
+					category = tank_hull_engine_drivetrain_clutch_braking
+					
+					multiply_stats = {
+						soft_attack = -0.02
+						hard_attack = -0.02
+						breakthrough = -0.05
+					}
+
+					add_stats = { reliability = 0.05
+						
+						build_cost_ic = 0.5 }	dismantle_cost_ic = 0.25
+					xp_cost = 1
+				}
+				tank_hull_engine_drivetrain_clutch_braking_rear = {
+					abbreviation = "engine_drivetrain_cb_rear"
+					category = tank_hull_engine_drivetrain_clutch_braking
+
+					multiply_stats = { breakthrough = -0.02 }
+					add_stats = { reliability = 0.025
+						
+						build_cost_ic = 1 }	dismantle_cost_ic = 0.5
+					xp_cost = 1
+				}
+				tank_hull_engine_drivetrain_controlled_differential_front = {
+					abbreviation = "engine_drivetrain_cd_front"
+					category = tank_hull_engine_drivetrain_controlled_differential
+					
+					multiply_stats = {
+						breakthrough = -0.02
+					}
+
+					add_stats = { reliability = -0.025
+						
+						build_cost_ic = 0.75 }	dismantle_cost_ic = 0.325
+					xp_cost = 1
+				}
+				tank_hull_engine_drivetrain_controlled_differential_rear = {
+					abbreviation = "engine_drivetrain_cd_rear"
+					category = tank_hull_engine_drivetrain_controlled_differential
+					
+					multiply_stats = {
+						breakthrough = 0.02
+					}
+
+					add_stats = { build_cost_ic = 1.25 }	dismantle_cost_ic = 0.725
+					xp_cost = 1
+				}
+				tank_hull_engine_drivetrain_double_differential_front = {
+					abbreviation = "engine_drivetrain_dd_front"
+					category = tank_hull_engine_drivetrain_double_differential
+					
+					multiply_stats = {
+						soft_attack = 0.05
+						hard_attack = 0.05
+						breakthrough = 0.1
+					}
+
+					add_stats = { reliability = -0.025
+						
+						build_cost_ic = 1.5 }	dismantle_cost_ic = 0.75
+					xp_cost = 1
+				}
+				tank_hull_engine_drivetrain_double_differential_rear = {
+					abbreviation = "engine_drivetrain_dd_rear"
+					category = tank_hull_engine_drivetrain_double_differential
+					
+					multiply_stats = {
+						soft_attack = 0.1
+						hard_attack = 0.1
+						breakthrough = 0.15
+					}
+
+					add_stats = { reliability = -0.025
+						
+						build_cost_ic = 2 }	dismantle_cost_ic = 1
+					xp_cost = 1
+				}
+				tank_hull_engine_drivetrain_twin_transmission_front = {
+					abbreviation = "engine_drivetrain_tt_front"
+					category = tank_hull_engine_drivetrain_twin_transmission
+					
+					multiply_stats = {
+						soft_attack = 0.1
+						hard_attack = 0.1
+						breakthrough = 0.15
+					}
+
+					add_stats = { reliability = -0.05
+						
+						build_cost_ic = 2.5 }	dismantle_cost_ic = 1.25
+					xp_cost = 1
+				}
+				tank_hull_engine_drivetrain_twin_transmission_rear = {
+					abbreviation = "engine_drivetrain_tt_rear"
+					category = tank_hull_engine_drivetrain_twin_transmission
+					
+					multiply_stats = {
+						soft_attack = 0.15
+						hard_attack = 0.15
+						breakthrough = 0.2
+					}
+
+					add_stats = { reliability = -0.075
+						
+						build_cost_ic = 3 }	dismantle_cost_ic = 1.5
+					xp_cost = 1
+				}
+			# gearbox
+				# manual
+					tank_hull_engine_gearbox_manual_1 = {
+						abbreviation = "engine_gearbox_manual_1"
+						category = tank_hull_engine_gearbox_manual
+
+						multiply_stats = {
+							maximum_speed = -0.01
+							breakthrough = -0.005
+						}
+
+						add_stats = { reliability = 0.05
+							breakthrough = -1
+							
+							build_cost_ic = 0.5 }	dismantle_cost_ic = 0.25
+						xp_cost = 1
+					}
+					tank_hull_engine_gearbox_manual_2 = {
+						abbreviation = "engine_gearbox_manual_2"
+						category = tank_hull_engine_gearbox_manual
+						parent = tank_hull_engine_gearbox_manual_1
+
+						multiply_stats = {
+							maximum_speed = -0.005
+						}
+
+						add_stats = { reliability = 0.05
+							breakthrough = -0.5
+							
+							build_cost_ic = 1 }	dismantle_cost_ic = 0.5
+						xp_cost = 1
+					}
+					tank_hull_engine_gearbox_manual_3 = {
+						abbreviation = "engine_gearbox_manual_3"
+						category = tank_hull_engine_gearbox_manual
+						parent = tank_hull_engine_gearbox_manual_2
+
+						multiply_stats = {
+							maximum_speed = 0.001
+						}
+
+						add_stats = { reliability = 0.05
+							breakthrough = 0.5
+							
+							build_cost_ic = 1.5 }	dismantle_cost_ic = 0.75
+						xp_cost = 1
+					}
+					tank_hull_engine_gearbox_manual_4 = {
+						abbreviation = "engine_gearbox_manual_4"
+						category = tank_hull_engine_gearbox_manual
+						parent = tank_hull_engine_gearbox_manual_3
+
+						multiply_stats = {
+							maximum_speed = 0.0025
+							breakthrough = 0.005
+						}
+
+						add_stats = { reliability = 0.05
+							breakthrough = 1
+							
+							build_cost_ic = 2 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+					tank_hull_engine_gearbox_manual_5 = {
+						abbreviation = "engine_gearbox_manual_5"
+						category = tank_hull_engine_gearbox_manual
+						parent = tank_hull_engine_gearbox_manual_4
+
+						multiply_stats = {
+							maximum_speed = 0.005
+							breakthrough = 0.01
+						}
+
+						add_stats = { reliability = 0.05
+							breakthrough = 2
+							
+							build_cost_ic = 3 }	dismantle_cost_ic = 1.5
+						xp_cost = 1
+					}
+				# automatic
+					tank_hull_engine_gearbox_automatic_1 = {
+						abbreviation = "engine_gearbox_auto_1"
+						category = tank_hull_engine_gearbox_automatic
+
+						multiply_stats = {
+							maximum_speed = -0.01
+						}
+
+						add_stats = {
+							
+							build_cost_ic = 0.5 }	dismantle_cost_ic = 0.25
+						xp_cost = 1
+					}
+					tank_hull_engine_gearbox_automatic_2 = {
+						abbreviation = "engine_gearbox_auto_2"
+						category = tank_hull_engine_gearbox_automatic
+						parent = tank_hull_engine_gearbox_automatic_1
+
+						multiply_stats = {
+							maximum_speed = -0.005
+							breakthrough = 0.005
+						}
+
+						add_stats = { breakthrough = 0.5
+							
+							build_cost_ic = 1 }	dismantle_cost_ic = 0.5
+						xp_cost = 1
+					}
+					tank_hull_engine_gearbox_automatic_3 = {
+						abbreviation = "engine_gearbox_auto_3"
+						category = tank_hull_engine_gearbox_automatic
+						parent = tank_hull_engine_gearbox_automatic_2
+
+						multiply_stats = {
+							maximum_speed = 0.001
+							breakthrough = 0.01
+						}
+
+						add_stats = { breakthrough = 1
+							
+							build_cost_ic = 1.5 }	dismantle_cost_ic = 0.75
+						xp_cost = 1
+					}
+					tank_hull_engine_gearbox_automatic_4 = {
+						abbreviation = "engine_gearbox_auto_4"
+						category = tank_hull_engine_gearbox_automatic
+						parent = tank_hull_engine_gearbox_automatic_3
+
+						multiply_stats = {
+							maximum_speed = 0.0025
+							breakthrough = 0.025
+						}
+
+						add_stats = { reliability = 0.05
+							breakthrough = 2
+							
+							build_cost_ic = 2 }	dismantle_cost_ic = 1
+						xp_cost = 1
+					}
+					tank_hull_engine_gearbox_automatic_5 = {
+						abbreviation = "engine_gearbox_auto_5"
+						category = tank_hull_engine_gearbox_automatic
+						parent = tank_hull_engine_gearbox_automatic_4
+
+						multiply_stats = {
+							maximum_speed = 0.005
+							breakthrough = 0.05
+						}
+
+						add_stats = { breakthrough = 4
+							
+							build_cost_ic = 3 }	dismantle_cost_ic = 1.5
+						xp_cost = 1
+					}
+}
